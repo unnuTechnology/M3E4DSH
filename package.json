@@ -1,9 +1,9 @@
 {
   "name": "dsh-m3e4dsh",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Material 3 Expressive theme for the DeepSeek Harness Web UI: dynamic Tonal Spot color, expressive shape and spring motion, M3E components, and bundled Google Sans Flex / Google Sans Code / Noto Sans SC fonts.",
+  "description": "Material 3 Expressive theme for DSH Web: Material Symbols icons, dynamic color (2025), M3E components, Google Sans fonts, and spring thinking/text stream animations.",
   "license": "MIT",
   "author": "MacrosMeng",
   "repository": {
@@ -42,7 +42,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build-icons.mjs && node scripts/build.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "check": "node scripts/check.mjs"
   },

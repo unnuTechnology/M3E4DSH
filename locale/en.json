@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Material 3 Expressive theme",
-    "description": "Full Material 3 Expressive (M3E) interface theme for DSH, built on @m3e/web and Material Color Utilities (2025 spec). Default seed #6750A4 with Tonal Spot palette; switch seed colors, all 9 palette styles (Tonal Spot, Vibrant, Expressive, Fidelity, Content, Rainbow, Fruit Salad, Neutral, Monochrome), contrast, spring motion and squircle corners in Settings → M3E theme (or programmatically via window.__M3E4DSH__.setSeedColor('#hex') and setPaletteVariant('vibrant')). Light and dark follow Settings → General → Appearance. Bundles and serves Google Sans Flex, Noto Sans SC and Google Sans Code locally over /m3e4dsh/fonts (no external font requests). Turning off the theme or disabling the plugin restores stock DSH styles.",
+    "description": "Full Material 3 Expressive theme for DSH Web: Material Symbols icons across the UI, dynamic color (#6750A4 Tonal Spot default, 9 palettes, 3 contrast levels), M3E components (segmented list, text field, dropdown, menu), spring animations on thinking and text updates, shape-morphing loading indicators, squircle corners, and locally bundled Google Sans Flex / Noto Sans SC / Google Sans Code fonts. Configure in Settings → M3E theme or via window.__M3E4DSH__. Light/dark follow Appearance. Turning off restores stock DSH UI, icons, and styles.",
     "detail": "docs/DETAIL.md"
   }
 }

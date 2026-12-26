@@ -53,6 +53,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   motion: 'expressive',
   squircle: true,
   strongFocus: false,
+  thinkAnim: true,
+  shapeMorph: true,
 })
 
 const VARIANT_IDS = new Set(PALETTE_VARIANTS.map(v => v.id))
@@ -82,6 +84,8 @@ export function normalizeSettings(raw) {
   if (MOTION_IDS.has(raw.motion)) out.motion = raw.motion
   if (typeof raw.squircle === 'boolean') out.squircle = raw.squircle
   if (typeof raw.strongFocus === 'boolean') out.strongFocus = raw.strongFocus
+  if (typeof raw.thinkAnim === 'boolean') out.thinkAnim = raw.thinkAnim
+  if (typeof raw.shapeMorph === 'boolean') out.shapeMorph = raw.shapeMorph
   return out
 }
 

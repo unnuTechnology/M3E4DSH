@@ -7,29 +7,21 @@ import {
   normalizeHexColor,
   previewVariantColors,
 } from './color.js'
-import { iconName, NAV_ICON_PATH } from './icons.js'
+import { MSIcon, msPath } from './material-icons.js'
+import { StreamingCharText } from './thinking.js'
 
 const h = React.createElement
-const THEME_TAG = 'm3e-theme'
+const THEME_TAG = ['m3e', 'theme'].join('-')
 
-const MORPH_SHAPES = [
-  'sunny',
-  '4-leaf-clover',
-  '4-sided-cookie',
-  'soft-burst',
-  'flower',
-  'puffy-diamond',
-  'heart',
-  'gem',
-  'bun',
-  'burst',
-  'very-sunny',
-  '8-leaf-clover',
+const MORPH_SETS = [
+  ['sunny', '4-sided-cookie', 'soft-burst', 'flower', 'puffy-diamond', 'gem', 'very-sunny', 'burst'],
+  ['heart', 'bun', 'puffy', '4-leaf-clover', '8-leaf-clover', 'ghost-ish', 'boom', 'diamond'],
+  ['pentagon', 'arch', 'fan', 'slanted', 'semicircle', 'pixel-circle', 'pill', 'circle'],
 ]
 
 /** React 18 sets attributes on custom elements, which breaks Lit boolean
  * properties (`checked="false"` is still true). Sync `.checked` as a property. */
-function M3eSwitch({ checked, onChange, label, describedBy }) {
+function M3eSwitch({ checked, onChange, label, describedBy, slot, className }) {
   const ref = useRef(null)
   const changeRef = useRef(onChange)
   changeRef.current = onChange
@@ -49,27 +41,48 @@ function M3eSwitch({ checked, onChange, label, describedBy }) {
 
   return h('m3e-switch', {
     ref,
+    ...(slot ? { slot } : {}),
+    ...(className ? { className } : {}),
     'aria-label': label,
-    'aria-describedby': describedBy,
+    ...(describedBy ? { 'aria-describedby': describedBy } : {}),
   })
 }
 
-function SwitchRow({ title, desc, checked, onChange }) {
+function SwitchListItem({ title, desc, icon, checked, onChange }) {
   const descId = useId()
-  return h('div', { className: 'm3e4dsh-card' }, [
-    h('div', { className: 'm3e4dsh-row-head', key: 'head' }, [
-      h('div', { key: 'text' }, [
-        h('h3', { className: 'm3e4dsh-label', key: 'l' }, title),
-        desc ? h('div', { className: 'm3e4dsh-desc', key: 'd', id: descId }, desc) : null,
-      ]),
-      h('div', { className: 'm3e4dsh-switch-line', key: 'sw' }, [
-        h(M3eSwitch, { checked, onChange, label: title, describedBy: desc ? descId : undefined }),
-      ]),
-    ]),
+  return h(
+    'm3e-list-item',
+    { class: 'm3e4dsh-switch-li' },
+    [
+      h('span', { slot: 'leading', key: 'lead', className: 'm3e4dsh-lead-icon' }, h(MSIcon, { name: icon, size: 22 })),
+      h('span', { key: 'title', className: 'm3e4dsh-li-headline' }, title),
+      desc ? h('span', { slot: 'supporting-text', key: 'desc', className: 'm3e4dsh-li-desc', id: descId }, desc) : null,
+      h(M3eSwitch, { slot: 'trailing', key: 'sw', checked, onChange, label: title, describedBy: desc ? descId : undefined }),
+    ],
+  )
+}
+
+/** M3E segmented list group (grouped List + ListItem). */
+function SwitchGroup({ label, items }) {
+  return h('div', { className: 'm3e4dsh-list-section' }, [
+    label ? h('h3', { className: 'm3e4dsh-group-label', key: 'label' }, label) : null,
+    h(
+      'm3e-list',
+      { key: 'list', variant: 'segmented', class: 'm3e4dsh-seg-list', role: 'group', 'aria-label': label || undefined },
+      items.map((it) =>
+        h(SwitchListItem, {
+          key: it.key,
+          title: it.title,
+          desc: it.desc,
+          icon: it.icon,
+          checked: it.checked,
+          onChange: it.onChange,
+        }),
+      ),
+    ),
   ])
 }
 
-/** Single-select M3E segmented button group. */
 function SegmentedGroup({ value, options, onChange, ariaLabel }) {
   const groupRef = useRef(null)
   const changeRef = useRef(onChange)
@@ -105,20 +118,105 @@ function SegmentedGroup({ value, options, onChange, ariaLabel }) {
   )
 }
 
+/** Material 3 Expressive text field wrapping m3e-text-field (value + change/input events). */
+function M3eTextField({ label, value, onInput, onChange, className, leadingIcon }) {
+  const ref = useRef(null)
+  const cbRef = useRef({ onInput, onChange })
+  cbRef.current = { onInput, onChange }
+
+  useEffect(() => {
+    const el = ref.current
+    if (el && el.value !== value) el.value = value
+  }, [value])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const onIn = () => cbRef.current.onInput?.(el.value ?? '')
+    const onCh = () => cbRef.current.onChange?.(el.value ?? '')
+    el.addEventListener('input', onIn)
+    el.addEventListener('change', onCh)
+    return () => {
+      el.removeEventListener('input', onIn)
+      el.removeEventListener('change', onCh)
+    }
+  }, [])
+
+  return h('m3e-text-field', {
+    ref,
+    variant: 'outlined',
+    label,
+    class: className,
+    spellcheck: 'false',
+    autocomplete: 'off',
+  })
+}
+
+/** Material 3 Expressive dropdown wrapping m3e-dropdown + m3e-option. */
+function M3eDropdown({ label, value, options, onChange, renderLeading }) {
+  const ref = useRef(null)
+  const cbRef = useRef(onChange)
+  cbRef.current = onChange
+
+  useEffect(() => {
+    const el = ref.current
+    if (el && el.value !== value) el.value = value
+  }, [value])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const onCh = () => {
+      const v = typeof el.value === 'string' ? el.value : value
+      cbRef.current?.(v)
+    }
+    el.addEventListener('change', onCh)
+    return () => el.removeEventListener('change', onCh)
+  }, [value])
+
+  return h(
+    'm3e-dropdown',
+    { ref, variant: 'outlined', label, class: 'm3e4dsh-palette-dropdown' },
+    options.map((opt) =>
+      h(
+        'm3e-option',
+        { key: opt.value, value: opt.value },
+        renderLeading ? renderLeading(opt) : null,
+        opt.label,
+      ),
+    ),
+  )
+}
+
 function SeedCard({ settings, t, onUpdate }) {
   const [hexDraft, setHexDraft] = useState(settings.color)
   useEffect(() => setHexDraft(settings.color), [settings.color])
 
-  const commitHex = () => {
-    const normalized = normalizeHexColor(hexDraft)
+  const commitHex = (raw) => {
+    const candidate = raw ?? hexDraft
+    const normalized = normalizeHexColor(candidate)
     if (normalized) onUpdate({ color: normalized })
     else setHexDraft(settings.color)
   }
 
+  const activeVariant = PALETTE_VARIANTS.find((v) => v.id === settings.variant) || PALETTE_VARIANTS[0]
+  const preview = useMemo(
+    () => previewVariantColors(settings.color, activeVariant.id, document.body.hasAttribute('data-ds-dark-theme')),
+    [settings.color, activeVariant.id],
+  )
+
+  const paletteOptions = useMemo(
+    () => PALETTE_VARIANTS.map((v) => ({ value: v.id, label: v.label })),
+    [],
+  )
+
   return h('div', { className: 'm3e4dsh-card' }, [
-    h('div', { key: 'head' }, [
-      h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('seedLabel')),
-      h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('seedDesc')),
+    h('div', { className: 'm3e4dsh-card-head', key: 'head' }, [
+      h('span', { className: 'm3e4dsh-card-icon', key: 'ico' }, h(MSIcon, { name: 'palette', size: 22 })),
+      h('div', { key: 'txt' }, [
+        h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('seedLabel')),
+        h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('seedDesc')),
+      ]),
     ]),
     h(
       'div',
@@ -138,110 +236,139 @@ function SeedCard({ settings, t, onUpdate }) {
             onClick: () => onUpdate({ color: hex }),
           },
           active
-            ? h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', key: 'c' }, h('path', { d: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z' }))
+            ? h('svg', { viewBox: '0 -960 960 960', width: 20, height: 20, fill: '#fff', 'aria-hidden': 'true', key: 'c' },
+                h('path', { d: msPath('check'), fill: '#fff' }))
             : null,
         )
       }),
     ),
-    h('div', { className: 'm3e4dsh-color-tools', key: 'custom' }, [
-      h('input', {
-        key: 'picker',
-        type: 'color',
-        className: 'm3e4dsh-native-color',
-        value: settings.color,
-        'aria-label': t('customSeed'),
-        title: t('customSeed'),
-        onChange: (e) => onUpdate({ color: e.target.value.toUpperCase() }),
-      }),
-      h('input', {
-        key: 'hex',
-        type: 'text',
-        className: 'm3e4dsh-hex-input',
-        value: hexDraft,
-        maxLength: 7,
-        spellCheck: false,
-        'aria-label': t('seedHexLabel'),
-        onChange: (e) => setHexDraft(e.target.value),
-        onBlur: commitHex,
-        onKeyDown: (e) => {
-          if (e.key === 'Enter') commitHex()
-        },
-      }),
+    h('div', { className: 'm3e4dsh-seed-field-row', key: 'fields' }, [
+      h('label', { className: 'm3e4dsh-color-well', key: 'well', title: t('customSeed') }, [
+        h('input', {
+          type: 'color',
+          value: settings.color,
+          'aria-label': t('customSeed'),
+          onChange: (e) => onUpdate({ color: e.target.value.toUpperCase() }),
+        }),
+        h(MSIcon, { name: 'colorize', size: 20, key: 'ic' }),
+      ]),
+      h('div', { className: 'm3e4dsh-hex-wrap', key: 'hexwrap' }, [
+        h(M3eTextField, {
+          label: t('seedHexLabel'),
+          value: hexDraft,
+          leadingIcon: 'tune',
+          onInput: (v) => {
+            setHexDraft(v)
+            const norm = normalizeHexColor(v)
+            if (norm && norm !== settings.color) onUpdate({ color: norm })
+          },
+          onChange: commitHex,
+        }),
+      ]),
       h(
         'm3e-button',
         {
           key: 'random',
-          variant: 'text',
+          variant: 'tonal',
+          class: 'm3e4dsh-random-btn',
           onClick: () => {
             const next = SEED_PRESETS[Math.floor(Math.random() * SEED_PRESETS.length)]
             onUpdate({ color: next })
           },
         },
-        h('m3e-icon', { slot: 'icon', name: iconName('shuffle'), key: 'i' }),
-        t('randomSeed'),
+        [
+          h(MSIcon, { slot: 'icon', name: 'casino', size: 20, key: 'i' }),
+          h('span', { key: 'txt' }, t('randomSeed')),
+        ],
       ),
     ]),
   ])
 }
 
 function PaletteCard({ settings, isDark, t, onUpdate }) {
-  const previews = useMemo(() => {
-    const out = {}
-    for (const v of PALETTE_VARIANTS) out[v.id] = previewVariantColors(settings.color, v.id, isDark)
-    return out
-  }, [settings.color, isDark])
+  const preview = useMemo(
+    () => PALETTE_VARIANTS.map((v) => ({ v, c: previewVariantColors(settings.color, v.id, isDark) })),
+    [settings.color, isDark],
+  )
+  const cur = preview.find((p) => p.v.id === settings.variant) || preview[0]
+  const options = useMemo(() => PALETTE_VARIANTS.map((v) => ({ value: v.id, label: v.label })), [])
 
   return h('div', { className: 'm3e4dsh-card' }, [
-    h('div', { key: 'head' }, [
-      h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('paletteLabel')),
-      h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('paletteDesc')),
+    h('div', { className: 'm3e4dsh-card-head', key: 'head' }, [
+      h('span', { className: 'm3e4dsh-card-icon', key: 'ico' }, h(MSIcon, { name: 'style', size: 22 })),
+      h('div', { key: 'txt' }, [
+        h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('paletteLabel')),
+        h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('paletteDesc')),
+      ]),
     ]),
-    h(
-      'div',
-      { className: 'm3e4dsh-variant-grid', key: 'grid', role: 'group', 'aria-label': t('paletteLabel') },
-      PALETTE_VARIANTS.map((v) => {
-        const c = previews[v.id]
-        const active = settings.variant === v.id
-        return h(
-          'button',
-          {
-            key: v.id,
-            type: 'button',
-            className: 'm3e4dsh-variant',
-            'aria-pressed': active ? 'true' : 'false',
-            onClick: () => onUpdate({ variant: v.id }),
-          },
-          h('span', { className: 'm3e4dsh-dots', key: 'd', 'aria-hidden': 'true' }, [
-            h('span', { key: 'p', className: 'm3e4dsh-dot', style: { backgroundColor: c.primary } }),
-            h('span', { key: 'c', className: 'm3e4dsh-dot', style: { backgroundColor: c.primaryContainer } }),
-            h('span', { key: 't', className: 'm3e4dsh-dot', style: { backgroundColor: c.tertiary } }),
-          ]),
-          h('span', { key: 'label' }, v.label),
-        )
+    h('div', { className: 'm3e4dsh-palette-select-row', key: 'sel' }, [
+      h(M3eDropdown, {
+        label: t('paletteLabel'),
+        value: settings.variant,
+        options,
+        onChange: (variant) => onUpdate({ variant }),
+        renderLeading: (opt) => {
+          const item = preview.find((p) => p.v.id === opt.value) || preview[0]
+          return h('span', { slot: 'icon', className: 'm3e4dsh-opt-dots', key: 'd', 'aria-hidden': 'true' }, [
+            h('i', { key: 'a', style: { background: item.c.primary } }),
+            h('i', { key: 'b', style: { background: item.c.tertiary } }),
+          ])
+        },
       }),
-    ),
+      h('div', { className: 'm3e4dsh-role-preview', key: 'roles', title: cur.v.label }, [
+        h('span', { className: 'm3e4dsh-role-swatch', key: 'p', style: { background: cur.c.primary } }),
+        h('span', { className: 'm3e4dsh-role-swatch', key: 'pc', style: { background: cur.c.primaryContainer } }),
+        h('span', { className: 'm3e4dsh-role-swatch', key: 't', style: { background: cur.c.tertiary } }),
+      ]),
+    ]),
+    // Interactive Material Symbols preview rendered in the palette's tonal roles.
+    h('div', { className: 'm3e4dsh-ms-strip', key: 'ms-strip', 'aria-hidden': 'true' }, [
+      h('span', { className: 'm3e4dsh-ms-chip', key: '1', style: { background: cur.c.primary, color: '#fff' } }, h(MSIcon, { name: 'auto_awesome', size: 20 })),
+      h('span', { className: 'm3e4dsh-ms-chip', key: '2', style: { background: cur.c.primaryContainer } }, h(MSIcon, { name: 'psychology', size: 20 })),
+      h('span', { className: 'm3e4dsh-ms-chip', key: '3' }, h(MSIcon, { name: 'widgets', size: 20 })),
+      h('span', { className: 'm3e4dsh-ms-chip', key: '4' }, h(MSIcon, { name: 'animation', size: 20 })),
+      h('span', { className: 'm3e4dsh-ms-chip', key: '5', style: { color: cur.c.tertiary } }, h(MSIcon, { name: 'stars', size: 20 })),
+    ]),
   ])
 }
 
-function PlaygroundCard({ settings, t, onUpdate }) {
+function PlaygroundCard({ settings, t }) {
+  const [setIdx, setSetIdx] = useState(0)
   const [shapeIndex, setShapeIndex] = useState(0)
+  const [autoMorph, setAutoMorph] = useState(false)
   const [pulse, setPulse] = useState(0)
-  const nextShape = () => {
-    setShapeIndex((i) => (i + 1) % MORPH_SHAPES.length)
-    setPulse((p) => p + 1)
+
+  const shapes = MORPH_SETS[setIdx % MORPH_SETS.length]
+  const currentName = (idx) => shapes[((idx % shapes.length) + shapes.length) % shapes.length]
+
+  useEffect(() => {
+    if (!autoMorph) return undefined
+    const timer = setInterval(() => {
+      setShapeIndex((i) => i + 1)
+    }, 1050)
+    return () => clearInterval(timer)
+  }, [autoMorph])
+
+  const nextShape = () => setShapeIndex((i) => i + 1)
+  const nextSet = () => {
+    setSetIdx((s) => s + 1)
+    setShapeIndex(0)
   }
 
   return h('div', { className: 'm3e4dsh-card' }, [
-    h('div', { key: 'head' }, [
-      h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('playgroundLabel')),
-      h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('playgroundDesc')),
+    h('div', { className: 'm3e4dsh-card-head', key: 'head' }, [
+      h('span', { className: 'm3e4dsh-card-icon', key: 'ico' }, h(MSIcon, { name: 'widgets', size: 22 })),
+      h('div', { key: 'txt' }, [
+        h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('playgroundLabel')),
+        h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('playgroundDesc')),
+      ]),
     ]),
-    h('div', { className: 'm3e4dsh-playground', key: 'pg', style: { background: 'var(--dsw-alias-bg-base)' } }, [
+    h('div', { className: 'm3e4dsh-playground', key: 'pg' }, [
       h('div', { className: 'm3e4dsh-shapes', key: 'shapes' }, [
         [
-          ['s1', 0, 64, 'var(--md-sys-color-primary)'],
-          ['s2', 3, 46, 'var(--md-sys-color-tertiary)'],
-          ['s3', 6, 34, 'var(--md-sys-color-secondary)'],
+          ['s1', 0, 68, 'var(--md-sys-color-primary)'],
+          ['s2', 2, 52, 'var(--md-sys-color-tertiary)'],
+          ['s3', 4, 38, 'var(--md-sys-color-secondary)'],
         ].map(([key, offset, size, color]) =>
           h(
             'button',
@@ -249,47 +376,122 @@ function PlaygroundCard({ settings, t, onUpdate }) {
               type: 'button',
               className: 'm3e4dsh-shape-btn',
               key,
-              title: t('morphShape'),
-              'aria-label': t('morphShape'),
+              title: currentName(shapeIndex + offset),
+              'aria-label': `${t('morphShape')}: ${currentName(shapeIndex + offset)}`,
               onClick: nextShape,
             },
             h('m3e-shape', {
-              name: MORPH_SHAPES[(shapeIndex + offset) % MORPH_SHAPES.length],
-              style: { width: `${size}px`, '--m3e-shape-size': `${size}px`, '--m3e-shape-container-color': color },
+              name: currentName(shapeIndex + offset),
+              style: {
+                width: `${size}px`,
+                '--m3e-shape-size': `${size}px`,
+                '--m3e-shape-container-color': color,
+              },
             }),
           ),
         ),
       ]),
+      h('div', { className: 'm3e4dsh-shape-caption', key: 'caption' }, currentName(shapeIndex)),
       h('div', { className: 'm3e4dsh-actions', key: 'actions' }, [
-        h('m3e-button', { key: 'filled', variant: 'filled', onClick: nextShape }, t('morphShape')),
-        h('m3e-button', { key: 'tonal', variant: 'tonal', onClick: nextShape }, t('sampleTonal')),
+        h('m3e-button', { key: 'filled', variant: 'filled', onClick: nextShape }, [
+          h(MSIcon, { slot: 'icon', name: 'auto_awesome', size: 18, key: 'i' }),
+          t('morphShape'),
+        ]),
+        h('m3e-button', { key: 'tonal', variant: 'tonal', onClick: () => setAutoMorph((a) => !a) }, [
+          h(MSIcon, { slot: 'icon', name: autoMorph ? 'pause' : 'play_arrow', size: 18, key: 'i' }),
+          autoMorph ? t('autoMorphOn') : t('autoMorphOff'),
+        ]),
+        h('m3e-button', { key: 'elev', variant: 'elevated', onClick: nextSet }, [
+          h(MSIcon, { slot: 'icon', name: 'category', size: 18, key: 'i' }),
+          t('sampleTonal'),
+        ]),
         h(
-          'm3e-button',
-          { key: 'elev', variant: 'elevated', 'aria-label': t('springFeedback'), title: t('springFeedback'), onClick: () => setPulse((p) => p + 1) },
-          `✦ ${pulse > 0 ? pulse : ''}`,
+          'm3e-icon-button',
+          { key: 'pulse', variant: 'tonal', title: t('springFeedback'), 'aria-label': t('springFeedback'), onClick: () => { nextShape(); setPulse((p) => p + 1) } },
+          h(MSIcon, { name: 'refresh', size: 20 }),
         ),
+        h('span', { key: 'cnt', className: 'm3e4dsh-pulse-count', 'aria-live': 'off' }, pulse > 0 ? `${pulse}` : ''),
+      ]),
+    ]),
+  ])
+}
+
+
+function ThinkingPreviewCard({ settings, t }) {
+  const sample = 'Using Material 3 Expressive spring physics, each new character rises gently while its blur dissolves and opacity blooms into focus.'
+  const [len, setLen] = useState(sample.length)
+  const [running, setRunning] = useState(false)
+
+  const replay = () => {
+    setLen(0)
+    setRunning(true)
+  }
+
+  useEffect(() => {
+    if (!running) return undefined
+    const timer = setInterval(() => {
+      setLen((l) => {
+        if (l >= sample.length) {
+          setRunning(false)
+          return l
+        }
+        return Math.min(sample.length, l + 2)
+      })
+    }, 55)
+    return () => clearInterval(timer)
+  }, [running])
+
+  const isStreaming = running && settings.enabled && settings.thinkAnim
+  return h('div', { className: 'm3e4dsh-card', key: 'think-preview' }, [
+    h('div', { className: 'm3e4dsh-card-head', key: 'head' }, [
+      h('span', { className: 'm3e4dsh-card-icon', key: 'ico' }, h(MSIcon, { name: 'psychology', size: 22 })),
+      h('div', { key: 'txt', style: { flex: 1 } }, [
+        h('h3', { className: 'm3e4dsh-label', key: 'l' }, t('streamPreviewLabel')),
+        h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('streamPreviewDesc')),
+      ]),
+    ]),
+    h('div', { className: `m3e4dsh-think ${isStreaming ? '' : ''}`, 'data-running': isStreaming ? 'true' : 'false', key: 'card' }, [
+      isStreaming && settings.shapeMorph
+        ? h('div', { className: 'm3e4dsh-think-status', key: 'status' }, [
+            h('span', { className: 'm3e4dsh-think-ind-box', key: 'b' }, h('m3e-loading-indicator', { key: 'i' })),
+            h('span', { key: 't' }, t('thinkingLive')),
+          ])
+        : null,
+      h('div', { className: 'm3e4dsh-think-md', key: 'md', style: { whiteSpace: 'pre-wrap', overflowWrap: 'break-word' } },
+        isStreaming ? h(StreamingCharText, { text: sample.slice(0, len), tailSize: 60 }) : sample,
+      ),
+    ]),
+    h('div', { className: 'm3e4dsh-actions', key: 'btn' }, [
+      h('m3e-button', { variant: 'tonal', size: 'small', onClick: replay, key: 'replay' }, [
+        h(MSIcon, { slot: 'icon', name: 'play_arrow', size: 18, key: 'i' }),
+        t('replayStream'),
       ]),
     ]),
   ])
 }
 
 export function SectionIcon({ size = 18 }) {
-  return h(
-    'svg',
-    { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true', style: { display: 'block' } },
-    h('path', { d: NAV_ICON_PATH }),
-  )
+  return h(MSIcon, { name: 'palette', size })
 }
 
 export function createSettingsPage({ subscribeSettings, getSettings, updateSettings, subscribeScheme, isDarkNow, t }) {
   return function M3eSettingsPage() {
     const [settings, setSettings] = useState(() => getSettings())
     const [isDark, setIsDark] = useState(() => isDarkNow())
+    const [heroTick, setHeroTick] = useState(0)
 
     useEffect(() => subscribeSettings(setSettings), [])
     useEffect(() => subscribeScheme(() => setIsDark(isDarkNow())), [])
+    // Re-morph hero shapes whenever seed or palette changes.
+    useEffect(() => {
+      setHeroTick((n) => n + 1)
+    }, [settings.color, settings.variant, settings.contrast])
 
     const update = (patch) => updateSettings(patch)
+
+    const heroShapes = MORPH_SETS[0]
+    const shapeA = heroShapes[heroTick % heroShapes.length]
+    const shapeB = heroShapes[(heroTick + 3) % heroShapes.length]
 
     return h(
       THEME_TAG,
@@ -307,30 +509,56 @@ export function createSettingsPage({ subscribeSettings, getSettings, updateSetti
         { className: 'm3e4dsh-page' },
         h('div', { className: 'm3e4dsh-hero', key: 'hero' }, [
           h('div', { className: 'm3e4dsh-hero-copy', key: 'copy' }, [
+            h('div', { className: 'm3e4dsh-hero-eyebrow', key: 'eyebrow' }, [
+              h(MSIcon, { name: 'auto_awesome', size: 16, key: 'i' }),
+              h('span', { key: 't' }, 'DSH × M3E'),
+            ]),
             h('h2', { className: 'm3e4dsh-hero-title', key: 'title' }, t('title')),
             h('p', { className: 'm3e4dsh-hero-sub', key: 'sub' }, t('subtitle')),
-            h('p', { className: 'm3e4dsh-hero-sub', key: 'hint', style: { opacity: 0.72, fontSize: '12px' } }, t('lightDarkHint')),
+            h('p', { className: 'm3e4dsh-hero-sub', key: 'hint', style: { opacity: 0.78, fontSize: '12px' } }, t('lightDarkHint')),
           ]),
           h('div', { className: 'm3e4dsh-hero-art', key: 'art', 'aria-hidden': 'true' }, [
             h('m3e-shape', {
               key: 'a',
-              name: 'sunny',
-              style: { width: '52px', '--m3e-shape-size': '52px', '--m3e-shape-container-color': 'var(--md-sys-color-primary)' },
+              name: shapeA,
+              style: { width: '56px', '--m3e-shape-size': '56px', '--m3e-shape-container-color': 'var(--md-sys-color-primary)' },
             }),
             h('m3e-shape', {
               key: 'b',
-              name: '4-leaf-clover',
-              style: { width: '40px', '--m3e-shape-size': '40px', '--m3e-shape-container-color': 'var(--md-sys-color-tertiary)' },
+              name: shapeB,
+              style: { width: '42px', '--m3e-shape-size': '42px', '--m3e-shape-container-color': 'var(--md-sys-color-tertiary)' },
             }),
           ]),
         ]),
 
-        h(SwitchRow, {
-          key: 'enabled',
-          title: t('enabledLabel'),
-          desc: t('enabledDesc'),
-          checked: settings.enabled,
-          onChange: (enabled) => update({ enabled }),
+        h(SwitchGroup, {
+          key: 'general-group',
+          items: [
+            {
+              key: 'enabled',
+              title: t('enabledLabel'),
+              desc: t('enabledDesc'),
+              icon: 'palette',
+              checked: settings.enabled,
+              onChange: (enabled) => update({ enabled }),
+            },
+            {
+              key: 'squircle',
+              title: t('shapeLabel'),
+              desc: t('shapeDesc'),
+              icon: 'style',
+              checked: settings.squircle,
+              onChange: (squircle) => update({ squircle }),
+            },
+            {
+              key: 'focus',
+              title: t('strongFocusLabel'),
+              desc: t('strongFocusDesc'),
+              icon: 'tune',
+              checked: settings.strongFocus,
+              onChange: (strongFocus) => update({ strongFocus }),
+            },
+          ],
         }),
 
         h(SeedCard, { key: 'seed', settings, t, onUpdate: update }),
@@ -375,33 +603,40 @@ export function createSettingsPage({ subscribeSettings, getSettings, updateSetti
           ]),
         ]),
 
-        h(SwitchRow, {
-          key: 'squircle',
-          title: t('shapeLabel'),
-          desc: t('shapeDesc'),
-          checked: settings.squircle,
-          onChange: (squircle) => update({ squircle }),
-        }),
-        h(SwitchRow, {
-          key: 'focus',
-          title: t('strongFocusLabel'),
-          desc: t('strongFocusDesc'),
-          checked: settings.strongFocus,
-          onChange: (strongFocus) => update({ strongFocus }),
+        h(SwitchGroup, {
+          key: 'think-group',
+          label: t('thinkGroupLabel'),
+          items: [
+            {
+              key: 'thinkAnim',
+              title: t('thinkAnimLabel'),
+              desc: t('thinkAnimDesc'),
+              icon: 'psychology',
+              checked: settings.thinkAnim,
+              onChange: (thinkAnim) => update({ thinkAnim }),
+            },
+            {
+              key: 'shapeMorph',
+              title: t('shapeMorphLabel'),
+              desc: t('shapeMorphDesc'),
+              icon: 'widgets',
+              checked: settings.shapeMorph,
+              onChange: (shapeMorph) => update({ shapeMorph }),
+            },
+          ],
         }),
 
-        h(PlaygroundCard, { key: 'playground', settings, t, onUpdate: update }),
+        h(PlaygroundCard, { key: 'playground', settings, t }),
+        h(ThinkingPreviewCard, { key: 'think-preview-card', settings, t }),
 
         h('div', { className: 'm3e4dsh-actions', key: 'footer-actions' }, [
           h(
             'm3e-button',
-            {
-              key: 'reset',
-              variant: 'outlined',
-              onClick: () => update({ ...DEFAULT_SETTINGS }),
-            },
-            h('m3e-icon', { slot: 'icon', name: iconName('refresh'), key: 'i' }),
-            t('resetLabel'),
+            { key: 'reset', variant: 'outlined', onClick: () => update({ ...DEFAULT_SETTINGS }) },
+            [
+              h(MSIcon, { slot: 'icon', name: 'refresh', size: 18, key: 'i' }),
+              t('resetLabel'),
+            ],
           ),
         ]),
         h('div', { className: 'm3e4dsh-note', key: 'note' }, t('footerNote')),
