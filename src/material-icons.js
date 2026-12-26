@@ -51,6 +51,14 @@ function isSpinningContext(svg, host) {
 
 function matchInlineSymbol(svg, host) {
   if (isSpinningContext(svg, host)) return null
+  const inMenuItem = host.getAttribute('role') === 'menuitem' || host.getAttribute('role') === 'menuitemradio'
+  if (inMenuItem) {
+    const txt = (host.textContent || '').trim()
+    if (/意见反馈|feedback/i.test(txt)) return svg.dataset.m3e4dshMs === 'feedback' ? 'feedback' : 'feedback'
+    if (/退出登录|sign out|log ?out/i.test(txt)) return 'logout'
+    if (/^登录$|^sign in$/i.test(txt)) return 'login'
+    if (svg.hasAttribute('data-icon')) return null // sprite already Material Symbols
+  }
   if (svg.dataset.m3e4dshMs) return svg.dataset.m3e4dshMs
   const vb = svg.getAttribute('viewBox') || ''
   if (BRAND_VB.test(vb)) return null
@@ -78,7 +86,9 @@ function matchInlineSymbol(svg, host) {
   if (/上传|upload/i.test(aria)) return 'upload'
   if (/关闭|close/i.test(aria)) return 'close'
   if (/更多|more/i.test(aria) && !/视图/.test(aria)) return 'more_horiz'
-  if (/发送|send/i.test(aria)) return 'send'
+  if (/意见反馈|feedback/i.test(aria)) return 'feedback'
+  if (/退出登录|sign out|logout/i.test(aria)) return 'logout'
+  if (/发送|send/i.test(aria) && !/意见反馈/.test(aria)) return 'send'
   if (/语音|麦克风|mic/i.test(aria)) return 'mic'
   if (/新建|new chat/i.test(aria) && !BRAND_VB.test(vb) && vb === '0 0 16 16') return 'add_comment'
   if (/打开|open/i.test(aria) && vb === '0 0 16 16') return 'open_in_new'
@@ -135,9 +145,10 @@ export function installMaterialIcons(ctx) {
   }
 
   const applyInline = () => {
-    const nodes = document.querySelectorAll('button svg:not([data-icon]), a svg:not([data-icon]), [role="button"] svg:not([data-icon])')
+    const nodes = document.querySelectorAll('button svg:not([data-icon]), a svg:not([data-icon]), [role="button"] svg:not([data-icon]), [role="menuitem"] svg, [role="menuitemradio"] svg')
     for (const svg of nodes) {
       if (svg.closest('.m3e4dsh-page') || svg.closest('m3e-icon') || svg.classList.contains('m3e4dsh-ms')) continue
+      if (svg.closest('[data-slot="settings.section.icon"]')) continue
       const host = svg.closest('button, a, [role="button"]')
       if (!host) continue
       const name = matchInlineSymbol(svg, host)

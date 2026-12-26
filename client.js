@@ -28052,8 +28052,8 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-bg-mask-photo": both("rgba(0, 0, 0, 0.88)"),
     "--dsw-alias-bg-document-preview": r7("surface-container-low"),
     "--dsw-alias-bg-document-selection": pair(withAlpha(light.primary, 0.3 * 255), withAlpha(dark.primary, 0.3 * 255)),
-    "--dsw-alias-border-l1": r7("border-faint"),
-    "--dsw-alias-border-l2": r7("border-soft"),
+    "--dsw-alias-border-l1": r7("outline-variant"),
+    "--dsw-alias-border-l2": r7("outline-variant"),
     "--dsw-alias-border-l3": r7("outline-variant"),
     "--dsw-alias-border-l4": r7("outline"),
     "--dsw-alias-border-l2-darkmode-thin": r7("border-soft"),
@@ -28064,13 +28064,10 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-brand-primary-new-colorprimary-new-color": r7("primary"),
     "--dsw-alias-brand-text": r7("primary"),
     "--dsw-alias-button-primary-fill": r7("primary"),
-    "--dsw-alias-button-primary-hover": pair(
-      withAlpha(light.primary, 0.92 * 255),
-      withAlpha(dark.primary, 0.92 * 255)
-    ),
+    "--dsw-alias-button-primary-hover": both("color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%)"),
     "--dsw-alias-button-primary-dimmed": r7("primary-container"),
     "--dsw-alias-button-info-fill": r7("primary"),
-    "--dsw-alias-button-info-hover": pair(light.primary, dark.primary),
+    "--dsw-alias-button-info-hover": both("color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%)"),
     "--dsw-alias-button-contrast-fill": r7("inverse-surface"),
     "--dsw-alias-button-elevated-fill": r7("surface-container-low"),
     "--dsw-alias-button-floating-fill": r7("surface-container-lowest"),
@@ -28228,10 +28225,14 @@ function previewVariantColors(seedHex, variantId, isDark = false) {
   const hex = normalizeHexColor(seedHex) || DEFAULT_SETTINGS.color;
   const scheme = getScheme({ color: hex, variant: variantId, contrast: "standard" }, isDark);
   const colors = new MaterialDynamicColors2();
+  const pick = (c4) => hexFromArgb2(c4.getArgb(scheme));
   return {
-    primary: hexFromArgb2(colors.primary().getArgb(scheme)),
-    primaryContainer: hexFromArgb2(colors.primaryContainer().getArgb(scheme)),
-    tertiary: hexFromArgb2(colors.tertiary().getArgb(scheme))
+    primary: pick(colors.primary()),
+    onPrimary: pick(colors.onPrimary()),
+    primaryContainer: pick(colors.primaryContainer()),
+    onPrimaryContainer: pick(colors.onPrimaryContainer()),
+    tertiary: pick(colors.tertiary()),
+    onTertiary: pick(colors.onTertiary())
   };
 }
 
@@ -28300,12 +28301,15 @@ ${settings.squircle ? `
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-radius: var(--md-sys-shape-corner-large);
-  box-shadow: var(--md-sys-elevation-level2);
+  box-shadow: var(--md-sys-elevation-level3);
   border-color: transparent;
+  padding: 4px !important;
 }
 [role="menu"], [role="listbox"] {
   background-color: var(--md-sys-color-surface-container);
   border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-level3);
+  padding: 4px;
 }
 [role="menu"] [role="menuitem"],
 [role="menu"] [role="menuitemradio"],
@@ -28314,7 +28318,9 @@ ${settings.squircle ? `
 [data-context-menu] [role="menuitem"] {
   min-height: 44px;
   border-radius: 12px;
-  margin-inline: 4px;
+  margin-inline: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box;
   color: var(--md-sys-color-on-surface);
   transition: background-color 150ms var(--m3e4dsh-ease-fast-effects), color 150ms var(--m3e4dsh-ease-fast-effects);
 }
@@ -28511,9 +28517,11 @@ var SETTINGS_CSS = `
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 4px 24px 32px 4px;
-  max-width: 760px;
+  gap: 16px;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   color: var(--dsw-alias-label-primary);
   font-family: 'Google Sans Flex', 'Noto Sans SC', var(--dsw-font-family);
 }
@@ -28522,8 +28530,9 @@ var SETTINGS_CSS = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 22px;
+  gap: 16px;
+  padding: 24px;
+  min-width: 0;
   border-radius: 28px;
   background: var(--md-sys-color-primary-container, var(--dsw-alias-bg-layer-2));
   color: var(--md-sys-color-on-primary-container, var(--dsw-alias-label-primary));
@@ -28549,10 +28558,11 @@ var SETTINGS_CSS = `
   flex: none;
 }
 .m3e4dsh-card {
-  padding: 18px 20px;
+  padding: 20px;
   border-radius: 24px;
   background: var(--dsw-alias-bg-layer-1, var(--md-sys-color-surface-container-low));
-  border: 1px solid var(--md-sys-color-outline, var(--dsw-alias-border-l1, transparent));
+  border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l1, transparent));
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -28601,7 +28611,7 @@ var SETTINGS_CSS = `
   height: 40px;
   width: 112px;
   border-radius: 12px;
-  border: 1.5px solid var(--md-sys-color-outline, var(--dsw-alias-border-l3));
+  border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l3));
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
   padding: 0 12px;
@@ -28623,7 +28633,7 @@ var SETTINGS_CSS = `
   gap: 10px;
   padding: 9px 12px;
   border-radius: 16px;
-  border: 1.5px solid var(--md-sys-color-outline, var(--dsw-alias-border-l2));
+  border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
   font: inherit;
@@ -28673,7 +28683,10 @@ var SETTINGS_CSS = `
   padding: 1px 5px;
 }
 @media (max-width: 700px) {
-  .m3e4dsh-page { padding-right: 8px; }
+  .m3e4dsh-page { padding: 0 !important; max-width: 100% !important; }
+  .m3e4dsh-card { padding: 16px; border-radius: 20px; }
+  .m3e4dsh-palette-dropdown, .m3e4dsh-page m3e-dropdown, .m3e4dsh-page m3e-text-field { min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .m3e4dsh-hex-wrap { min-width: 0 !important; flex: 1 1 120px; }
   .m3e4dsh-hero { flex-direction: column; align-items: flex-start; }
   .m3e4dsh-seg-row { flex-direction: column; align-items: flex-start; }
   .m3e4dsh-seg-row m3e-segmented-button { width: 100%; min-width: 0; }
@@ -28822,14 +28835,24 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
     animation: m3e4dsh-menu-pop 380ms var(--m3e4dsh-ease-default-spatial) backwards;
   }
 }
+[data-menu-material],
+[data-menu-material][role="menu"] {
+  padding: 4px !important;
+  border-radius: var(--md-sys-shape-corner-large) !important;
+  box-shadow: var(--md-sys-elevation-level3) !important;
+  max-width: min(360px, calc(100vw - 24px));
+}
 [data-menu-material] [role="menuitem"],
 [role="menu"] [role="menuitem"],
 [role="menu"] [role="menuitemradio"],
 [role="menu"] [role="menuitemcheckbox"],
 [data-context-menu] [role="menuitem"] {
-  border-radius: 12px;
-  min-height: 44px;
-  margin-inline: 6px;
+  border-radius: 12px !important;
+  min-height: 44px !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
   transition: background-color 150ms ease, transform 300ms var(--m3e4dsh-ease-fast-spatial), border-radius 300ms var(--m3e4dsh-ease-default-spatial);
 }
 [data-menu-material] [role="menuitem"]:active,
@@ -28840,25 +28863,30 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 
 /* ── Native settings lists -> M3 segmented ListItem geometry ─────────────── */
 [data-m3e4dsh-seg-group] {
-  gap: 3px !important;
+  gap: 2px !important;
+  row-gap: 2px !important;
+  column-gap: 0 !important;
 }
-[data-m3e4dsh-seg] {
+div[data-m3e4dsh-seg][data-m3e4dsh-seg] {
   background: var(--md-sys-color-surface-container) !important;
   background-color: var(--md-sys-color-surface-container) !important;
-  border: 1px solid transparent !important;
-  border-bottom-width: 0 !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
   box-shadow: none !important;
   padding: 14px 18px;
   transition: background-color 180ms ease, border-radius 420ms var(--m3e4dsh-ease-default-spatial), transform 300ms var(--m3e4dsh-ease-fast-spatial);
 }
-[data-m3e4dsh-seg]:hover {
+div[data-m3e4dsh-seg][data-m3e4dsh-seg]:hover {
   background: var(--md-sys-color-surface-container-high) !important;
 }
-[data-m3e4dsh-seg-pos="first"] { border-radius: 24px 24px 10px 10px !important; }
-[data-m3e4dsh-seg-pos="middle"] { border-radius: 10px !important; }
-[data-m3e4dsh-seg-pos="last"] { border-radius: 10px 10px 24px 24px !important; }
-[data-m3e4dsh-seg-pos="only"] { border-radius: 24px !important; }
-[data-m3e4dsh-seg-group] [data-m3e4dsh-seg] > div:last-child, [data-m3e4dsh-seg][class*="_row"] { border-bottom-color: transparent !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="first"] { border-radius: 24px 24px 10px 10px !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="middle"] { border-radius: 10px !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="last"] { border-radius: 10px 10px 24px 24px !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="only"] { border-radius: 24px !important; }
+[data-m3e4dsh-seg-group] div[data-m3e4dsh-seg][data-m3e4dsh-seg] > div:last-child, div[data-m3e4dsh-seg][data-m3e4dsh-seg][class*="_row"] { border-bottom-color: transparent !important; }
 
 /* ── Native dropdown selector buttons -> M3 tonal select pill ───────────── */
 [data-m3e4dsh-select-btn] {
@@ -28967,7 +28995,7 @@ var COMPONENT_PAGE_CSS = `
 /* Grouped m3e-list variant="segmented" */
 .m3e4dsh-list-section { display: flex; flex-direction: column; gap: 10px; }
 .m3e4dsh-group-label {
-  margin: 0 0 0 6px;
+  margin: 0;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -29001,7 +29029,7 @@ var COMPONENT_PAGE_CSS = `
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  border: 1.5px solid var(--md-sys-color-outline, var(--dsw-alias-border-l3));
+  border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l3));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -29015,20 +29043,33 @@ var COMPONENT_PAGE_CSS = `
 .m3e4dsh-color-well:hover { border-radius: 20px; transform: scale(1.05); }
 .m3e4dsh-color-well input[type="color"] {
   position: absolute;
-  inset: -8px;
-  width: 70px;
-  height: 70px;
-  opacity: 0.25;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  margin: 0;
+  padding: 0;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
   cursor: pointer;
 }
-.m3e4dsh-color-well > svg { position: absolute; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(255,255,255,0.6)); }
+.m3e4dsh-color-well input[type="color"]::-webkit-color-swatch-wrapper { padding: 0 !important; }
+.m3e4dsh-color-well input[type="color"]::-webkit-color-swatch { border: none !important; border-radius: 0 !important; box-shadow: none !important; }
 .m3e4dsh-hex-wrap { flex: 1 1 200px; min-width: 180px; }
 .m3e4dsh-hex-wrap m3e-text-field { width: 100%; font-family: 'Google Sans Code', 'Noto Sans SC', monospace; }
 .m3e4dsh-random-btn { flex: none; }
 
 /* Palette dropdown */
 .m3e4dsh-palette-select-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
-.m3e4dsh-palette-dropdown { flex: 1 1 280px; min-width: 240px; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
+.m3e4dsh-palette-dropdown { flex: 1 1 280px; min-width: 240px; max-width: 100%; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
+.m3e4dsh-page m3e-text-field, .m3e4dsh-page m3e-dropdown {
+  --m3e-form-field-outline-color: var(--md-sys-color-outline-variant);
+  --m3e-form-field-focused-outline-color: var(--md-sys-color-primary);
+  --m3e-form-field-container-shape: 14px;
+  max-width: 100%;
+}
 .m3e4dsh-opt-dots { display: inline-flex; align-items: center; width: 28px; height: 22px; }
 .m3e4dsh-opt-dots i { width: 14px; height: 14px; border-radius: 999px; display: inline-block; border: 2px solid var(--md-sys-color-surface, #fff); }
 .m3e4dsh-opt-dots i + i { margin-left: -6px; }
@@ -29055,7 +29096,7 @@ var COMPONENT_PAGE_CSS = `
   padding: 20px 16px 16px;
   border-radius: 22px;
   background: var(--dsw-alias-bg-base);
-  border: 1px dashed var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
+  border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
 }
 .m3e4dsh-shapes { gap: 20px; min-height: 76px; }
 .m3e4dsh-shape-btn {
@@ -29098,9 +29139,47 @@ var COMPONENT_PAGE_CSS = `
 
 
 
-[data-m3e4dsh-seg] {
-  margin-block: 1.5px !important;
-  padding: 13px 18px !important;
+div[data-m3e4dsh-seg][data-m3e4dsh-seg] {
+  margin-block: 0 !important;
+  padding: 14px 16px !important;
+}
+
+
+
+/* Host native switches replaced by real <m3e-switch> (M3 52x32 track spec) */
+.m3e4dsh-switch-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 52px;
+  height: 32px;
+  vertical-align: middle;
+}
+
+/* Mobile M3 spec: no horizontal overflow, 48dp touch targets */
+@media (max-width: 767px) {
+  [role="menu"], [data-menu-material] { max-width: calc(100vw - 24px) !important; }
+  [role="menu"] [role="menuitem"], [role="menu"] [role="menuitemradio"], [role="menu"] [role="menuitemcheckbox"] { min-height: 48px !important; }
+  div[data-m3e4dsh-seg][data-m3e4dsh-seg] { min-height: 52px; }
+  .m3e4dsh-playground { padding: 16px 10px 12px; }
+  .m3e4dsh-shapes { gap: 14px; }
+}
+
+
+div[data-m3e4dsh-seg][data-m3e4dsh-seg]::before,
+div[data-m3e4dsh-seg][data-m3e4dsh-seg]::after {
+  content: none !important;
+  display: none !important;
+}
+div[data-m3e4dsh-seg][data-m3e4dsh-seg] [class*="_divider"] { display: none !important; }
+[class*="_themeCube"] {
+  border-color: var(--md-sys-color-outline-variant) !important;
+  border-radius: 16px !important;
+}
+@media (max-width: 767px) {
+  [data-composer-card] [class*="_trigger"],
+  [data-composer-card] [class*="_select"] { min-height: 36px !important; }
 }
 
 `;
@@ -29567,7 +29646,12 @@ var MS_PATHS = Object.freeze({
   "stop_circle": "M360 -320L600 -320Q617 -320 629 -332Q640 -343 640 -360L640 -600Q640 -617 629 -629Q617 -640 600 -640L360 -640Q343 -640 332 -629Q320 -617 320 -600L320 -360Q320 -343 332 -332Q343 -320 360 -320ZM480 -80Q397 -80 324 -112Q251 -143 197 -197Q143 -251 112 -324Q80 -397 80 -480Q80 -563 112 -636Q143 -709 197 -763Q251 -817 324 -849Q397 -880 480 -880Q563 -880 636 -849Q709 -817 763 -763Q817 -709 849 -636Q880 -563 880 -480Q880 -397 849 -324Q817 -251 763 -197Q709 -143 636 -112Q563 -80 480 -80ZM480 -160Q614 -160 707 -253Q800 -346 800 -480Q800 -614 707 -707Q614 -800 480 -800Q346 -800 253 -707Q160 -614 160 -480Q160 -346 253 -253Q346 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Z",
   "check_circle": "M424 -408L338 -494Q327 -505 310 -505Q293 -505 282 -494Q271 -483 271 -466Q271 -449 282 -438L396 -324Q408 -312 424 -312Q440 -312 452 -324L678 -550Q689 -561 689 -578Q689 -595 678 -606Q667 -617 650 -617Q633 -617 622 -606ZM480 -80Q397 -80 324 -112Q251 -143 197 -197Q143 -251 112 -324Q80 -397 80 -480Q80 -563 112 -636Q143 -709 197 -763Q251 -817 324 -849Q397 -880 480 -880Q563 -880 636 -849Q709 -817 763 -763Q817 -709 849 -636Q880 -563 880 -480Q880 -397 849 -324Q817 -251 763 -197Q709 -143 636 -112Q563 -80 480 -80ZM480 -160Q614 -160 707 -253Q800 -346 800 -480Q800 -614 707 -707Q614 -800 480 -800Q346 -800 253 -707Q160 -614 160 -480Q160 -346 253 -253Q346 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Z",
   "arrow_forward": "M647 -440L200 -440Q183 -440 172 -452Q160 -463 160 -480Q160 -497 172 -509Q183 -520 200 -520L647 -520L451 -716Q439 -728 440 -744Q440 -760 452 -772Q464 -783 480 -784Q496 -784 508 -772L772 -508Q778 -502 781 -495Q783 -488 783 -480Q783 -472 781 -465Q778 -458 772 -452L508 -188Q497 -177 481 -177Q464 -177 452 -188Q440 -200 440 -217Q440 -233 452 -245Z",
-  "arrow_back": "M313 -440L509 -244Q521 -232 521 -216Q520 -200 508 -188Q496 -177 480 -177Q464 -176 452 -188L188 -452Q182 -458 180 -465Q177 -472 177 -480Q177 -488 180 -495Q182 -502 188 -508L452 -772Q463 -783 480 -783Q496 -783 508 -772Q520 -760 520 -744Q520 -727 508 -715L313 -520L760 -520Q777 -520 789 -509Q800 -497 800 -480Q800 -463 789 -452Q777 -440 760 -440Z"
+  "arrow_back": "M313 -440L509 -244Q521 -232 521 -216Q520 -200 508 -188Q496 -177 480 -177Q464 -176 452 -188L188 -452Q182 -458 180 -465Q177 -472 177 -480Q177 -488 180 -495Q182 -502 188 -508L452 -772Q463 -783 480 -783Q496 -783 508 -772Q520 -760 520 -744Q520 -727 508 -715L313 -520L760 -520Q777 -520 789 -509Q800 -497 800 -480Q800 -463 789 -452Q777 -440 760 -440Z",
+  "feedback": "M480 -360Q497 -360 509 -372Q520 -383 520 -400Q520 -417 509 -429Q497 -440 480 -440Q463 -440 452 -429Q440 -417 440 -400Q440 -383 452 -372Q463 -360 480 -360ZM480 -520Q480 -520 489 -520Q497 -520 509 -532Q520 -543 520 -560L520 -720Q520 -737 509 -749Q497 -760 480 -760Q463 -760 452 -749Q440 -737 440 -720L440 -560Q440 -543 452 -532Q463 -520 480 -520ZM240 -240L148 -148Q129 -129 105 -140Q80 -150 80 -177L80 -800Q80 -833 104 -857Q127 -880 160 -880L800 -880Q833 -880 857 -857Q880 -833 880 -800L880 -320Q880 -287 857 -264Q833 -240 800 -240ZM206 -320L800 -320Q800 -320 800 -320Q800 -320 800 -320L800 -800Q800 -800 800 -800Q800 -800 800 -800L160 -800Q160 -800 160 -800Q160 -800 160 -800L160 -275ZM160 -320L160 -320L160 -800Q160 -800 160 -800Q160 -800 160 -800L160 -800Q160 -800 160 -800Q160 -800 160 -800L160 -320Q160 -320 160 -320Q160 -320 160 -320Z",
+  "login": "M520 -120Q503 -120 492 -132Q480 -143 480 -160Q480 -177 492 -189Q503 -200 520 -200L760 -200Q760 -200 760 -200Q760 -200 760 -200L760 -760Q760 -760 760 -760Q760 -760 760 -760L520 -760Q503 -760 492 -772Q480 -783 480 -800Q480 -817 492 -829Q503 -840 520 -840L760 -840Q793 -840 817 -817Q840 -793 840 -760L840 -200Q840 -167 817 -144Q793 -120 760 -120ZM447 -440L160 -440Q143 -440 132 -452Q120 -463 120 -480Q120 -497 132 -509Q143 -520 160 -520L447 -520L372 -595Q361 -606 361 -622Q361 -638 372 -650Q383 -662 400 -663Q417 -663 429 -651L572 -508Q584 -496 584 -480Q584 -464 572 -452L429 -309Q417 -297 401 -298Q384 -298 372 -310Q361 -322 362 -339Q362 -355 373 -366Z",
+  "logout": "M200 -120Q167 -120 144 -144Q120 -167 120 -200L120 -760Q120 -793 144 -817Q167 -840 200 -840L440 -840Q457 -840 469 -829Q480 -817 480 -800Q480 -783 469 -772Q457 -760 440 -760L200 -760Q200 -760 200 -760Q200 -760 200 -760L200 -200Q200 -200 200 -200Q200 -200 200 -200L440 -200Q457 -200 469 -189Q480 -177 480 -160Q480 -143 469 -132Q457 -120 440 -120ZM687 -440L400 -440Q383 -440 372 -452Q360 -463 360 -480Q360 -497 372 -509Q383 -520 400 -520L687 -520L612 -595Q601 -606 601 -622Q601 -638 612 -650Q623 -662 640 -663Q657 -663 669 -651L812 -508Q824 -496 824 -480Q824 -464 812 -452L669 -309Q657 -297 641 -298Q624 -298 612 -310Q601 -322 602 -339Q602 -355 613 -366Z",
+  "star": "M354 -287L480 -363L606 -286L573 -430L684 -526L538 -539L480 -675L422 -540L276 -527L387 -430ZM480 -269L314 -169Q303 -162 291 -163Q279 -164 270 -171Q261 -178 256 -189Q251 -199 254 -212L298 -401L151 -528Q141 -537 139 -549Q136 -560 140 -571Q144 -582 152 -589Q160 -596 174 -598L368 -615L443 -793Q448 -805 459 -811Q469 -817 480 -817Q491 -817 502 -811Q512 -805 517 -793L592 -615L786 -598Q800 -596 808 -589Q816 -582 820 -571Q824 -560 822 -549Q819 -537 809 -528L662 -401L706 -212Q709 -199 704 -189Q699 -178 690 -171Q681 -164 669 -163Q657 -162 646 -169ZM480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470Z",
+  "help": "M478 -240Q478 -240 489 -240Q499 -240 514 -255Q528 -269 528 -290Q528 -311 514 -326Q499 -340 478 -340Q457 -340 443 -326Q428 -311 428 -290Q428 -269 443 -255Q457 -240 478 -240ZM480 -80Q397 -80 324 -112Q251 -143 197 -197Q143 -251 112 -324Q80 -397 80 -480Q80 -563 112 -636Q143 -709 197 -763Q251 -817 324 -849Q397 -880 480 -880Q563 -880 636 -849Q709 -817 763 -763Q817 -709 849 -636Q880 -563 880 -480Q880 -397 849 -324Q817 -251 763 -197Q709 -143 636 -112Q563 -80 480 -80ZM480 -160Q614 -160 707 -253Q800 -346 800 -480Q800 -614 707 -707Q614 -800 480 -800Q346 -800 253 -707Q160 -614 160 -480Q160 -346 253 -253Q346 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480ZM484 -652Q509 -652 528 -636Q546 -620 546 -596Q546 -574 533 -557Q519 -540 502 -525Q479 -505 462 -481Q444 -457 444 -427Q444 -413 455 -404Q465 -394 479 -394Q494 -394 505 -404Q515 -414 518 -429Q522 -450 536 -467Q550 -483 566 -498Q589 -520 606 -546Q622 -572 622 -604Q622 -655 581 -688Q539 -720 484 -720Q446 -720 412 -704Q377 -688 359 -655Q352 -643 355 -630Q357 -616 368 -609Q382 -601 397 -604Q412 -607 422 -621Q433 -636 450 -644Q466 -652 484 -652Z"
 });
 
 // src/material-icons.js
@@ -29613,6 +29697,14 @@ function isSpinningContext(svg, host) {
 }
 function matchInlineSymbol(svg, host) {
   if (isSpinningContext(svg, host)) return null;
+  const inMenuItem = host.getAttribute("role") === "menuitem" || host.getAttribute("role") === "menuitemradio";
+  if (inMenuItem) {
+    const txt = (host.textContent || "").trim();
+    if (/意见反馈|feedback/i.test(txt)) return svg.dataset.m3e4dshMs === "feedback" ? "feedback" : "feedback";
+    if (/退出登录|sign out|log ?out/i.test(txt)) return "logout";
+    if (/^登录$|^sign in$/i.test(txt)) return "login";
+    if (svg.hasAttribute("data-icon")) return null;
+  }
   if (svg.dataset.m3e4dshMs) return svg.dataset.m3e4dshMs;
   const vb = svg.getAttribute("viewBox") || "";
   if (BRAND_VB.test(vb)) return null;
@@ -29638,7 +29730,9 @@ function matchInlineSymbol(svg, host) {
   if (/上传|upload/i.test(aria)) return "upload";
   if (/关闭|close/i.test(aria)) return "close";
   if (/更多|more/i.test(aria) && !/视图/.test(aria)) return "more_horiz";
-  if (/发送|send/i.test(aria)) return "send";
+  if (/意见反馈|feedback/i.test(aria)) return "feedback";
+  if (/退出登录|sign out|logout/i.test(aria)) return "logout";
+  if (/发送|send/i.test(aria) && !/意见反馈/.test(aria)) return "send";
   if (/语音|麦克风|mic/i.test(aria)) return "mic";
   if (/新建|new chat/i.test(aria) && !BRAND_VB.test(vb) && vb === "0 0 16 16") return "add_comment";
   if (/打开|open/i.test(aria) && vb === "0 0 16 16") return "open_in_new";
@@ -29690,9 +29784,10 @@ function installMaterialIcons(ctx) {
     delete svg.dataset.m3e4dshMs;
   };
   const applyInline = () => {
-    const nodes = document.querySelectorAll('button svg:not([data-icon]), a svg:not([data-icon]), [role="button"] svg:not([data-icon])');
+    const nodes = document.querySelectorAll('button svg:not([data-icon]), a svg:not([data-icon]), [role="button"] svg:not([data-icon]), [role="menuitem"] svg, [role="menuitemradio"] svg');
     for (const svg of nodes) {
       if (svg.closest(".m3e4dsh-page") || svg.closest("m3e-icon") || svg.classList.contains("m3e4dsh-ms")) continue;
+      if (svg.closest('[data-slot="settings.section.icon"]')) continue;
       const host = svg.closest('button, a, [role="button"]');
       if (!host) continue;
       const name = matchInlineSymbol(svg, host);
@@ -29923,11 +30018,135 @@ function createReasoningBody({ getSettings, t: t5 }) {
 // src/m3e-enhancer.js
 function installNativeEnhancer({ getSettings }) {
   const spinners = /* @__PURE__ */ new Map();
+  const switches = /* @__PURE__ */ new Map();
   const segTagged = /* @__PURE__ */ new Set();
-  const inputTagged = /* @__PURE__ */ new Set();
+  const inputInline = /* @__PURE__ */ new Map();
   const selectTagged = /* @__PURE__ */ new Set();
   let disposed = false;
   let scheduled = false;
+  let focusedInput = null;
+  const INPUT_PROPS = ["background-color", "border", "border-color", "border-width", "border-style", "border-radius", "box-shadow", "outline", "min-height"];
+  const applyInputStyle = (input, rec) => {
+    const isSearch = /search/i.test(String(input.className)) || input.getAttribute("type") === "search";
+    const focused = focusedInput === input;
+    const radius = isSearch ? "999px" : focused ? "16px" : "14px";
+    const borderColor = focused ? "var(--md-sys-color-primary)" : "var(--md-sys-color-outline-variant)";
+    const values = {
+      "background-color": focused ? "var(--md-sys-color-surface-container)" : "var(--md-sys-color-surface-container-low)",
+      border: focused ? `2px solid ${borderColor}` : `1.5px solid ${borderColor}`,
+      "border-radius": radius,
+      "box-shadow": "none",
+      outline: "none",
+      "min-height": "40px"
+    };
+    for (const [k2, v2] of Object.entries(values)) {
+      input.style.setProperty(k2, v2, "important");
+    }
+    input.setAttribute("data-m3e4dsh-input", "true");
+    if (rec && rec.wrap && rec.wrap.el) {
+      rec.wrap.el.style.setProperty("border", "none", "important");
+      rec.wrap.el.style.setProperty("box-shadow", "none", "important");
+      rec.wrap.el.style.setProperty("background-color", "transparent", "important");
+    }
+  };
+  const restoreInputStyles = (input, rec) => {
+    for (const [k2, v2] of rec.orig) {
+      if (v2 === null) input.style.removeProperty(k2);
+      else input.style.setProperty(k2, v2, rec.prios.get(k2) || "");
+    }
+    input.removeAttribute("data-m3e4dsh-input");
+    if (rec.wrap && rec.wrap.el) {
+      for (const [k2, v2] of Object.entries(rec.wrap.orig)) {
+        if (v2 === null || v2 === "") rec.wrap.el.style.removeProperty(k2);
+        else rec.wrap.el.style.setProperty(k2, v2, rec.wrap.prios[k2] || "");
+      }
+    }
+  };
+  const clearInputInline = () => {
+    for (const [input, rec] of inputInline) restoreInputStyles(input, rec);
+    inputInline.clear();
+    focusedInput = null;
+  };
+  const restoreSwitches = () => {
+    for (const [btn, rec] of switches) {
+      btn.style.display = rec.origDisplay;
+      rec.slot.remove();
+    }
+    switches.clear();
+  };
+  const syncOneSwitch = (btn, rec) => {
+    const hostChecked = btn.getAttribute("aria-checked") === "true";
+    const disabled = Boolean(btn.disabled) || btn.getAttribute("aria-disabled") === "true";
+    let targetChecked = hostChecked;
+    if (rec.pending !== null && rec.pending !== void 0) {
+      if (hostChecked === rec.pending || Date.now() - rec.pendingAt > 1600) {
+        rec.pending = null;
+      } else {
+        targetChecked = rec.pending;
+      }
+    }
+    if (rec.sw.checked !== targetChecked) rec.sw.checked = targetChecked;
+    if (rec.sw.disabled !== disabled) rec.sw.disabled = disabled;
+    const label = btn.getAttribute("aria-label") || rec.label || "";
+    if (label && rec.sw.getAttribute("aria-label") !== label) rec.sw.setAttribute("aria-label", label);
+  };
+  const syncSwitches = (want) => {
+    if (!want) {
+      restoreSwitches();
+      return;
+    }
+    for (const btn of document.querySelectorAll('button[role="switch"]')) {
+      if (btn.closest(".m3e4dsh-page") || switches.has(btn) || !btn.isConnected) continue;
+      if (btn.closest("[data-composer-card]")) continue;
+      const rect = btn.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) {
+        continue;
+      }
+      const slot = document.createElement("span");
+      slot.className = "m3e4dsh-switch-slot";
+      const sw = document.createElement("m3e-switch");
+      slot.appendChild(sw);
+      const origDisplay = btn.style.display || "";
+      btn.style.display = "none";
+      if (btn.parentNode) btn.after(slot);
+      let rowLabel = "";
+      const row = btn.closest('div[class*="_row"]');
+      if (row) {
+        const titleEl = row.querySelector('[class*="_title"]');
+        rowLabel = titleEl ? titleEl.textContent.trim() : "";
+      }
+      const rec = { slot, sw, origDisplay, label: rowLabel, pending: null, pendingAt: 0 };
+      sw.addEventListener("change", () => {
+        if (!btn.isConnected || btn.disabled) return;
+        rec.pending = sw.checked;
+        rec.pendingAt = Date.now();
+        btn.click();
+        const tick = (n5) => {
+          if (rec.pending === null || n5 <= 0) {
+            syncOneSwitch(btn, rec);
+            return;
+          }
+          syncOneSwitch(btn, rec);
+          setTimeout(() => tick(n5 - 1), 150);
+        };
+        tick(12);
+      });
+      switches.set(btn, rec);
+      syncOneSwitch(btn, rec);
+    }
+    for (const [btn, rec] of switches) {
+      if (!btn.isConnected || btn.closest(".m3e4dsh-page")) {
+        btn.style.display = rec.origDisplay;
+        rec.slot.remove();
+        switches.delete(btn);
+        continue;
+      }
+      if (rec.slot.previousElementSibling !== btn && btn.parentNode) {
+        btn.after(rec.slot);
+      }
+      syncOneSwitch(btn, rec);
+    }
+  };
   const restoreSpinners = () => {
     for (const [target, rec] of spinners) {
       target.style.display = rec.origDisplay;
@@ -29957,7 +30176,7 @@ function installNativeEnhancer({ getSettings }) {
       ind.style.width = `${size}px`;
       slot.appendChild(ind);
       if (t5.parentNode) t5.after(slot);
-      spinners.set(t5, { slot, ind, origDisplay });
+      spinners.set(t5, { slot, origDisplay });
     }
     for (const [target, rec] of spinners) {
       if (!target.isConnected || !target.parentNode) {
@@ -29994,21 +30213,64 @@ function installNativeEnhancer({ getSettings }) {
     }
   };
   const clearInputSelectTags = () => {
-    for (const el of inputTagged) el.removeAttribute("data-m3e4dsh-input");
-    inputTagged.clear();
+    clearInputInline();
     for (const el of selectTagged) el.removeAttribute("data-m3e4dsh-select-btn");
     selectTagged.clear();
   };
-  const syncInputsAndSelects = () => {
-    clearInputSelectTags();
+  const syncInputsAndSelects = (want) => {
+    if (!want) {
+      clearInputSelectTags();
+      return;
+    }
+    const seenInputs = /* @__PURE__ */ new Set();
     for (const input of document.querySelectorAll("input, textarea")) {
       if (input.closest("[data-composer-card]") || input.closest(".m3e4dsh-page")) continue;
       const type = (input.getAttribute("type") || "text").toLowerCase();
       if (["hidden", "file", "checkbox", "radio", "color", "range", "submit", "button"].includes(type)) continue;
-      if (input.offsetParent === null) continue;
-      input.setAttribute("data-m3e4dsh-input", "true");
-      inputTagged.add(input);
+      if (input.getBoundingClientRect().width <= 0) continue;
+      seenInputs.add(input);
+      if (!inputInline.has(input)) {
+        const orig = /* @__PURE__ */ new Map();
+        const prios = /* @__PURE__ */ new Map();
+        for (const p4 of INPUT_PROPS) {
+          orig.set(p4, input.style.getPropertyValue(p4) || null);
+          prios.set(p4, input.style.getPropertyPriority(p4) || "");
+        }
+        const wrapEl = input.parentElement;
+        let wrap = null;
+        if (wrapEl && wrapEl !== document.body) {
+          const wcs = getComputedStyle(wrapEl);
+          if (parseFloat(wcs.borderTopWidth) > 0 || wcs.boxShadow && wcs.boxShadow !== "none") {
+            wrap = {
+              el: wrapEl,
+              orig: {
+                border: wrapEl.style.getPropertyValue("border") || "",
+                "box-shadow": wrapEl.style.getPropertyValue("box-shadow") || "",
+                "background-color": wrapEl.style.getPropertyValue("background-color") || ""
+              },
+              prios: {
+                border: wrapEl.style.getPropertyPriority("border") || "",
+                "box-shadow": wrapEl.style.getPropertyPriority("box-shadow") || "",
+                "background-color": wrapEl.style.getPropertyPriority("background-color") || ""
+              }
+            };
+          }
+        }
+        const rec = { orig, prios, wrap };
+        inputInline.set(input, rec);
+        applyInputStyle(input, rec);
+      } else {
+        applyInputStyle(input, inputInline.get(input));
+      }
     }
+    for (const [input, rec] of inputInline) {
+      if (!input.isConnected || !seenInputs.has(input)) {
+        restoreInputStyles(input, rec);
+        inputInline.delete(input);
+      }
+    }
+    for (const el of selectTagged) el.removeAttribute("data-m3e4dsh-select-btn");
+    selectTagged.clear();
     for (const btn of document.querySelectorAll('button[aria-haspopup="menu"]')) {
       if (btn.closest("[data-composer-card]") || btn.closest(".m3e4dsh-page")) continue;
       const label = (btn.getAttribute("aria-label") || "").trim();
@@ -30024,10 +30286,11 @@ function installNativeEnhancer({ getSettings }) {
     scheduled = false;
     if (disposed) return;
     const s4 = getSettings();
+    syncSwitches(s4.enabled);
     syncSpinners(s4.enabled && s4.shapeMorph);
     if (s4.enabled) {
       syncSegmentedLists();
-      syncInputsAndSelects();
+      syncInputsAndSelects(true);
     } else {
       clearSegTags();
       clearInputSelectTags();
@@ -30038,21 +30301,53 @@ function installNativeEnhancer({ getSettings }) {
     scheduled = true;
     requestAnimationFrame(sweep);
   };
+  const onFocusIn = (e7) => {
+    if (e7.target instanceof HTMLInputElement || e7.target instanceof HTMLTextAreaElement) {
+      focusedInput = e7.target;
+      const rec = inputInline.get(e7.target);
+      if (rec) applyInputStyle(e7.target, rec);
+    }
+  };
+  const onFocusOut = (e7) => {
+    if (focusedInput === e7.target) {
+      const prev = e7.target;
+      focusedInput = null;
+      const rec = inputInline.get(prev);
+      if (rec) applyInputStyle(prev, rec);
+    }
+  };
+  document.addEventListener("focusin", onFocusIn);
+  document.addEventListener("focusout", onFocusOut);
   sweep();
   const obs = new MutationObserver((muts) => {
     for (const m3 of muts) {
+      if (m3.type === "attributes") {
+        if (m3.target && m3.target.getAttribute && m3.target.getAttribute("role") === "switch") {
+          schedule();
+          return;
+        }
+        continue;
+      }
       if (m3.type !== "childList") continue;
-      if (m3.target && m3.target.closest && (m3.target.closest(".m3e4dsh-busy-slot") || m3.target.closest(".m3e4dsh-think-badge"))) continue;
+      if (m3.target && m3.target.closest && (m3.target.closest(".m3e4dsh-switch-slot") || m3.target.closest(".m3e4dsh-busy-slot"))) continue;
       schedule();
       return;
     }
   });
-  obs.observe(document.body, { childList: true, subtree: true });
+  obs.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["aria-checked", "disabled"]
+  });
   const interval = setInterval(schedule, 1200);
   return () => {
     disposed = true;
     obs.disconnect();
     clearInterval(interval);
+    document.removeEventListener("focusin", onFocusIn);
+    document.removeEventListener("focusout", onFocusOut);
+    restoreSwitches();
     restoreSpinners();
     clearSegTags();
     clearInputSelectTags();
@@ -30277,6 +30572,15 @@ function M3eSwitch({ checked, onChange, label, describedBy, slot, className }) {
     ...describedBy ? { "aria-describedby": describedBy } : {}
   });
 }
+function contrastInk(hex) {
+  const h5 = hex.replace("#", "");
+  const r8 = parseInt(h5.slice(0, 2), 16) / 255;
+  const g2 = parseInt(h5.slice(2, 4), 16) / 255;
+  const b3 = parseInt(h5.slice(4, 6), 16) / 255;
+  const lin = (c4) => c4 <= 0.03928 ? c4 / 12.92 : ((c4 + 0.055) / 1.055) ** 2.4;
+  const L2 = 0.2126 * lin(r8) + 0.7152 * lin(g2) + 0.0722 * lin(b3);
+  return L2 > 0.42 ? "#1F1B24" : "#FFFFFF";
+}
 function SwitchListItem({ title, desc, icon, checked, onChange }) {
   const descId = (0, import_react3.useId)();
   return h4(
@@ -30446,8 +30750,8 @@ function SeedCard({ settings, t: t5, onUpdate }) {
           },
           active ? h4(
             "svg",
-            { viewBox: "0 -960 960 960", width: 20, height: 20, fill: "#fff", "aria-hidden": "true", key: "c" },
-            h4("path", { d: msPath("check"), fill: "#fff" })
+            { viewBox: "0 -960 960 960", width: 20, height: 20, fill: contrastInk(hex), "aria-hidden": "true", key: "c" },
+            h4("path", { d: msPath("check"), fill: contrastInk(hex) })
           ) : null
         );
       })
@@ -30459,8 +30763,7 @@ function SeedCard({ settings, t: t5, onUpdate }) {
           value: settings.color,
           "aria-label": t5("customSeed"),
           onChange: (e7) => onUpdate({ color: e7.target.value.toUpperCase() })
-        }),
-        h4(MSIcon, { name: "colorize", size: 20, key: "ic" })
+        })
       ]),
       h4("div", { className: "m3e4dsh-hex-wrap", key: "hexwrap" }, [
         h4(M3eTextField, {
@@ -30531,7 +30834,7 @@ function PaletteCard({ settings, isDark, t: t5, onUpdate }) {
     ]),
     // Interactive Material Symbols preview rendered in the palette's tonal roles.
     h4("div", { className: "m3e4dsh-ms-strip", key: "ms-strip", "aria-hidden": "true" }, [
-      h4("span", { className: "m3e4dsh-ms-chip", key: "1", style: { background: cur.c.primary, color: "#fff" } }, h4(MSIcon, { name: "auto_awesome", size: 20 })),
+      h4("span", { className: "m3e4dsh-ms-chip", key: "1", style: { background: cur.c.primary, color: cur.c.onPrimary } }, h4(MSIcon, { name: "auto_awesome", size: 20 })),
       h4("span", { className: "m3e4dsh-ms-chip", key: "2", style: { background: cur.c.primaryContainer } }, h4(MSIcon, { name: "psychology", size: 20 })),
       h4("span", { className: "m3e4dsh-ms-chip", key: "3" }, h4(MSIcon, { name: "widgets", size: 20 })),
       h4("span", { className: "m3e4dsh-ms-chip", key: "4" }, h4(MSIcon, { name: "animation", size: 20 })),

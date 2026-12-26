@@ -21,6 +21,7 @@
   - 十六进制种子色输入使用 `<m3e-text-field variant="outlined">`（浮动标签、内置校验、原生 `input`/`change` 事件）。
   - 调色板风格使用 `<m3e-dropdown>` + `<m3e-option>`（9 种调色板选项带色彩圆点前缀）。
   - 开关、分段按钮、按钮、图标按钮、`m3e-divider`、`m3e-shape` 均为 @m3e/web 组件。
+- **原生 Switch 组件级替换**：宿主 `button[role="switch"]`（原生尺寸 36×20，不符合 M3 的 52×32 轨道规格）会被非破坏式替换为真正的 `<m3e-switch>` 组件（点击转发给原按钮走官方设置写入流程，带乐观状态保持与超时回滚，不闪跳；关闭主题立即还原）。
 - **原生设置列表与下拉样式 M3E 化**（非破坏式 DOM 标记，不改 React 节点）：
   - 「通用设置」中的偏好行自动编组为 M3 分段 ListItem 圆角层级（首尾 24px 圆角、中间小圆角），右侧下拉选择器呈现为 M3 tonal pill Select。
   - 原生文本输入框呈现为 M3 filled TextField 几何（顶部大圆角、底部 active indicator 底线、focus 弹性过渡）。
@@ -43,7 +44,15 @@
 - **M3E 形状形变加载器 `<m3e-loading-indicator>`**：放在侧边栏/后台任务的忙碌 spinner 位置（原节点仅隐藏不删除）与思考正文顶部的状态胶囊内（预留独立 flex 空间，**不压字、不重叠**）。
 - **`<m3e-shape>` 形状与形变预览**：设置页 Hero 的形状随种子色/调色板变化弹性形变；游乐场支持点击形变、连续自动形变与切换形状组（35 种官方 Material 形状名）。
 
-### 5. 动态配色、字体与基础 M3E 特性
+### 5. Material 规范一致性（M3 Spec Compliance）
+- **边框颜色**：卡片、分段列表项、文本字段/下拉非聚焦描边统一使用 `outline-variant`（`--md-sys-color-outline-variant`），不再误用高强调的 `outline`；聚焦态使用 `primary`。
+- **容器内边距与菜单不溢出**：菜单项不外加横向 margin，内边距统一放在菜单容器上（遵循 `m3e-menu` 的容器内边距架构），消除宿主菜单项 `width:100%` 叠加 margin 导致的横向溢出与底部滚动条；菜单圆角 16px、项圆角 12px 遵循内外圆角嵌套关系。
+- **色彩角色**：色彩预览 chip 的文字色使用 `on-primary` 角色而非硬编码白色（深色模式下不会白字压浅底）；主按钮 hover 使用 `primary` 叠加 8% `on-primary` 的官方 state layer 混合色。
+- **对齐与边距**：M3E 设置页取消内层多余 padding 与宽度上限，与宿主其他设置分区的内容列左右边缘严格对齐（统一 16px 垂直节奏）。
+- **原生输入框覆盖**：原生 `<input>` 用可还原的内联 `!important` 覆盖边框、圆角与阴影，防止宿主更高优先级规则残留原生圆边/双重边框。
+- **移动端适配**：390px 等小屏下页面宽度严格受容器约束（`width:100%; max-width:100%; min-width:0`），菜单最大宽度不超过视口，菜单项最小触控高度 48px；输入框辅助按钮在移动端提升至 36px。
+
+### 6. 动态配色、字体与基础 M3E 特性
 - **动态配色**：默认 `#6750A4` + Tonal Spot，Material Color Utilities（spec 2025）生成完整 `--md-sys-color-*` 并映射到 DSH `--dsw-*`；9 种调色板、3 档对比度、12 个预设种子色。
 - **弹簧物理**：Expressive / Standard 两套 motion spring（`--md-sys-motion-spring-*`），尊重 `prefers-reduced-motion`。
 - **Squircle 超椭圆圆角**与可配置焦点环。

@@ -326,8 +326,8 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-bg-document-preview': r('surface-container-low'),
     '--dsw-alias-bg-document-selection': pair(withAlpha(light.primary, 0.3 * 255), withAlpha(dark.primary, 0.3 * 255)),
 
-    '--dsw-alias-border-l1': r('border-faint'),
-    '--dsw-alias-border-l2': r('border-soft'),
+    '--dsw-alias-border-l1': r('outline-variant'),
+    '--dsw-alias-border-l2': r('outline-variant'),
     '--dsw-alias-border-l3': r('outline-variant'),
     '--dsw-alias-border-l4': r('outline'),
     '--dsw-alias-border-l2-darkmode-thin': r('border-soft'),
@@ -340,13 +340,10 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-brand-text': r('primary'),
 
     '--dsw-alias-button-primary-fill': r('primary'),
-    '--dsw-alias-button-primary-hover': pair(
-      withAlpha(light.primary, 0.92 * 255),
-      withAlpha(dark.primary, 0.92 * 255),
-    ),
+    '--dsw-alias-button-primary-hover': both('color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%)'),
     '--dsw-alias-button-primary-dimmed': r('primary-container'),
     '--dsw-alias-button-info-fill': r('primary'),
-    '--dsw-alias-button-info-hover': pair(light.primary, dark.primary),
+    '--dsw-alias-button-info-hover': both('color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%)'),
     '--dsw-alias-button-contrast-fill': r('inverse-surface'),
     '--dsw-alias-button-elevated-fill': r('surface-container-low'),
     '--dsw-alias-button-floating-fill': r('surface-container-lowest'),
@@ -531,14 +528,19 @@ export function previewVariantColors(seedHex, variantId, isDark = false) {
   const hex = normalizeHexColor(seedHex) || DEFAULT_SETTINGS.color
   const scheme = getScheme({ color: hex, variant: variantId, contrast: 'standard' }, isDark)
   const colors = new MaterialDynamicColors()
+  const pick = (c) => hexFromArgb(c.getArgb(scheme))
   return {
-    primary: hexFromArgb(colors.primary().getArgb(scheme)),
-    primaryContainer: hexFromArgb(colors.primaryContainer().getArgb(scheme)),
-    tertiary: hexFromArgb(colors.tertiary().getArgb(scheme)),
+    primary: pick(colors.primary()),
+    onPrimary: pick(colors.onPrimary()),
+    primaryContainer: pick(colors.primaryContainer()),
+    onPrimaryContainer: pick(colors.onPrimaryContainer()),
+    tertiary: pick(colors.tertiary()),
+    onTertiary: pick(colors.onTertiary()),
   }
 }
 
 export const FONT_STACKS = {
+
   text: "'Google Sans Flex', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
   code: "'Google Sans Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
 }

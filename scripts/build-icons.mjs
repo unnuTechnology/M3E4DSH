@@ -57,7 +57,7 @@ export const EXTRA_MATERIAL_NAMES = [
   'mic', 'send', 'stop', 'auto_awesome', 'psychology', 'stars', 'tune', 'blur_on', 'expand_more',
   'check', 'keyboard_arrow_down', 'arrow_drop_down', 'contrast', 'style', 'widgets', 'animation',
   'push_pin', 'colorize', 'format_paint', 'favorite', 'add_comment', 'schedule', 'search',
-  'notifications_active', 'bolt', 'tips_and_updates', 'extension', 'layers', 'category', 'fullscreen', 'fullscreen_exit', 'close', 'download', 'upload', 'more_horiz', 'stop_circle', 'check_circle', 'arrow_forward', 'arrow_back',
+  'notifications_active', 'bolt', 'tips_and_updates', 'extension', 'layers', 'category', 'fullscreen', 'fullscreen_exit', 'close', 'download', 'upload', 'more_horiz', 'stop_circle', 'check_circle', 'arrow_forward', 'arrow_back', 'feedback', 'login', 'logout', 'star', 'help',
 ]
 
 export function buildMaterialIcons() {

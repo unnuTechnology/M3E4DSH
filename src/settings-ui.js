@@ -48,6 +48,16 @@ function M3eSwitch({ checked, onChange, label, describedBy, slot, className }) {
   })
 }
 
+function contrastInk(hex) {
+  const h = hex.replace('#', '')
+  const r = parseInt(h.slice(0, 2), 16) / 255
+  const g = parseInt(h.slice(2, 4), 16) / 255
+  const b = parseInt(h.slice(4, 6), 16) / 255
+  const lin = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+  const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+  return L > 0.42 ? '#1F1B24' : '#FFFFFF'
+}
+
 function SwitchListItem({ title, desc, icon, checked, onChange }) {
   const descId = useId()
   return h(
@@ -236,8 +246,8 @@ function SeedCard({ settings, t, onUpdate }) {
             onClick: () => onUpdate({ color: hex }),
           },
           active
-            ? h('svg', { viewBox: '0 -960 960 960', width: 20, height: 20, fill: '#fff', 'aria-hidden': 'true', key: 'c' },
-                h('path', { d: msPath('check'), fill: '#fff' }))
+            ? h('svg', { viewBox: '0 -960 960 960', width: 20, height: 20, fill: contrastInk(hex), 'aria-hidden': 'true', key: 'c' },
+                h('path', { d: msPath('check'), fill: contrastInk(hex) }))
             : null,
         )
       }),
@@ -250,7 +260,6 @@ function SeedCard({ settings, t, onUpdate }) {
           'aria-label': t('customSeed'),
           onChange: (e) => onUpdate({ color: e.target.value.toUpperCase() }),
         }),
-        h(MSIcon, { name: 'colorize', size: 20, key: 'ic' }),
       ]),
       h('div', { className: 'm3e4dsh-hex-wrap', key: 'hexwrap' }, [
         h(M3eTextField, {
@@ -323,7 +332,7 @@ function PaletteCard({ settings, isDark, t, onUpdate }) {
     ]),
     // Interactive Material Symbols preview rendered in the palette's tonal roles.
     h('div', { className: 'm3e4dsh-ms-strip', key: 'ms-strip', 'aria-hidden': 'true' }, [
-      h('span', { className: 'm3e4dsh-ms-chip', key: '1', style: { background: cur.c.primary, color: '#fff' } }, h(MSIcon, { name: 'auto_awesome', size: 20 })),
+      h('span', { className: 'm3e4dsh-ms-chip', key: '1', style: { background: cur.c.primary, color: cur.c.onPrimary } }, h(MSIcon, { name: 'auto_awesome', size: 20 })),
       h('span', { className: 'm3e4dsh-ms-chip', key: '2', style: { background: cur.c.primaryContainer } }, h(MSIcon, { name: 'psychology', size: 20 })),
       h('span', { className: 'm3e4dsh-ms-chip', key: '3' }, h(MSIcon, { name: 'widgets', size: 20 })),
       h('span', { className: 'm3e4dsh-ms-chip', key: '4' }, h(MSIcon, { name: 'animation', size: 20 })),
