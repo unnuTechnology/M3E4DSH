@@ -1,47 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react'
+import { animateTextIn, animateBlockIn, nextStagger } from './expressive-motion.js'
 
 const h = React.createElement
-
-/**
- * Analytic damped-harmonic oscillator step response, sampled into CSS `linear(...)`
- * easing so Web Animations run exact Material 3 Expressive spring physics.
- */
-function buildSpring(dampingRatio = 0.56, stiffness = 760, mass = 1) {
-  const omega0 = Math.sqrt(stiffness / mass)
-  const zeta = dampingRatio
-  const omegaD = zeta < 1 ? omega0 * Math.sqrt(1 - zeta * zeta) : 0
-  const pos = (t) => {
-    if (t <= 0) return 0
-    if (zeta < 1) {
-      const env = Math.exp(-zeta * omega0 * t)
-      return 1 - env * (Math.cos(omegaD * t) + (zeta * omega0 / omegaD) * Math.sin(omegaD * t))
-    }
-    return 1 - Math.exp(-omega0 * t) * (1 + omega0 * t)
-  }
-  let settle = 1.2
-  for (let t = 0.08; t <= 2.5; t += 0.004) {
-    if (t > 0.16 && Math.abs(1 - pos(t)) < 0.002 && Math.abs(1 - pos(t + 0.03)) < 0.002) {
-      settle = t
-      break
-    }
-  }
-  const n = 36
-  const samples = []
-  for (let i = 0; i <= n; i++) {
-    samples.push(Math.round(pos((i / n) * settle) * 1000) / 1000)
-  }
-  return {
-    easing: `linear(${samples.join(', ')})`,
-    duration: Math.round(settle * 1000),
-  }
-}
-
-const SPRING_FLOAT = buildSpring(0.56, 760) // spatial float-up with expressive overshoot
-const SPRING_SOFT = buildSpring(0.84, 640) // softer spring for block entrances
-
-function prefersReducedMotion() {
-  try { return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true } catch { return false }
-}
 
 /**
  * One character span owned by React. Animations run ONCE on mount via WAAPI with
@@ -52,24 +12,11 @@ function CharSpan({ ch }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     const el = ref.current
-    if (!el || typeof el.animate !== 'function' || prefersReducedMotion()) return
-    // Spatial spring: float up + settle from slight overshoot.
-    el.animate(
-      [
-        { transform: 'translateY(0.45em) scale(0.94)' },
-        { transform: 'translateY(0em) scale(1)' },
-      ],
-      { duration: SPRING_FLOAT.duration, easing: SPRING_FLOAT.easing },
-    )
-    // Opacity + blur use non-overshooting effects curves and return to natural style.
-    el.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
-      { duration: 230, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' },
-    )
-    el.animate(
-      [{ filter: 'blur(5px)' }, { filter: 'blur(0px)' }],
-      { duration: 310, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' },
-    )
+    if (!el) return
+    // Unified expressive entrance: float up + fade + blur on Material springs,
+    // staggered so the stream reads as a wave rather than a rushed blur.
+    // animateTextIn guards prefers-reduced-motion internally.
+    animateTextIn(el, { delay: Math.min(nextStagger() * 12, 90) })
   }, [])
   return h('span', { ref, className: 'm3e4dsh-ch' }, ch)
 }
@@ -121,16 +68,20 @@ export function createReasoningBody({ getSettings, t }) {
     const active = settings.enabled && settings.thinkAnim
     const wrapRef = useRef(null)
     const prevRunning = useRef(running)
+    const mounted = useRef(false)
+
+    // Expressive card entrance on first mount, then a gentle settle when the
+    // stream stops. Both use the shared Material springs.
+    useLayoutEffect(() => {
+      if (!mounted.current && active && wrapRef.current) {
+        mounted.current = true
+        animateBlockIn(wrapRef.current, { translate: '0.3em' })
+      }
+    }, [active])
 
     useEffect(() => {
-      if (prevRunning.current && !running && wrapRef.current && active && !prefersReducedMotion()) {
-        wrapRef.current.animate(
-          [
-            { filter: 'blur(2px)', transform: 'translateY(-3px)' },
-            { filter: 'blur(0px)', transform: 'translateY(0)' },
-          ],
-          { duration: SPRING_SOFT.duration, easing: SPRING_SOFT.easing },
-        )
+      if (prevRunning.current && !running && wrapRef.current && active) {
+        animateBlockIn(wrapRef.current, { translate: '-0.2em' })
       }
       prevRunning.current = running
     }, [running, active])

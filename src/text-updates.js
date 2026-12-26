@@ -1,28 +1,18 @@
 /**
  * Expressive text-update animations for host-owned text (tool call rows, model
- * assistant Markdown output, collapsed thinking summaries, turn status text).
+ * assistant Markdown output, collapsed thinking summaries, turn status text) and
+ * for user message bubbles.
  *
  * STRICTLY NON-DESTRUCTIVE: this module only calls element.animate() and reads
  * textContent. It never adds, removes, moves, or replaces React DOM nodes or Text
  * nodes, so React reconciliation (`removeChild`, `insertBefore`, `.data`) is never
  * disturbed.
+ *
+ * Every animation uses the shared Material 3 Expressive springs from
+ * `expressive-motion.js`, so tool-call rows and reasoning characters share one
+ * physics instead of ad-hoc curves.
  */
-import { springEasing } from '@m3e/web/core'
-
-let CACHED_FLOAT_EASE = null
-function spatialSpringEasing() {
-  if (CACHED_FLOAT_EASE) return CACHED_FLOAT_EASE
-  try {
-    CACHED_FLOAT_EASE = springEasing(0.58, 760, 480)
-  } catch {
-    CACHED_FLOAT_EASE = 'cubic-bezier(0.34, 1.45, 0.64, 1)'
-  }
-  return CACHED_FLOAT_EASE
-}
-
-function prefersReducedMotion() {
-  try { return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true } catch { return false }
-}
+import { animateTextIn, animateBlockIn, prefersReducedMotion } from './expressive-motion.js'
 
 const SKIP_ANCESTOR = 'pre, .md-code-block, .m3e4dsh-page, [contenteditable="true"], code, .m3e4dsh-think'
 
@@ -70,56 +60,52 @@ function findCarrier(node) {
   return null
 }
 
+/** A tool-call / disclosure row that should animate in as a whole block. */
+function isRowAppearance(el) {
+  return Boolean(el?.matches?.('[data-tool], [data-variant="think"] [data-disclosure-row], [data-disclosure-row]'))
+}
+
 export function installTextUpdateAnimations({ getSettings }) {
   const lastText = new WeakMap()
   const lastAnimAt = new WeakMap()
   const dirty = new Map() // el -> kind
+  const animatedRows = new WeakSet()
+  const animatedBubbles = new WeakSet()
   const lastBatchCountAt = { t: 0, count: 0 }
+  let stagger = 0
   let scheduled = false
   let disposed = false
+
+  const nextStagger = () => {
+    const value = stagger
+    stagger = (stagger + 1) % 200
+    return value
+  }
 
   const animateEl = (el, kind) => {
     if (!isInViewport(el) || prefersReducedMotion()) return
     const now = performance.now()
     const prevAt = lastAnimAt.get(el) || 0
-    if (now - prevAt < 140) return
+    // Keep the wave gentle: never re-trigger faster than the spring settles.
+    if (now - prevAt < 220) return
     lastAnimAt.set(el, now)
 
-    const quietGap = now - prevAt > 380
-    if (typeof el.animate !== 'function') return
+    // Unified expressive entrance for every carrier kind: float up + fade + blur
+    // on Material springs. `summary` rows keep the same physics; the smaller
+    // stagger keeps streamed tool text from reading as a rushed blur.
+    animateTextIn(el, { delay: Math.min(nextStagger() * 14, 80) })
+  }
 
-    if (kind === 'summary') {
-      // Collapsed single-line summaries: blur + opacity only (no vertical shift,
-      // so neighboring rows can never overlap).
-      el.animate(
-        [
-          { opacity: quietGap ? 0.25 : 0.55, filter: quietGap ? 'blur(4px)' : 'blur(2px)' },
-          { opacity: 1, filter: 'blur(0px)' },
-        ],
-        { duration: quietGap ? 360 : 260, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' },
-      )
-      return
-    }
+  const animateRowIn = (el) => {
+    if (!el || animatedRows.has(el) || !isInViewport(el) || prefersReducedMotion()) return
+    animatedRows.add(el)
+    animateBlockIn(el, { delay: Math.min(nextStagger() * 16, 80) })
+  }
 
-    // Tool titles/summaries & model paragraphs: spatial float-up with spring + effects fade/blur.
-    const y0 = kind === 'tool-summary' ? (quietGap ? '0.24em' : '0.14em') : (quietGap ? '0.34em' : '0.16em')
-    const blur0 = quietGap ? 'blur(5px)' : 'blur(2.5px)'
-    const op0 = quietGap ? 0.2 : 0.55
-    el.animate(
-      [
-        { transform: `translateY(${y0})` },
-        { transform: 'translateY(0em)' },
-      ],
-      { duration: quietGap ? 520 : 420, easing: spatialSpringEasing() },
-    )
-    el.animate(
-      [{ opacity: op0 }, { opacity: 1 }],
-      { duration: 210, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' },
-    )
-    el.animate(
-      [{ filter: blur0 }, { filter: 'blur(0px)' }],
-      { duration: 290, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' },
-    )
+  const animateBubbleIn = (el) => {
+    if (!el || animatedBubbles.has(el) || !isInViewport(el) || prefersReducedMotion()) return
+    animatedBubbles.add(el)
+    animateBlockIn(el, { translate: '0.45em' })
   }
 
   const flush = () => {
@@ -165,6 +151,22 @@ export function installTextUpdateAnimations({ getSettings }) {
   const obs = new MutationObserver((muts) => {
     for (const m of muts) {
       if (m.target && m.target.closest && m.target.closest('.m3e4dsh-page, .m3e4dsh-think')) continue
+      const s = getSettings()
+      const motionOn = s.enabled && s.thinkAnim
+      // User message bubbles and tool rows animate in on mount.
+      if (motionOn && m.type === 'childList') {
+        for (const n of m.addedNodes) {
+          if (n.nodeType !== 1) continue
+          if (n.matches?.('[data-message-bubble]')) animateBubbleIn(n)
+          if (n.querySelectorAll) {
+            for (const bubble of n.querySelectorAll('[data-message-bubble]')) animateBubbleIn(bubble)
+          }
+          if (isRowAppearance(n)) animateRowIn(n)
+          if (n.querySelectorAll) {
+            for (const row of n.querySelectorAll('[data-disclosure-row], [data-tool]')) animateRowIn(row)
+          }
+        }
+      }
       // Gather carriers from characterData target and addedNodes.
       const roots = []
       if (m.type === 'characterData') roots.push(m.target)
@@ -194,15 +196,11 @@ export function installTextUpdateAnimations({ getSettings }) {
   })
 
   obs.observe(document.body, { childList: true, subtree: true, characterData: true })
-  // Seed baseline text for existing tool/markdown blocks lazily on first sight during scroll? No:
-  // unseen existing elements have prev === undefined, which only animates in small bursts (<=10),
-  // and only if they are in viewport and text-carrying. To avoid animating on history scroll,
-  // also guard on rapid scroll activity:
+  // Guard against animating on history scroll: refresh baselines without animating.
   let lastScrollAt = 0
   const onScroll = () => { lastScrollAt = performance.now() }
   window.addEventListener('scroll', onScroll, { passive: true, capture: true })
   const interval = setInterval(() => {
-    // After scrolling, refresh baselines of visible candidates without animating.
     if (performance.now() - lastScrollAt < 250) {
       dirty.clear()
       lastBatchCountAt.count = 999
