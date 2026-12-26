@@ -1,7 +1,7 @@
 # M3E4DSH — Material 3 Expressive Theme for DeepSeek Harness
 
-[![License](https://img.shields.io/github/license/MacroMeng/M3E4DSH?style=flat-square&label=License)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/MacroMeng/M3E4DSH?style=flat-square&label=Stars)](https://github.com/MacroMeng/M3E4DSH/stargazers)
+[![License](https://img.shields.io/github/license/unnuTechnology/M3E4DSH?style=flat-square&label=License)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/unnuTechnology/M3E4DSH?style=flat-square&label=Stars)](https://github.com/unnuTechnology/M3E4DSH/stargazers)
 
 为 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness)（DSH）Web 界面打造的完整 Material 3 Expressive（M3E）主题插件。基于 [@m3e/web](https://matraic.github.io/m3e/) 2.17.0、Material Symbols 与 Material Color Utilities（2025 规范）。
 

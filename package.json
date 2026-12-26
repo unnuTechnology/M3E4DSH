@@ -8,11 +8,11 @@
   "author": "MacrosMeng",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MacroMeng/M3E4DSH.git"
+    "url": "git+https://github.com/unnuTechnology/M3E4DSH.git"
   },
-  "homepage": "https://github.com/MacroMeng/M3E4DSH#readme",
+  "homepage": "https://github.com/unnuTechnology/M3E4DSH#readme",
   "bugs": {
-    "url": "https://github.com/MacroMeng/M3E4DSH/issues"
+    "url": "https://github.com/unnuTechnology/M3E4DSH/issues"
   },
   "keywords": [
     "deepseek-harness",
