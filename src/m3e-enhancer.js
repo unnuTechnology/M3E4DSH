@@ -29,24 +29,30 @@ export function installNativeEnhancer({ getSettings }) {
   const applyInputStyle = (input, rec) => {
     const isSearch = /search/i.test(String(input.className)) || input.getAttribute('type') === 'search'
     const focused = focusedInput === input
-    const radius = isSearch ? '999px' : focused ? '16px' : '14px'
-    const borderColor = focused ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-outline-variant)'
+    const radius = isSearch ? '999px' : 'var(--md-sys-shape-corner-extra-small)'
+    const borderColor = focused ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-outline)'
+    const borderWidth = focused ? '3px' : '1px'
     const values = {
-      'background-color': focused ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface-container-low)',
-      border: focused ? `2px solid ${borderColor}` : `1.5px solid ${borderColor}`,
+      'background-color': 'var(--md-sys-color-surface-container-highest)',
+      border: `${borderWidth} solid ${borderColor}`,
       'border-radius': radius,
       'box-shadow': 'none',
       outline: 'none',
-      'min-height': '40px',
+      'min-height': '42px',
     }
     for (const [k, v] of Object.entries(values)) {
       input.style.setProperty(k, v, 'important')
+      // Record the injected priority so restore can replay it exactly.
+      rec.prios.set(k, 'important')
     }
     input.setAttribute('data-m3e4dsh-input', 'true')
     if (rec && rec.wrap && rec.wrap.el) {
       rec.wrap.el.style.setProperty('border', 'none', 'important')
       rec.wrap.el.style.setProperty('box-shadow', 'none', 'important')
       rec.wrap.el.style.setProperty('background-color', 'transparent', 'important')
+      rec.wrap.prios.border = 'important'
+      rec.wrap.prios['box-shadow'] = 'important'
+      rec.wrap.prios['background-color'] = 'important'
     }
   }
 
@@ -55,11 +61,18 @@ export function installNativeEnhancer({ getSettings }) {
       if (v === null) input.style.removeProperty(k)
       else input.style.setProperty(k, v, rec.prios.get(k) || '')
     }
+    // Drop the injected important layer so the original priority wins again.
+    for (const k of INPUT_PROPS) {
+      if (!rec.orig.has(k)) input.style.removeProperty(k)
+    }
     input.removeAttribute('data-m3e4dsh-input')
     if (rec.wrap && rec.wrap.el) {
       for (const [k, v] of Object.entries(rec.wrap.orig)) {
         if (v === null || v === '') rec.wrap.el.style.removeProperty(k)
         else rec.wrap.el.style.setProperty(k, v, rec.wrap.prios[k] || '')
+      }
+      for (const k of ['border', 'box-shadow', 'background-color']) {
+        if (!rec.wrap.orig[k]) rec.wrap.el.style.removeProperty(k)
       }
     }
   }
@@ -103,7 +116,9 @@ export function installNativeEnhancer({ getSettings }) {
       if (btn.closest('.m3e4dsh-page') || switches.has(btn) || !btn.isConnected) continue
       if (btn.closest('[data-composer-card]')) continue
       const rect = btn.getBoundingClientRect()
-      if (rect.width === 0 && rect.height === 0) {
+      // A just-inserted node may not be laid out yet; only skip nodes that are
+      // genuinely hidden, and retry unlaid-out nodes on the next sweep.
+      if (rect.width === 0 && rect.height === 0 && btn.offsetParent === null) {
         // Skip permanently hidden switches; sweep will catch them when visible.
         continue
       }
@@ -177,7 +192,10 @@ export function installNativeEnhancer({ getSettings }) {
 
       const slot = document.createElement('span')
       slot.className = 'm3e4dsh-busy-slot'
-      slot.setAttribute('aria-hidden', 'true')
+      // Preserve the original spinner's accessible name on the replacement.
+      const ariaLabel = t.getAttribute('aria-label') || t.getAttribute('title') || ''
+      if (ariaLabel) slot.setAttribute('aria-label', ariaLabel)
+      else slot.setAttribute('aria-hidden', 'true')
       slot.style.width = `${size}px`
       slot.style.height = `${size}px`
       const ind = document.createElement('m3e-loading-indicator')

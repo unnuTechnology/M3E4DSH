@@ -12,7 +12,6 @@ import '@m3e/web/dropdown'
 import '@m3e/web/option'
 import '@m3e/web/form-field'
 import '@m3e/web/menu'
-import '@m3e/web/chips'
 import '@m3e/web/loading-indicator'
 
 import { FONT_FACE_CSS } from './generated/fonts-css.js'
@@ -36,6 +35,7 @@ import { createReasoningBody } from './thinking.js'
 import { installNativeEnhancer } from './m3e-enhancer.js'
 import { installTextUpdateAnimations } from './text-updates.js'
 import { SectionIcon, createSettingsPage } from './settings-ui.js'
+import { registerM3eIcons } from './icons.js'
 
 export const inject = ['theme', 'slots', 'locale']
 
@@ -43,6 +43,10 @@ const SECTION_ID = 'm3e4dsh'
 
 export function apply(ctx) {
   ctx.effect(() => ctx.locale.register(NS, DICTS), 'm3e4dsh: locale dictionaries')
+
+  // Register Material Symbols glyphs so plugin UI can render them through
+  // <m3e-icon> with the full FILL/wght/GRAD/opsz axes.
+  try { registerM3eIcons() } catch (err) { console.warn('[m3e4dsh] icon registration error', err) }
 
   let current = loadSettings()
   const settingsListeners = new Set()

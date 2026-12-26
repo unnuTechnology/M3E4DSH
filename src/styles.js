@@ -1,20 +1,20 @@
 /**
  * Expressive global stylesheet. Everything reversible: mounted with ctx.effect
  * only while settings.enabled is true, and removed on toggle-off or unload.
+ *
+ * Motion uses the composite Material 3 Expressive spring tokens
+ * (`--md-sys-motion-spring-*`): spatial springs for movement, effects springs for
+ * color/opacity. Geometry uses the Material 3 corner-radius scale.
  */
 export function buildThemeCss(settings) {
   return `
 /* M3E4DSH — Material 3 Expressive global surface, shape and spring styling */
-:root {
-  color-scheme: light dark;
-}
 
 /* Fonts: --dsh-font-family-* and --dsw-font-family / --ds-font-family-code are also
    published via ctx.theme.overrideTokens; these selectors catch rules that hardcode
    Inter or reference --dsw-font-mono. */
 body {
   font-family: var(--dsw-font-family);
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -31,7 +31,8 @@ pre, code, kbd, samp,
   font-family: var(--dsw-font-family) !important;
 }
 
-/* Squircle corner family where enabled (host corner-shape.css reads --dsw-corner-shape). */
+/* Squircle corner family where enabled. The host corner-shape.css reads
+   --dsw-corner-shape; plugin surfaces read --m3e4dsh-corner-shape. */
 ${settings.squircle ? `
 @supports (corner-shape: squircle) {
   [data-composer-card],
@@ -43,7 +44,7 @@ ${settings.squircle ? `
   [class*="_settingsCard"],
   [class*="_bubble"],
   [data-message-bubble] {
-    corner-shape: squircle;
+    corner-shape: var(--m3e4dsh-corner-shape);
   }
 }
 ` : ''}
@@ -65,29 +66,30 @@ ${settings.squircle ? `
   --dsw-mask-blur: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-radius: var(--md-sys-shape-corner-large);
+  border-radius: var(--md-sys-shape-corner-small);
   box-shadow: var(--md-sys-elevation-level3);
   border-color: transparent;
-  padding: 4px !important;
+  padding: 4px;
 }
 [role="listbox"] {
   background-color: var(--md-sys-color-surface-container);
-  border-radius: var(--md-sys-shape-corner-large);
+  border-radius: var(--md-sys-shape-corner-small);
   box-shadow: var(--md-sys-elevation-level3);
-  padding: 4px !important;
+  padding: 4px;
 }
 [role="menu"] [role="menuitem"],
 [role="menu"] [role="menuitemradio"],
 [role="menu"] [role="menuitemcheckbox"],
 [role="listbox"] [role="option"],
 [data-context-menu] [role="menuitem"] {
-  min-height: 44px;
-  border-radius: 12px;
-  margin-inline: 0 !important;
-  width: 100% !important;
+  min-height: 48px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  margin-inline: 0;
+  width: 100%;
   box-sizing: border-box;
   color: var(--md-sys-color-on-surface);
-  transition: background-color 150ms var(--m3e4dsh-ease-fast-effects), color 150ms var(--m3e4dsh-ease-fast-effects);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              color var(--md-sys-motion-spring-fast-effects);
 }
 [role="menu"] [role="menuitem"][aria-checked="true"],
 [role="menu"] [role="menuitemradio"][aria-checked="true"],
@@ -105,7 +107,7 @@ ${settings.squircle ? `
 [role="tooltip"] {
   background-color: var(--md-sys-color-inverse-surface) !important;
   color: var(--md-sys-color-inverse-on-surface) !important;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
   font-family: var(--dsw-font-family);
   font-weight: 500;
   box-shadow: var(--md-sys-elevation-level1);
@@ -114,8 +116,8 @@ ${settings.squircle ? `
 
 /* ── Sidebar: tonal surface + M3 pill navigation ─────────────────────────── */
 [class*="_sidebar"][data-sidebar-drawer] {
-  border-start-end-radius: 28px;
-  border-end-end-radius: 28px;
+  border-start-end-radius: var(--md-sys-shape-corner-extra-large);
+  border-end-end-radius: var(--md-sys-shape-corner-extra-large);
   background-color: var(--md-sys-color-surface-container-low);
 }
 .navCell, [class*="_navCell"] {
@@ -123,9 +125,9 @@ ${settings.squircle ? `
   height: 44px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  transition: background-color 200ms var(--m3e4dsh-ease-fast-spatial),
-              color 200ms var(--m3e4dsh-ease-fast-effects),
-              transform 250ms var(--m3e4dsh-ease-fast-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              color var(--md-sys-motion-spring-fast-effects),
+              transform var(--md-sys-motion-spring-fast-spatial);
 }
 [class*="_navCell"].active, [class*="_navCell"][aria-current="true"] {
   background-color: var(--md-sys-color-secondary-container) !important;
@@ -136,8 +138,9 @@ ${settings.squircle ? `
   color: var(--md-sys-color-on-secondary-container);
 }
 [class*="_sessionRow"], [class*="_projectRow"] {
-  border-radius: 12px;
-  transition: background-color 180ms var(--m3e4dsh-ease-fast-effects), border-radius 250ms var(--m3e4dsh-ease-fast-spatial);
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-fast-spatial);
 }
 [class*="_sessionRow"][class*="_selected"], [class*="_searchResultRow"][class*="_selected"] {
   background-color: var(--md-sys-color-secondary-container) !important;
@@ -148,8 +151,9 @@ ${settings.squircle ? `
 body [data-message-bubble] {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
-  border-radius: 24px;
-  border-end-end-radius: 10px;
+  border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large)
+    var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+  border-end-end-radius: var(--md-sys-shape-corner-medium);
   padding: 12px 18px;
   box-shadow: none;
 }
@@ -159,9 +163,10 @@ body [data-message-bubble] a { color: var(--md-sys-color-primary); }
 /* Composer: keep host native geometry & row alignment; apply M3E color, pill radius and surface elevation only. */
 body [data-composer-card] {
   background-color: var(--md-sys-color-surface-container);
-  border-radius: 28px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-level1);
-  transition: background-color 250ms var(--m3e4dsh-ease-default-effects), box-shadow 300ms ease;
+  transition: background-color var(--md-sys-motion-spring-default-effects),
+              box-shadow var(--md-sys-motion-spring-default-effects);
 }
 body [data-composer-card]:focus-within {
   background-color: var(--md-sys-color-surface-container-high);
@@ -169,16 +174,16 @@ body [data-composer-card]:focus-within {
 }
 body [data-composer-card] button[class*="_trigger"],
 body [data-composer-card] button[class*="_select"] {
-  border-radius: 999px !important;
-  transition: background-color 150ms ease !important;
+  border-radius: 999px;
+  transition: background-color var(--md-sys-motion-spring-fast-effects);
 }
 body [data-composer-card] button[class*="_trigger"]:hover:not(:disabled),
 body [data-composer-card] button[class*="_select"]:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 70%, transparent);
 }
 body [data-composer-card] button[class*="_add"] {
-  border-radius: 999px !important;
-  transition: background-color 150ms ease !important;
+  border-radius: 999px;
+  transition: background-color var(--md-sys-motion-spring-fast-effects);
 }
 body [data-composer-card] button[class*="_add"]:hover:not(:disabled) {
   background-color: var(--md-sys-color-secondary-container);
@@ -188,25 +193,23 @@ body [data-composer-card] button[class*="_primary"] {
   background-color: var(--md-sys-color-primary) !important;
   color: var(--md-sys-color-on-primary) !important;
   border-radius: 999px !important;
-  transform: translateY(-2px) !important;
-  transition: background-color 150ms ease, transform 300ms var(--m3e4dsh-ease-fast-spatial) !important;
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial) !important;
 }
 body [data-composer-card] button[class*="_primary"]:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%) !important;
 }
-body [data-composer-card] button:active:not(:disabled):not([class*="_primary"]) {
-  transform: none !important;
-}
+/* Press feedback is a shape morph, not a transform, so it never fights layout. */
 body [data-composer-card] button[class*="_primary"]:active:not(:disabled) {
-  transform: translateY(-2px) scale(0.94) !important;
-  border-radius: 999px !important;
+  border-radius: var(--md-sys-shape-corner-large) !important;
+  transition: border-radius var(--md-sys-motion-spring-fast-spatial) !important;
 }
 
 /* ── Code blocks & cards: M3 surface container + squircle ────────────────── */
 body .md-code-block {
   background: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: 20px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
   box-shadow: none;
   overflow: hidden;
 }
@@ -215,21 +218,23 @@ body [data-code-block-banner] {
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
-/* ── Host switch buttons (button[role="switch"]) -> M3 switch geometry ────── */
-button[role="switch"][aria-checked] {
-  transition: background-color 200ms var(--m3e4dsh-ease-fast-spatial), box-shadow 200ms var(--m3e4dsh-ease-fast-effects);
+/* ── Host switch buttons in the composer only (enhanced switches are real
+      <m3e-switch> and own their geometry) ──────────────────────────────────── */
+[data-composer-card] button[role="switch"][aria-checked] {
+  transition: background-color var(--md-sys-motion-spring-fast-spatial),
+              box-shadow var(--md-sys-motion-spring-fast-effects);
 }
-button[role="switch"][aria-checked="true"] {
+[data-composer-card] button[role="switch"][aria-checked="true"] {
   background-color: var(--md-sys-color-primary) !important;
 }
-button[role="switch"][aria-checked="false"] {
+[data-composer-card] button[role="switch"][aria-checked="false"] {
   background-color: var(--md-sys-color-surface-container-highest) !important;
   box-shadow: inset 0 0 0 2px var(--md-sys-color-outline);
 }
-button[role="switch"][aria-checked="true"] [class*="_thumb"] {
+[data-composer-card] button[role="switch"][aria-checked="true"] [class*="_thumb"] {
   background-color: var(--md-sys-color-on-primary) !important;
 }
-button[role="switch"][aria-checked="false"] [class*="_thumb"] {
+[data-composer-card] button[role="switch"][aria-checked="false"] [class*="_thumb"] {
   background-color: var(--md-sys-color-outline) !important;
 }
 
@@ -244,31 +249,35 @@ ${settings.strongFocus ? `
 }
 ` : ''}
 
-/* ── Dialogs: spring spatial entrance (movement only, no scrim blur fade) ── */
+/* ── Dialogs: spring spatial entrance (movement only) ─────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes m3e4dsh-dialog-in {
     from { transform: scale(0.86); }
     to { transform: scale(1); }
   }
   [role="dialog"][aria-modal="true"] {
-    animation: m3e4dsh-dialog-in 500ms var(--m3e4dsh-ease-default-spatial) backwards;
+    animation: m3e4dsh-dialog-in var(--md-sys-motion-spring-default-spatial) backwards;
   }
 
-  /* Expressive press physics on ordinary buttons (skipping menu/list/tab items
-     where scale fights layout). */
-  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]),
+  /* Expressive press physics on ordinary buttons, scoped so real M3E buttons
+     (which own their pressed shape morph) are untouched. */
+  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]):not(:is(m3e-button, m3e-button-segment, m3e-icon-button, m3e-switch)),
   [role="button"]:not([role="menuitem"]):not([role="option"]) {
-    transition-property: background-color, color, border-color, box-shadow, transform, border-radius, opacity;
-    transition-duration: 150ms, 150ms, 150ms, 150ms, 300ms, 350ms, 150ms;
-    transition-timing-function: var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-default-spatial), var(--m3e4dsh-ease-default-spatial), var(--m3e4dsh-ease-fast-effects);
+    transition-property: background-color, color, border-color, box-shadow, border-radius;
+    transition-duration: var(--md-sys-motion-spring-fast-effects), var(--md-sys-motion-spring-fast-effects),
+      var(--md-sys-motion-spring-fast-effects), var(--md-sys-motion-spring-fast-effects),
+      var(--md-sys-motion-spring-default-spatial);
   }
-  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]):not([class*="_primary"]):active:not(:disabled):not([aria-disabled="true"]) {
-    transform: scale(0.95);
+  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]):not(:is(m3e-button, m3e-button-segment, m3e-icon-button, m3e-switch)):active:not(:disabled):not([aria-disabled="true"]) {
+    border-radius: var(--md-sys-shape-corner-medium);
   }
 }
 
+/* Reduced motion: neutralize plugin-owned animations only; M3E components and
+   the host own their own reduced-motion handling. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  .m3e4dsh-*, [data-m3e4dsh-*], [data-message-bubble], [data-composer-card],
+  [role="menu"], [role="dialog"], [class*="_navCell"], [class*="_sessionRow"] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -299,22 +308,25 @@ export const SETTINGS_CSS = `
   gap: 16px;
   padding: 24px;
   min-width: 0;
-  border-radius: 28px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-primary-container, var(--dsw-alias-bg-layer-2));
   color: var(--md-sys-color-on-primary-container, var(--dsw-alias-label-primary));
 }
 .m3e4dsh-hero-copy { min-width: 0; flex: 1; }
 .m3e4dsh-hero-title {
   margin: 0;
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
+  font: var(--md-sys-typescale-title-large-font-weight, 600)
+    var(--md-sys-typescale-title-large-font-size, 22px)
+    / var(--md-sys-typescale-title-large-line-height, 28px)
+    var(--dsw-font-family);
   letter-spacing: 0.01em;
 }
 .m3e4dsh-hero-sub {
   margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 19px;
+  font: var(--md-sys-typescale-body-medium-font-weight, 400)
+    var(--md-sys-typescale-body-medium-font-size, 14px)
+    / var(--md-sys-typescale-body-medium-line-height, 20px)
+    var(--dsw-font-family);
   opacity: 0.88;
 }
 .m3e4dsh-hero-art {
@@ -325,7 +337,7 @@ export const SETTINGS_CSS = `
 }
 .m3e4dsh-card {
   padding: 20px;
-  border-radius: 24px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--dsw-alias-bg-layer-1, var(--md-sys-color-surface-container-low));
   border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l1, transparent));
   min-width: 0;
@@ -339,8 +351,22 @@ export const SETTINGS_CSS = `
   justify-content: space-between;
   gap: 16px;
 }
-.m3e4dsh-label { margin: 0; font-size: 15px; font-weight: 500; line-height: 22px; color: var(--dsw-alias-label-primary); }
-.m3e4dsh-desc { font-size: 13px; line-height: 19px; color: var(--dsw-alias-label-secondary); margin-top: 3px; }
+.m3e4dsh-label {
+  margin: 0;
+  font: var(--md-sys-typescale-title-medium-font-weight, 500)
+    var(--md-sys-typescale-title-medium-font-size, 16px)
+    / var(--md-sys-typescale-title-medium-line-height, 24px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-primary);
+}
+.m3e4dsh-desc {
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-secondary);
+  margin-top: 3px;
+}
 .m3e4dsh-switch-line { display: inline-flex; align-items: center; gap: 12px; flex: none; }
 .m3e4dsh-swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .m3e4dsh-swatch {
@@ -352,16 +378,18 @@ export const SETTINGS_CSS = `
   cursor: pointer;
   display: inline-grid;
   place-items: center;
-  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, border-radius 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+  transition: transform var(--md-sys-motion-spring-default-spatial),
+              border-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
 }
-.m3e4dsh-swatch:hover { transform: scale(1.1); border-radius: 12px; }
+.m3e4dsh-swatch:hover { transform: scale(1.1); border-radius: var(--md-sys-shape-corner-medium); }
 .m3e4dsh-swatch[aria-pressed="true"] {
   border-color: var(--dsw-alias-label-primary);
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   transform: scale(1.06);
 }
-.m3e4dsh-swatch svg { width: 18px; height: 18px; fill: #fff; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)); }
+.m3e4dsh-swatch m3e-icon { color: var(--md-sys-color-on-primary); filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--md-sys-color-on-surface) 40%, transparent)); }
 .m3e4dsh-color-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .m3e4dsh-native-color {
   width: 40px;
@@ -370,13 +398,13 @@ export const SETTINGS_CSS = `
   padding: 0;
   background: transparent;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   overflow: hidden;
 }
 .m3e4dsh-hex-input {
   height: 40px;
   width: 112px;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l3));
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
@@ -398,7 +426,7 @@ export const SETTINGS_CSS = `
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
   border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
@@ -407,10 +435,13 @@ export const SETTINGS_CSS = `
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: background-color 150ms ease, border-color 150ms ease, border-radius 300ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial),
+              transform var(--md-sys-motion-spring-default-spatial);
 }
 .m3e4dsh-variant:hover { background: var(--dsw-alias-interactive-bg-hover); transform: translateY(-1px); }
-.m3e4dsh-variant:active { transform: scale(0.97); border-radius: 12px; }
+.m3e4dsh-variant:active { transform: scale(0.97); border-radius: var(--md-sys-shape-corner-medium); }
 .m3e4dsh-variant[aria-pressed="true"] {
   background: var(--md-sys-color-secondary-container, var(--dsw-alias-interactive-bg-hover));
   color: var(--md-sys-color-on-secondary-container, var(--dsw-alias-label-primary));
@@ -423,9 +454,8 @@ export const SETTINGS_CSS = `
 .m3e4dsh-seg-row m3e-segmented-button { min-width: 230px; max-width: 100%; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
 .m3e4dsh-page m3e-button, .m3e4dsh-page m3e-icon-button, .m3e4dsh-page m3e-button-segment {
   font-family: 'Google Sans Flex', 'Noto Sans SC', system-ui, sans-serif;
-  --m3e-button-font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif;
 }
-.m3e4dsh-page m3e-icon { width: 20px; height: 20px; font-size: 20px; display: inline-block; }
+.m3e4dsh-page m3e-icon { --m3e-icon-size: 20px; display: inline-block; }
 .m3e4dsh-playground {
   display: flex;
   flex-wrap: wrap;
@@ -433,24 +463,30 @@ export const SETTINGS_CSS = `
   justify-content: space-between;
   gap: 18px;
   padding: 18px 20px;
-  border-radius: 24px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container, var(--dsw-alias-bg-layer-2));
 }
 .m3e4dsh-shapes { display: flex; align-items: center; gap: 14px; }
 .m3e4dsh-shape-btn { cursor: pointer; padding: 0; border: none; background: transparent; display: inline-flex; }
-.m3e4dsh-shape-btn:focus-visible { outline: 2px solid var(--md-sys-color-primary, var(--dsw-alias-brand-primary)); outline-offset: 4px; border-radius: 16px; }
+.m3e4dsh-shape-btn:focus-visible { outline: 2px solid var(--md-sys-color-primary, var(--dsw-alias-brand-primary)); outline-offset: 4px; border-radius: var(--md-sys-shape-corner-large); }
 .m3e4dsh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.m3e4dsh-note { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary)); }
+.m3e4dsh-note {
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+}
 .m3e4dsh-note code {
   font-family: 'Google Sans Code', ui-monospace, monospace;
   font-size: 11.5px;
   background: var(--dsw-alias-markdown-inline-code, var(--dsw-alias-bg-layer-2));
-  border-radius: 6px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
   padding: 1px 5px;
 }
 @media (max-width: 700px) {
   .m3e4dsh-page { padding: 0 !important; max-width: 100% !important; }
-  .m3e4dsh-card { padding: 16px; border-radius: 20px; }
+  .m3e4dsh-card { padding: 16px; border-radius: var(--md-sys-shape-corner-large); }
   .m3e4dsh-palette-dropdown, .m3e4dsh-page m3e-dropdown, .m3e4dsh-page m3e-text-field { min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
   .m3e4dsh-hex-wrap { min-width: 0 !important; flex: 1 1 120px; }
   .m3e4dsh-hero { flex-direction: column; align-items: flex-start; }

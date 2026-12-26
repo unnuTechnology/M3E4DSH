@@ -1,4 +1,5 @@
 import { registerIcon } from '@m3e/web/icon'
+import { MS_PATHS } from './generated/material-icons.js'
 
 const ICONS = {
   check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
@@ -14,12 +15,18 @@ export function iconName(shortName) {
   return `m3e4dsh-${shortName}`
 }
 
+/**
+ * Register every Material Symbols glyph the plugin renders through `<m3e-icon>`
+ * so the component uses Material's iconography (with FILL/wght/GRAD/opsz axes)
+ * instead of hand-rolled inline SVGs.
+ */
 export function registerM3eIcons() {
-  const viewBox = '0 0 24 24'
-  for (const [name, path] of Object.entries(ICONS)) {
+  const viewBox = '0 -960 960 960'
+  const entries = [...Object.entries(ICONS), ...Object.entries(MS_PATHS)]
+  for (const [name, path] of entries) {
     const info = { outlined: { viewBox, path }, filled: { viewBox, path } }
-    registerIcon(iconName(name), 'outlined', info)
-    registerIcon(iconName(name), 'rounded', info)
+    registerIcon(name, 'outlined', info)
+    registerIcon(name, 'rounded', info)
   }
 }
 

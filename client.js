@@ -1174,11 +1174,11 @@ var SUPPRESSED_EVENTS = ["click", "dblclick", "auxclick", "keydown", "keyup"];
 var INTERACTIVE_KEYS = ["Tab", "ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Left", "Up", "Right", "Down"];
 var _suppressedEventHandler = /* @__PURE__ */ Symbol("_suppressedEventHandler");
 function DisabledInteractive(base) {
-  var _a8;
+  var _a7;
   class _DisabledInteractiveMixin extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = (e7) => {
+      this[_a7] = (e7) => {
         if (isInteractionDisabled(this)) {
           if (e7 instanceof KeyboardEvent && INTERACTIVE_KEYS.includes(e7.key)) {
             return;
@@ -1207,7 +1207,7 @@ function DisabledInteractive(base) {
       }
     }
   }
-  _a8 = _suppressedEventHandler;
+  _a7 = _suppressedEventHandler;
   __decorate([n4({
     attribute: "disabled-interactive",
     type: Boolean,
@@ -1222,14 +1222,14 @@ function isAttachInternalsMixin(value) {
 var _internals = /* @__PURE__ */ Symbol("_internals");
 var _customState = /* @__PURE__ */ Symbol("_customState");
 function AttachInternals(base, formAssociated) {
-  var _a8;
+  var _a7;
   class _AttachInternals extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = /* @__PURE__ */ new Set();
+      this[_a7] = /* @__PURE__ */ new Set();
     }
     /** @internal */
-    get [(_a8 = _customState, internals)]() {
+    get [(_a7 = _customState, internals)]() {
       return this[_internals] ?? (this[_internals] = this.attachInternals());
     }
   }
@@ -1275,12 +1275,12 @@ function isFormSubmitterMixin(value) {
 }
 var _clickHandler = /* @__PURE__ */ Symbol("_clickHandler");
 function FormSubmitter(base) {
-  var _a8;
+  var _a7;
   class _FormSubmitterMixin extends base {
     constructor() {
       super(...arguments);
       this.type = "button";
-      this[_a8] = async (e7) => {
+      this[_a7] = async (e7) => {
         if (e7.defaultPrevented || isDisabledMixin(this) && this.disabled || isInteractionDisabled(this)) {
           return;
         }
@@ -1351,7 +1351,7 @@ function FormSubmitter(base) {
       this.removeEventListener("click", this[_clickHandler]);
     }
   }
-  _a8 = _clickHandler;
+  _a7 = _clickHandler;
   _FormSubmitterMixin.formAssociated = true;
   __decorate([n4()], _FormSubmitterMixin.prototype, "name", null);
   __decorate([n4()], _FormSubmitterMixin.prototype, "value", null);
@@ -2056,11 +2056,11 @@ function isDirtyMixin(value) {
 }
 var _eventHandler$2 = /* @__PURE__ */ Symbol("_eventHandler");
 function Dirty(base) {
-  var _a8;
+  var _a7;
   class _Dirty extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = () => this.markAsDirty();
+      this[_a7] = () => this.markAsDirty();
     }
     /** Whether the user has modified the value of the element. */
     get dirty() {
@@ -2090,7 +2090,7 @@ function Dirty(base) {
       addCustomState(this, "--dirty");
     }
   }
-  _a8 = _eventHandler$2;
+  _a7 = _eventHandler$2;
   return _Dirty;
 }
 function isTouchedMixin(value) {
@@ -2098,11 +2098,11 @@ function isTouchedMixin(value) {
 }
 var _eventHandler$1 = /* @__PURE__ */ Symbol("_eventHandler");
 function Touched(base) {
-  var _a8;
+  var _a7;
   class _Touched extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = () => this.markAsTouched();
+      this[_a7] = () => this.markAsTouched();
     }
     /** Whether the user has interacted when the element. */
     get touched() {
@@ -2136,7 +2136,7 @@ function Touched(base) {
       deleteCustomState(this, "--touched");
     }
   }
-  _a8 = _eventHandler$1;
+  _a7 = _eventHandler$1;
   return _Touched;
 }
 var ColorToken = {
@@ -2779,11 +2779,11 @@ function isLabelledMixin(value) {
 }
 var _eventHandler = /* @__PURE__ */ Symbol("_eventHandler");
 function Labelled(base) {
-  var _a8;
+  var _a7;
   class _Labelled extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = (e7) => {
+      this[_a7] = (e7) => {
         if (!e7.defaultPrevented) {
           this[updateLabels]();
         }
@@ -2811,7 +2811,7 @@ function Labelled(base) {
       this[updateLabels]();
     }
     /** @internal */
-    [(_a8 = _eventHandler, updateLabels)]() {
+    [(_a7 = _eventHandler, updateLabels)]() {
       const focusable = this.hasAttribute("tabindex");
       const disabled = isDisabledMixin(this) && this.disabled || isDisabledInteractiveMixin(this) && this.disabledInteractive;
       const invalid = isTouchedMixin(this) && this.touched && (this.ariaInvalid || hasCustomState(this, "--invalid"));
@@ -2837,11 +2837,11 @@ var _defaultIndeterminate = /* @__PURE__ */ Symbol("_defaultIndeterminate");
 var _defaultCaptured = /* @__PURE__ */ Symbol("_defaultCaptured");
 var _formDisabled = /* @__PURE__ */ Symbol("_formDisabled");
 function FormAssociated(base) {
-  var _a8, _b, _c;
+  var _a7, _b, _c;
   class _FormAssociatedMixin extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = false;
+      this[_a7] = false;
       this[_b] = false;
       this[_c] = false;
     }
@@ -2854,7 +2854,7 @@ function FormAssociated(base) {
       return this[internals].labels;
     }
     /** @internal */
-    get [(_a8 = _defaultIndeterminate, _b = _defaultCaptured, _c = _formDisabled, formValue)]() {
+    get [(_a7 = _defaultIndeterminate, _b = _defaultCaptured, _c = _formDisabled, formValue)]() {
       return null;
     }
     /** @internal */
@@ -2964,11 +2964,11 @@ var _validityMessage = /* @__PURE__ */ Symbol("_validityMessage");
 var _validationMessages = /* @__PURE__ */ Symbol("_validationMessages");
 var _validationReady = /* @__PURE__ */ Symbol("_validationReady");
 function ConstraintValidation(base) {
-  var __ConstraintValidation_lastMessage, __ConstraintValidation_lastMessageLanguage, _a8, _b;
+  var __ConstraintValidation_lastMessage, __ConstraintValidation_lastMessageLanguage, _a7, _b;
   class _ConstraintValidation extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = {};
+      this[_a7] = {};
       __ConstraintValidation_lastMessage.set(this, "");
       __ConstraintValidation_lastMessageLanguage.set(this, void 0);
       this[_b] = true;
@@ -2988,7 +2988,7 @@ function ConstraintValidation(base) {
       return this[internals].validationMessage;
     }
     /** Default validation messages mapped to individual error types. */
-    get [(__ConstraintValidation_lastMessage = /* @__PURE__ */ new WeakMap(), __ConstraintValidation_lastMessageLanguage = /* @__PURE__ */ new WeakMap(), _a8 = _validationMessages, _b = _validationReady, defaultValidationMessages)]() {
+    get [(__ConstraintValidation_lastMessage = /* @__PURE__ */ new WeakMap(), __ConstraintValidation_lastMessageLanguage = /* @__PURE__ */ new WeakMap(), _a7 = _validationMessages, _b = _validationReady, defaultValidationMessages)]() {
       return {
         ...defaultValidationMessageValues
       };
@@ -3113,11 +3113,11 @@ function ConstraintValidation(base) {
 }
 var _tabindex = /* @__PURE__ */ Symbol("_tabindex");
 function Focusable(base) {
-  var _a8;
+  var _a7;
   class _FocusableMixin extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = 0;
+      this[_a7] = 0;
     }
     /** @inheritdoc */
     connectedCallback() {
@@ -3149,17 +3149,17 @@ function Focusable(base) {
       }
     }
   }
-  _a8 = _tabindex;
+  _a7 = _tabindex;
   return _FocusableMixin;
 }
 var _control = /* @__PURE__ */ Symbol("_control");
 var _firstUpdated = /* @__PURE__ */ Symbol("_firstUpdated");
 function HtmlFor(base) {
-  var _a8;
+  var _a7;
   class _HtmlForMixin extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = false;
+      this[_a7] = false;
       this.htmlFor = null;
     }
     /** The interactive element to which this element is attached. */
@@ -3225,7 +3225,7 @@ function HtmlFor(base) {
       this[_control] = void 0;
     }
   }
-  _a8 = _firstUpdated;
+  _a7 = _firstUpdated;
   __decorate([n4({
     attribute: "for"
   })], _HtmlForMixin.prototype, "htmlFor", void 0);
@@ -3285,13 +3285,13 @@ function isLinkButtonMixin(value) {
   return hasKeys(value, "download", "href", "rel", "target");
 }
 function LinkButton(base, disableClick = false) {
-  var __LinkButtonMixin_instances, __LinkButtonMixin_usesAutomaticLinkRole, __LinkButtonMixin_handleLinkPointerDown, __LinkButtonMixin_handleLinkFocus, __LinkButtonMixin_handleLinkBlur, __LinkButtonMixin_syncRoleWithHref, _a8;
+  var __LinkButtonMixin_instances, __LinkButtonMixin_usesAutomaticLinkRole, __LinkButtonMixin_handleLinkPointerDown, __LinkButtonMixin_handleLinkFocus, __LinkButtonMixin_handleLinkBlur, __LinkButtonMixin_syncRoleWithHref, _a7;
   class _LinkButtonMixin extends base {
     constructor() {
       super(...arguments);
       __LinkButtonMixin_instances.add(this);
       __LinkButtonMixin_usesAutomaticLinkRole.set(this, false);
-      this[_a8] = async (e7) => {
+      this[_a7] = async (e7) => {
         if (isInteractionDisabled(this)) {
           e7.preventDefault();
           e7.stopPropagation();
@@ -3368,7 +3368,7 @@ function LinkButton(base, disableClick = false) {
       }
     }
     /** @internal */
-    [(__LinkButtonMixin_usesAutomaticLinkRole = /* @__PURE__ */ new WeakMap(), __LinkButtonMixin_instances = /* @__PURE__ */ new WeakSet(), _a8 = handleLinkClick, renderPseudoLink)]() {
+    [(__LinkButtonMixin_usesAutomaticLinkRole = /* @__PURE__ */ new WeakMap(), __LinkButtonMixin_instances = /* @__PURE__ */ new WeakSet(), _a7 = handleLinkClick, renderPseudoLink)]() {
       const disabled = isDisabledMixin(this) && this.disabled;
       const disabledInteractive = isInteractionDisabled(this);
       return !disabled && !disabledInteractive && this.href ? b2`<a href="${this.href}" target="${o7(this.target || void 0)}" rel="${o7(this.rel || void 0)}" download="${o7(this.download ?? void 0)}" tabindex="-1" aria-hidden="true" @pointerdown="${__classPrivateFieldGet(this, __LinkButtonMixin_instances, "m", __LinkButtonMixin_handleLinkPointerDown)}" @focus="${__classPrivateFieldGet(this, __LinkButtonMixin_instances, "m", __LinkButtonMixin_handleLinkFocus)}" @blur="${__classPrivateFieldGet(this, __LinkButtonMixin_instances, "m", __LinkButtonMixin_handleLinkBlur)}"></a>` : A;
@@ -3430,11 +3430,11 @@ function ReadOnly(base, reflect = true) {
 }
 var _wasConnected = /* @__PURE__ */ Symbol("_wasConnected");
 function ReconnectedCallback(base) {
-  var _a8;
+  var _a7;
   class _ReconnectedCallbackMixin extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = false;
+      this[_a7] = false;
     }
     /** @inheritdoc */
     reconnectedCallback() {
@@ -3452,7 +3452,7 @@ function ReconnectedCallback(base) {
       this[_wasConnected] = true;
     }
   }
-  _a8 = _wasConnected;
+  _a7 = _wasConnected;
   return _ReconnectedCallbackMixin;
 }
 function Required(base, supportsAria = true) {
@@ -13133,11 +13133,11 @@ var DirectionalityController = class {
 _DirectionalityController_host = /* @__PURE__ */ new WeakMap(), _DirectionalityController_callbacks = /* @__PURE__ */ new WeakMap(), _DirectionalityController_observer = /* @__PURE__ */ new WeakMap(), _DirectionalityController_ancestors = /* @__PURE__ */ new WeakMap(), _DirectionalityController_direction = /* @__PURE__ */ new WeakMap();
 var directionality = /* @__PURE__ */ Symbol("directionality");
 function SupportsDirectionality(base) {
-  var __SupportsDirectionalityMixin_directionalitySubscription, _a8;
+  var __SupportsDirectionalityMixin_directionalitySubscription, _a7;
   class _SupportsDirectionalityMixin extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = new DirectionalityController(this);
+      this[_a7] = new DirectionalityController(this);
       __SupportsDirectionalityMixin_directionalitySubscription.set(this, void 0);
     }
     /** @inheritdoc */
@@ -13154,7 +13154,7 @@ function SupportsDirectionality(base) {
       deleteCustomState(this, "--rtl");
     }
   }
-  __SupportsDirectionalityMixin_directionalitySubscription = /* @__PURE__ */ new WeakMap(), _a8 = directionality;
+  __SupportsDirectionalityMixin_directionalitySubscription = /* @__PURE__ */ new WeakMap(), _a7 = directionality;
   return _SupportsDirectionalityMixin;
 }
 
@@ -13490,11 +13490,11 @@ var defaultInvalidValueMessage = /* @__PURE__ */ Symbol("defaultInvalidValueMess
 var defaultInvalidValueText = "Invalid value.";
 var _validationTranslation = /* @__PURE__ */ Symbol("_validationTranslation");
 function LocalizedConstraintValidation(base) {
-  var _a8;
+  var _a7;
   class _LocalizedConstraintValidation extends base {
     constructor() {
       super(...arguments);
-      this[_a8] = new TranslationController(this, new LocaleController(this), "validation", {
+      this[_a7] = new TranslationController(this, new LocaleController(this), "validation", {
         language: "en",
         messages: {
           ...defaultValidationMessageValues,
@@ -13503,7 +13503,7 @@ function LocalizedConstraintValidation(base) {
       });
     }
     /** @inheritdoc */
-    get [(_a8 = _validationTranslation, defaultValidationMessages)]() {
+    get [(_a7 = _validationTranslation, defaultValidationMessages)]() {
       const translations = this[_validationTranslation]?.value.messages;
       if (!translations) return super[defaultValidationMessages];
       const {
@@ -15438,6 +15438,9 @@ __decorate([n4({
   type: Number
 })], M3eIconElement.prototype, "opticalSize", void 0);
 M3eIconElement = __decorate([customElement("m3e-icon")], M3eIconElement);
+function registerIcon(name, variant, data) {
+  IconRegistry.addIcon(name, variant, data);
+}
 
 // node_modules/.pnpm/@m3e+web@2.17.0_@floating-ui+utils@0.2.13_lit@3.3.3_tslib@2.9.1/node_modules/@m3e/web/dist/list.js
 function isListVariant(value) {
@@ -20764,9 +20767,9 @@ var M3eDropdownElement = class M3eDropdownElement2 extends FormFieldPresentation
   }
   /** @inheritdoc */
   disconnectedCallback() {
-    var _a8;
+    var _a7;
     super.disconnectedCallback();
-    __classPrivateFieldSet(this, _M3eDropdownElement_reconciliationGeneration, (_a8 = __classPrivateFieldGet(this, _M3eDropdownElement_reconciliationGeneration, "f"), _a8++, _a8), "f");
+    __classPrivateFieldSet(this, _M3eDropdownElement_reconciliationGeneration, (_a7 = __classPrivateFieldGet(this, _M3eDropdownElement_reconciliationGeneration, "f"), _a7++, _a7), "f");
   }
   /**
    * The accessible label of the clear button.
@@ -20797,9 +20800,9 @@ var M3eDropdownElement = class M3eDropdownElement2 extends FormFieldPresentation
     return this.multi ? [...this._value] : this._value[0];
   }
   set value(value) {
-    var _a8;
+    var _a7;
     __classPrivateFieldSet(this, _M3eDropdownElement_valueSet, true, "f");
-    __classPrivateFieldSet(this, _M3eDropdownElement_reconciliationGeneration, (_a8 = __classPrivateFieldGet(this, _M3eDropdownElement_reconciliationGeneration, "f"), _a8++, _a8), "f");
+    __classPrivateFieldSet(this, _M3eDropdownElement_reconciliationGeneration, (_a7 = __classPrivateFieldGet(this, _M3eDropdownElement_reconciliationGeneration, "f"), _a7++, _a7), "f");
     this._value = [...new Set(typeof value === "string" ? [value] : value ?? [])];
     __classPrivateFieldSet(this, _M3eDropdownElement_resolvedValues, new Set([...__classPrivateFieldGet(this, _M3eDropdownElement_resolvedValues, "f")].filter((x2) => this._value.includes(x2))), "f");
   }
@@ -20896,9 +20899,9 @@ _M3eDropdownElement_renderClearButton = function _M3eDropdownElement_renderClear
 };
 _M3eDropdownElement_reconcileSelection = /** @private */
 async function _M3eDropdownElement_reconcileSelection2() {
-  var _a8;
+  var _a7;
   if (!this.isConnected || !this.shadowRoot) return;
-  const generation = __classPrivateFieldSet(this, _M3eDropdownElement_reconciliationGeneration, (_a8 = __classPrivateFieldGet(this, _M3eDropdownElement_reconciliationGeneration, "f"), ++_a8), "f");
+  const generation = __classPrivateFieldSet(this, _M3eDropdownElement_reconciliationGeneration, (_a7 = __classPrivateFieldGet(this, _M3eDropdownElement_reconciliationGeneration, "f"), ++_a7), "f");
   const options = [...this.querySelectorAll("m3e-option")];
   await Promise.all(options.map(async (option) => {
     await waitForUpdate(option);
@@ -21910,797 +21913,6 @@ _M3eMenuItemRadioElement_handleMouseEnter = function _M3eMenuItemRadioElement_ha
 };
 M3eMenuItemRadioElement.styles = M3eMenuItemCheckboxElement.styles;
 M3eMenuItemRadioElement = __decorate([customElement("m3e-menu-item-radio")], M3eMenuItemRadioElement);
-
-// node_modules/.pnpm/@m3e+web@2.17.0_@floating-ui+utils@0.2.13_lit@3.3.3_tslib@2.9.1/node_modules/@m3e/web/dist/chips.js
-function isChipVariant(value) {
-  return value === "outlined" || value === "elevated";
-}
-var _M3eChipElement_instances;
-var _M3eChipElement_value;
-var _M3eChipElement_textContent;
-var _M3eChipElement_valueReady;
-var _M3eChipElement_applyVariant;
-var _M3eChipElement_renderContent;
-var _M3eChipElement_handleIconSlotChange;
-var _M3eChipElement_handleTrailingIconSlotChange;
-var M3eChipElement = class M3eChipElement2 extends SuppressInitialAnimation(AttachInternals(i4)) {
-  constructor() {
-    super();
-    _M3eChipElement_instances.add(this);
-    _M3eChipElement_value.set(this, void 0);
-    _M3eChipElement_textContent.set(this, "");
-    _M3eChipElement_valueReady.set(this, new DeferredPromise());
-    this.variant = "outlined";
-    new SlotContentController(this, {
-      slot: () => this.shadowRoot?.querySelector(".label > slot:not([name])"),
-      config: {
-        childList: true,
-        subtree: true,
-        characterData: true
-      },
-      callback: (slot) => {
-        __classPrivateFieldSet(this, _M3eChipElement_textContent, slot ? getTextContent(slot) : "", "f");
-        __classPrivateFieldGet(this, _M3eChipElement_valueReady, "f").resolve();
-      }
-    });
-  }
-  /** A string representing the value of the chip. */
-  get value() {
-    return __classPrivateFieldGet(this, _M3eChipElement_value, "f") ?? __classPrivateFieldGet(this, _M3eChipElement_textContent, "f");
-  }
-  set value(value) {
-    __classPrivateFieldSet(this, _M3eChipElement_value, value, "f");
-  }
-  /** The textual label of the chip. */
-  get label() {
-    return __classPrivateFieldGet(this, _M3eChipElement_textContent, "f");
-  }
-  /** Returns a `Promise` that resolves when the value is ready. */
-  get valueReady() {
-    return __classPrivateFieldGet(this, _M3eChipElement_valueReady, "f").ready;
-  }
-  /** @inheritdoc */
-  connectedCallback() {
-    super.connectedCallback();
-    __classPrivateFieldGet(this, _M3eChipElement_instances, "m", _M3eChipElement_applyVariant).call(this);
-  }
-  /** @inheritdoc */
-  firstUpdated(_changedProperties) {
-    super.firstUpdated(_changedProperties);
-    if (this.role === "listitem") {
-      this.removeAttribute("tabindex");
-    }
-    [this._elevation, this._focusRing, this._stateLayer, this._ripple].forEach((x2) => {
-      if (!x2?.htmlFor) {
-        x2?.attach(this);
-      }
-    });
-  }
-  /** @inheritdoc */
-  willUpdate(_changedProperties) {
-    super.willUpdate(_changedProperties);
-    if (_changedProperties.has("value")) {
-      __classPrivateFieldGet(this, _M3eChipElement_valueReady, "f").resolve();
-    }
-    if (_changedProperties.has("variant")) {
-      __classPrivateFieldGet(this, _M3eChipElement_instances, "m", _M3eChipElement_applyVariant).call(this);
-    }
-  }
-  /** @inheritdoc */
-  render() {
-    const disabled = !isDisabledMixin(this) || this.disabled;
-    const disabledInteractive = isDisabledInteractiveMixin(this) && this.disabledInteractive;
-    return b2`<div class="base"><m3e-elevation class="elevation" ?disabled="${disabled || disabledInteractive}"></m3e-elevation><m3e-state-layer class="state-layer" ?disabled="${disabled || disabledInteractive}"></m3e-state-layer><m3e-focus-ring class="focus-ring" ?disabled="${disabled}"></m3e-focus-ring><m3e-ripple class="ripple" ?disabled="${disabled || disabledInteractive}"></m3e-ripple><div class="touch" aria-hidden="true"></div>${isLinkButtonMixin(this) ? this[renderPseudoLink]() : A}<div class="wrapper">${__classPrivateFieldGet(this, _M3eChipElement_instances, "m", _M3eChipElement_renderContent).call(this)}</div></div>`;
-  }
-  /** @internal */
-  _renderIcon() {
-    return b2`<slot name="icon" aria-hidden="true" @slotchange="${__classPrivateFieldGet(this, _M3eChipElement_instances, "m", _M3eChipElement_handleIconSlotChange)}"></slot>`;
-  }
-  /** @internal */
-  _renderTrailingIcon() {
-    return b2`<slot name="trailing-icon" aria-hidden="true" @slotchange="${__classPrivateFieldGet(this, _M3eChipElement_instances, "m", _M3eChipElement_handleTrailingIconSlotChange)}"></slot>`;
-  }
-  /** @internal */
-  _renderSlot() {
-    return b2`<slot></slot>`;
-  }
-};
-_M3eChipElement_value = /* @__PURE__ */ new WeakMap();
-_M3eChipElement_textContent = /* @__PURE__ */ new WeakMap();
-_M3eChipElement_valueReady = /* @__PURE__ */ new WeakMap();
-_M3eChipElement_instances = /* @__PURE__ */ new WeakSet();
-_M3eChipElement_applyVariant = function _M3eChipElement_applyVariant2() {
-  if (!isChipVariant(this.variant)) {
-    this.variant = "outlined";
-  }
-  setCustomEnumState(this, this.variant, "elevated", "outlined");
-};
-_M3eChipElement_renderContent = function _M3eChipElement_renderContent2() {
-  return b2`${this._renderIcon()}<div class="label">${this._renderSlot()}</div>${this._renderTrailingIcon()}`;
-};
-_M3eChipElement_handleIconSlotChange = function _M3eChipElement_handleIconSlotChange2(e7) {
-  setCustomState(this, "--with-icon", hasAssignedNodes(e7.target));
-};
-_M3eChipElement_handleTrailingIconSlotChange = function _M3eChipElement_handleTrailingIconSlotChange2(e7) {
-  setCustomState(this, "--with-trailing-icon", hasAssignedNodes(e7.target));
-};
-M3eChipElement.styles = i`:host { display: inline-block; vertical-align: middle; outline: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); } :host([hidden]) { display: none; } :host(:not(:is(:state(--no-animate), :--no-animate))) .base { transition: ${r(`background-color ${DesignToken.motion.duration.short4} ${DesignToken.motion.easing.standard}`)}; } .base { box-sizing: border-box; vertical-align: middle; display: inline-flex; align-items: center; justify-content: center; position: relative; width: 100%; border-radius: var(--m3e-chip-container-shape, ${DesignToken.shape.corner.small}); corner-start-start-shape: var( --m3e-chip-container-shape-family-start-start, var(--m3e-chip-container-shape-family, ${DesignToken.shape.family.startStart}) ); corner-start-end-shape: var( --m3e-chip-container-shape-family-start-end, var(--m3e-chip-container-shape-family, ${DesignToken.shape.family.startEnd}) ); corner-end-start-shape: var( --m3e-chip-container-shape-family-end-start, var(--m3e-chip-container-shape-family, ${DesignToken.shape.family.endStart}) ); corner-end-end-shape: var( --m3e-chip-container-shape-family-end-end, var(--m3e-chip-container-shape-family, ${DesignToken.shape.family.endEnd}) ); height: calc(var(--m3e-chip-container-height, 32px) + ${DesignToken.density.calc(-3)}); font-size: var(--m3e-chip-label-text-font-size, ${DesignToken.typescale.standard.label.large.fontSize}); font-weight: var(--m3e-chip-label-text-font-weight, ${DesignToken.typescale.standard.label.large.fontWeight}); line-height: var(--m3e-chip-label-text-line-height, ${DesignToken.typescale.standard.label.large.lineHeight}); letter-spacing: var(--m3e-chip-label-text-tracking, ${DesignToken.typescale.standard.label.large.tracking}); } :host(:not(m3e-chip):not(:disabled):not([disabled-interactive])) { cursor: pointer; } :host(:not(m3e-chip):not(:disabled)[disabled-interactive]) { cursor: not-allowed; } :host(:not(m3e-chip):not(:disabled):not([disabled-interactive])) .base { -webkit-user-select: none; user-select: none; } :host(:not(m3e-chip):not(:disabled):not([disabled-interactive]):not([href])) .base { -webkit-touch-callout: none; } .touch { position: absolute; height: 48px; left: 0; right: 0; } .wrapper { width: 100%; overflow: hidden; display: inline-flex; align-items: center; column-gap: var(--m3e-chip-spacing, ${DesignToken.measurement.space100}); } .label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-box: trim-both text; } a { all: unset; display: block; position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px; z-index: 1; } :host(:is(:state(--elevated), :--elevated)) .base { background-color: var(--m3e-elevated-chip-container-color, ${DesignToken.color.surfaceContainerLow}); --m3e-elevation-level: var(--m3e-elevated-chip-elevation, ${DesignToken.elevation.level1}); --m3e-elevation-hover-level: var(--m3e-elevated-chip-hover-elevation, ${DesignToken.elevation.level2}); --m3e-elevation-focus-level: var(--m3e-elevated-chip-elevation, ${DesignToken.elevation.level1}); --m3e-elevation-pressed-level: var(--m3e-elevated-chip-elevation, ${DesignToken.elevation.level1}); } :host(:is(:state(--outlined), :--outlined)) .base { outline-width: var(--m3e-outlined-chip-outline-thickness, 1px); outline-style: solid; outline-offset: calc(0px - var(--m3e-outlined-chip-outline-thickness, 1px)); } :host(:not(:disabled):not([disabled-interactive]):is(:state(--outlined), :--outlined)) .base { outline-color: var(--m3e-outlined-chip-outline-color, ${DesignToken.color.outlineVariant}); } :host(:disabled:is(:state(--outlined), :--outlined)) .base, :host([disabled-interactive]:is(:state(--outlined), :--outlined)) .base { outline-color: color-mix( in srgb, var(--m3e-outlined-chip-disabled-outline-color, ${DesignToken.color.onSurface}) var(--m3e-outlined-chip-disabled-outline-opacity, 12%), transparent ); } :host(:is(:state(--with-icon), :--with-icon)) .wrapper { padding-inline-start: var(--m3e-chip-with-icon-padding-start, ${DesignToken.measurement.space100}); } :host(:not(:is(:state(--with-icon), :--with-icon))) .wrapper { padding-inline-start: var(--m3e-chip-padding-start, ${DesignToken.measurement.space200}); } :host(:is(:state(--with-trailing-icon), :--with-trailing-icon)) .wrapper { padding-inline-end: var(--m3e-chip-with-icon-padding-end, ${DesignToken.measurement.space100}); } :host(:not(:is(:state(--with-trailing-icon), :--with-trailing-icon))) .wrapper { padding-inline-end: var(--m3e-chip-padding-end, ${DesignToken.measurement.space200}); } ::slotted([slot="icon"]), ::slotted([slot="trailing-icon"]) { flex: none; width: 1em; font-size: var(--m3e-chip-icon-size, 18px) !important; } :host(:not(:disabled):not([disabled-interactive]):not([selected])) .base { color: var(--m3e-chip-label-text-color, ${DesignToken.color.onSurface}); } :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="icon"]), :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="trailing-icon"]) { color: var(--m3e-chip-icon-color, ${DesignToken.color.primary}); } :host(:disabled) .base, :host([disabled-interactive]) .base { color: color-mix( in srgb, var(--m3e-chip-disabled-label-text-color, ${DesignToken.color.onSurface}) var(--m3e-chip-disabled-label-text-opacity, 38%), transparent ); } :host(:disabled) ::slotted([slot="icon"]), :host([disabled-interactive]) ::slotted([slot="icon"]), :host(:disabled) ::slotted([slot="trailing-icon"]), :host([disabled-interactive]) ::slotted([slot="trailing-icon"]) { color: color-mix( in srgb, var(--m3e-chip-disabled-icon-color, ${DesignToken.color.onSurface}) var(--m3e-chip-disabled-icon-opacity, 38%), transparent ); } :host(:is(:state(--elevated), :--elevated):disabled) .base, :host(:is(:state(--elevated), :--elevated)[disabled-interactive]) .base { background-color: color-mix( in srgb, var(--m3e-elevated-chip-disabled-container-color, ${DesignToken.color.onSurface}) var(--m3e-elevated-chip-disabled-container-opacity, 12%), transparent ); --m3e-elevation-level: var(--m3e-elevated-chip-disabled-elevation, ${DesignToken.elevation.level0}); } @media (prefers-reduced-motion) { :host(:not(:is(:state(--no-animate), :--no-animate))) .base { transition: none; } } @media (forced-colors: active) { :host(:not(:is(:state(--no-animate), :--no-animate))) .base { transition: none; } :host(:not(:disabled):not([disabled-interactive]):not([selected])) .base, :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="icon"]), :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="trailing-icon"]) { color: CanvasText; } :host(:not(:disabled):not([disabled-interactive]):is(:state(--outlined), :--outlined)) .base { outline-color: CanvasText; } :host(:disabled) .base, :host([disabled-interactive]) .base, :host(:disabled) ::slotted([slot="icon"]), :host([disabled-interactive]) ::slotted([slot="icon"]), :host(:disabled) ::slotted([slot="trailing-icon"]), :host([disabled-interactive]) ::slotted([slot="trailing-icon"]) { color: GrayText; } :host(:disabled:is(:state(--outlined), :--outlined)) .base, :host([disabled-interactive]:is(:state(--outlined), :--outlined)) .base { outline-color: GrayText; } }`;
-__decorate([e5(".elevation")], M3eChipElement.prototype, "_elevation", void 0);
-__decorate([e5(".focus-ring")], M3eChipElement.prototype, "_focusRing", void 0);
-__decorate([e5(".state-layer")], M3eChipElement.prototype, "_stateLayer", void 0);
-__decorate([e5(".ripple")], M3eChipElement.prototype, "_ripple", void 0);
-__decorate([n4({
-  reflect: true,
-  useDefault: true
-})], M3eChipElement.prototype, "variant", void 0);
-__decorate([n4()], M3eChipElement.prototype, "value", null);
-M3eChipElement = __decorate([customElement("m3e-chip")], M3eChipElement);
-var M3eAssistChipElement = class M3eAssistChipElement2 extends FormSubmitter(LinkButton(KeyboardClick(Focusable(DisabledInteractive(Disabled(Role(M3eChipElement, "button"))))))) {
-  /** @internal @inheritdoc */
-  _renderTrailingIcon() {
-    return A;
-  }
-};
-M3eAssistChipElement.formAssociated = true;
-M3eAssistChipElement = __decorate([customElement("m3e-assist-chip")], M3eAssistChipElement);
-var M3eChipSetElement = class M3eChipSetElement2 extends Vertical(i4) {
-  /** @inheritdoc */
-  render() {
-    return b2`<slot></slot>`;
-  }
-};
-M3eChipSetElement.styles = i`:host { display: inline-flex; flex-wrap: wrap; vertical-align: middle; gap: var(--m3e-chip-set-spacing, ${DesignToken.measurement.space100}); outline: none; } :host([hidden]) { display: none; } :host([vertical]) { flex-direction: column; }`;
-M3eChipSetElement = __decorate([customElement("m3e-chip-set")], M3eChipSetElement);
-var _M3eFilterChipElement_instances;
-var _M3eFilterChipElement_clickHandler;
-var _M3eFilterChipElement_handleClick;
-var M3eFilterChipElement = class M3eFilterChipElement2 extends Selected(KeyboardClick(Focusable(DisabledInteractive(Disabled(Role(M3eChipElement, "radio")))))) {
-  constructor() {
-    super(...arguments);
-    _M3eFilterChipElement_instances.add(this);
-    _M3eFilterChipElement_clickHandler.set(this, (e7) => __classPrivateFieldGet(this, _M3eFilterChipElement_instances, "m", _M3eFilterChipElement_handleClick).call(this, e7));
-  }
-  /** @inheritdoc */
-  connectedCallback() {
-    super.connectedCallback();
-    this.addEventListener("click", __classPrivateFieldGet(this, _M3eFilterChipElement_clickHandler, "f"));
-  }
-  /** @inheritdoc */
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    this.removeEventListener("click", __classPrivateFieldGet(this, _M3eFilterChipElement_clickHandler, "f"));
-  }
-  /** @inheritdoc */
-  update(changedProperties) {
-    super.update(changedProperties);
-    if (changedProperties.has("selected")) {
-      this.closest("m3e-filter-chip-set")?.[selectionManager].notifySelectionChange(this);
-    }
-  }
-  /** @inheritdoc @private */
-  _renderIcon() {
-    return b2`<div class="icon" aria-hidden="true"><svg class="check" viewBox="0 -960 960 960" aria-hidden="true"><path fill="currentColor" d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg> ${super._renderIcon()}</div>`;
-  }
-};
-_M3eFilterChipElement_clickHandler = /* @__PURE__ */ new WeakMap();
-_M3eFilterChipElement_instances = /* @__PURE__ */ new WeakSet();
-_M3eFilterChipElement_handleClick = function _M3eFilterChipElement_handleClick2(e7) {
-  if (e7.defaultPrevented) return;
-  if (this.dispatchEvent(new Event("beforeinput", {
-    bubbles: true,
-    cancelable: true
-  }))) {
-    this.selected = !this.selected;
-    this.closest("m3e-filter-chip-set")?.[selectionManager].notifySelectionChange(this);
-    this.dispatchEvent(new Event("input", {
-      bubbles: true
-    }));
-    this.dispatchEvent(new Event("change", {
-      bubbles: true
-    }));
-  }
-};
-M3eFilterChipElement.formAssociated = true;
-M3eFilterChipElement.styles = [M3eChipElement.styles, i`:host([selected]:not(:is(:state(--hide-selection), :--hide-selection))) .wrapper { padding-inline-start: var(--m3e-chip-with-icon-padding-start, ${DesignToken.measurement.space100}); } .icon { display: flex; align-items: center; justify-content: center; } .check { width: 1em; font-size: var(--m3e-chip-icon-size, 18px); } :host(:not(:disabled):not([disabled-interactive])) .check { color: var(--m3e-chip-selected-leading-icon-color, ${DesignToken.color.onSecondaryContainer}); } :host([selected]:not(:is(:state(--no-animate), :--no-animate))) .check { animation: draw ${DesignToken.motion.duration.medium4} ${DesignToken.motion.easing.standardDecelerate} both; animation-delay: ${DesignToken.motion.duration.short1}; } @keyframes draw { from { clip-path: inset(0 100% 0 0); opacity: 0.8; } to { clip-path: inset(0); opacity: 1; } } :host(:not([selected])) .check, :host(:is(:state(--hide-selection), :--hide-selection)) .check, :host(:is(:state(--hide-selection), :--hide-selection):not(:is(:state(--with-icon), :--with-icon))) .icon { display: none; } :host(:not(:is(:state(--with-icon), :--with-icon)):not(:is(:state(--no-animate), :--no-animate))) .icon { transition: margin-inline-start ${DesignToken.motion.spring.fastEffects}; } :host(:not(:is(:state(--with-icon), :--with-icon))) .icon { margin-inline-start: calc(0px - var(--m3e-chip-with-icon-padding-start, ${DesignToken.measurement.space100})); } :host([selected]) .icon { margin-inline-start: 0; } :host([selected]:not(:is(:state(--hide-selection), :--hide-selection))) ::slotted([slot="icon"]) { display: none !important; } :host(:not(:disabled):not([disabled-interactive]):not([selected])) .base { color: var(--m3e-chip-unselected-label-text-color, ${DesignToken.color.onSurfaceVariant}); --m3e-ripple-color: var(--m3e-chip-unselected-ripple-color, ${DesignToken.color.onSurfaceVariant}); --m3e-state-layer-focus-color: var( --m3e-chip-unselected-state-layer-focus-color, ${DesignToken.color.onSurfaceVariant} ); --m3e-state-layer-hover-color: var( --m3e-chip-unselected-state-layer-hover-color, ${DesignToken.color.onSurfaceVariant} ); } :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="icon"]) { color: var(--m3e-chip-unselected-leading-icon-color, ${DesignToken.color.primary}); } :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="trailing-icon"]) { color: var(--m3e-chip-unselected-trailing-icon-color, ${DesignToken.color.onSurfaceVariant}); } :host(:not(:disabled):not([disabled-interactive])[selected]) .base { outline-offset: unset; outline-width: var(--m3e-chip-selected-outline-thickness, 0); color: var(--m3e-chip-selected-label-text-color, ${DesignToken.color.onSecondaryContainer}); background-color: var(--m3e-chip-selected-container-color, ${DesignToken.color.secondaryContainer}); --m3e-state-layer-hover-color: var( --m3e-chip-selected-container-hover-color, ${DesignToken.color.onSecondaryContainer} ); --m3e-state-layer-focus-color: var( --m3e-chip-selected-container-focus-color, ${DesignToken.color.onSecondaryContainer} ); --m3e-elevation-hover-level: var(--m3e-chip-selected-hover-elevation, ${DesignToken.elevation.level1}); --m3e-ripple-color: var(--m3e-chip-selected-ripple-color, ${DesignToken.color.onSecondaryContainer}); --m3e-state-layer-focus-color: var( --m3e-chip-selected-state-layer-focus-color, ${DesignToken.color.onSecondaryContainer} ); --m3e-state-layer-hover-color: var( --m3e-chip-selected-state-layer-hover-color, ${DesignToken.color.onSecondaryContainer} ); } :host(:not(:disabled):not([disabled-interactive])[selected]) ::slotted([slot="icon"]) { color: var(--m3e-chip-selected-leading-icon-color, ${DesignToken.color.onSecondaryContainer}); } :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="trailing-icon"]) { color: var(--m3e-chip-selected-trailing-icon-color, ${DesignToken.color.onSecondaryContainer}); } @media (prefers-reduced-motion) { :host(:not(:is(:state(--with-icon), :--with-icon)):not(:is(:state(--no-animate), :--no-animate))) .icon { transition: none; } :host([selected]:not(:is(:state(--no-animate), :--no-animate))) .check { animation: none; } } @media (forced-colors: active) { :host(:not(:disabled):not([disabled-interactive]):not([selected])) .base, :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="icon"]), :host(:not(:disabled):not([disabled-interactive]):not([selected])) ::slotted([slot="trailing-icon"]) { color: CanvasText; } :host(:not(:disabled):not([disabled-interactive])[selected]) .base, :host(:not(:disabled):not([disabled-interactive])[selected]) ::slotted([slot="icon"]), :host(:not(:disabled):not([disabled-interactive])[selected]) ::slotted([slot="trailing-icon"]), :host(:not(:disabled):not([disabled-interactive])) .check { color: ButtonText; } :host(:not(:disabled):not([disabled-interactive])[selected]) .base { outline-offset: calc(0px - var(--m3e-outlined-chip-outline-thickness, 1px)); outline-width: var(--m3e-outlined-chip-outline-thickness, 1px); outline-color: ButtonText; } }`];
-M3eFilterChipElement = __decorate([customElement("m3e-filter-chip")], M3eFilterChipElement);
-var _M3eFilterChipSetElement_instances;
-var _M3eFilterChipSetElement_directionality;
-var _M3eFilterChipSetElement_directionalitySubscription;
-var _M3eFilterChipSetElement_defaultSelectedChips;
-var _M3eFilterChipSetElement_captureDefaultSelection;
-var _M3eFilterChipSetElement_handleSlotChange;
-var _M3eFilterChipSetElement_handleKeyDown;
-var _M3eFilterChipSetElement_handleChange;
-var _M3eFilterChipSetElement_updateChipRole;
-var _a7;
-var M3eFilterChipSetElement = class M3eFilterChipSetElement2 extends Labelled(Dirty(Touched(FormAssociated(Disabled(AttachInternals(Role(M3eChipSetElement, "radiogroup"))))))) {
-  constructor() {
-    super(...arguments);
-    _M3eFilterChipSetElement_instances.add(this);
-    _M3eFilterChipSetElement_directionality.set(this, new DirectionalityController(this));
-    _M3eFilterChipSetElement_directionalitySubscription.set(this, void 0);
-    _M3eFilterChipSetElement_defaultSelectedChips.set(this, void 0);
-    this[_a7] = new SelectionManager().onActiveItemChange(() => this[selectionManager].activeItem?.focus()).onSelectedItemsChange(() => this.requestUpdate()).withWrap().withDirectionality(__classPrivateFieldGet(this, _M3eFilterChipSetElement_directionality, "f").direction);
-    this.multi = false;
-    this.hideSelectionIndicator = false;
-  }
-  /** The chips of the set. */
-  get chips() {
-    return this[selectionManager]?.items ?? [];
-  }
-  /** The selected chip(s) of the set. */
-  get selected() {
-    return this[selectionManager]?.selectedItems ?? [];
-  }
-  /** The selected (enabled) value(s) of the set. */
-  get value() {
-    const values = this.selected.filter((x2) => !x2.disabled).map((x2) => x2.value);
-    switch (values.length) {
-      case 0:
-        return null;
-      case 1:
-        return values[0];
-      default:
-        return values;
-    }
-  }
-  /** @inheritdoc @internal */
-  get [(_M3eFilterChipSetElement_directionality = /* @__PURE__ */ new WeakMap(), _M3eFilterChipSetElement_directionalitySubscription = /* @__PURE__ */ new WeakMap(), _M3eFilterChipSetElement_defaultSelectedChips = /* @__PURE__ */ new WeakMap(), _M3eFilterChipSetElement_instances = /* @__PURE__ */ new WeakSet(), _a7 = selectionManager, formValue)]() {
-    const values = this.value;
-    if (Array.isArray(values)) {
-      const data = new FormData();
-      for (const value of values) {
-        data.append(this.name, value);
-      }
-      return data;
-    }
-    return values;
-  }
-  /** @inheritdoc */
-  connectedCallback() {
-    super.connectedCallback();
-    this[selectionManager].directionality = __classPrivateFieldGet(this, _M3eFilterChipSetElement_directionality, "f").direction;
-    __classPrivateFieldSet(this, _M3eFilterChipSetElement_directionalitySubscription, __classPrivateFieldGet(this, _M3eFilterChipSetElement_directionality, "f").observe(() => this[selectionManager].directionality = __classPrivateFieldGet(this, _M3eFilterChipSetElement_directionality, "f").direction), "f");
-  }
-  /** @inheritdoc */
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    __classPrivateFieldGet(this, _M3eFilterChipSetElement_directionalitySubscription, "f")?.call(this);
-  }
-  /** @inheritdoc */
-  formResetCallback() {
-    const defaultChips = __classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_captureDefaultSelection).call(this);
-    const manager = this[selectionManager];
-    manager.multi = this.multi;
-    __classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_handleSlotChange).call(this);
-    for (const chip of [...manager.selectedItems]) {
-      manager.deselect(chip);
-    }
-    const availableDefaults = defaultChips.filter((chip) => manager.items.includes(chip));
-    const chipsToRestore = this.multi ? availableDefaults : availableDefaults.slice(0, 1);
-    for (const chip of chipsToRestore) {
-      manager.select(chip, false);
-    }
-    this.markAsPristine();
-    this.markAsUntouched();
-  }
-  /** @inheritdoc */
-  firstUpdated(changedProperties) {
-    super.firstUpdated(changedProperties);
-    __classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_captureDefaultSelection).call(this);
-  }
-  /** @inheritdoc */
-  update(changedProperties) {
-    if (changedProperties.has("vertical")) {
-      this[selectionManager].vertical = this.vertical;
-    }
-    if (changedProperties.has("disabled") && (changedProperties.get("disabled") !== void 0 || this.disabled)) {
-      this[selectionManager].disabled = this.disabled;
-    }
-    if (changedProperties.has("multi")) {
-      this.role = this.multi ? "group" : "radiogroup";
-      __classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_updateChipRole).call(this);
-      this[selectionManager].multi = this.multi;
-      this[selectionManager].disableRovingTabIndex(this.multi);
-    }
-    if (changedProperties.has("multi") || changedProperties.has("disabled")) {
-      this.ariaDisabled = this.multi && this.disabled ? "true" : null;
-    }
-    if (changedProperties.has("hideSelectionIndicator")) {
-      this.chips.forEach((x2) => setCustomState(x2, "--hide-selection", this.hideSelectionIndicator));
-    }
-    super.update(changedProperties);
-  }
-  /** @inheritdoc */
-  render() {
-    return b2`<slot @slotchange="${__classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_handleSlotChange)}" @keydown="${__classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_handleKeyDown)}" @change="${__classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_handleChange)}"></slot>`;
-  }
-};
-_M3eFilterChipSetElement_captureDefaultSelection = function _M3eFilterChipSetElement_captureDefaultSelection2() {
-  if (!__classPrivateFieldGet(this, _M3eFilterChipSetElement_defaultSelectedChips, "f")) {
-    const selected = [...this.querySelectorAll("m3e-filter-chip")].filter((chip) => chip.selected);
-    __classPrivateFieldSet(this, _M3eFilterChipSetElement_defaultSelectedChips, this.multi ? selected : selected.slice(0, 1), "f");
-  }
-  return __classPrivateFieldGet(this, _M3eFilterChipSetElement_defaultSelectedChips, "f");
-};
-_M3eFilterChipSetElement_handleSlotChange = function _M3eFilterChipSetElement_handleSlotChange2() {
-  const {
-    added
-  } = this[selectionManager].setItems([...this.querySelectorAll("m3e-filter-chip")]);
-  added.forEach((x2) => setCustomState(x2, "--hide-selection", this.hideSelectionIndicator));
-  __classPrivateFieldGet(this, _M3eFilterChipSetElement_instances, "m", _M3eFilterChipSetElement_updateChipRole).call(this);
-};
-_M3eFilterChipSetElement_handleKeyDown = function _M3eFilterChipSetElement_handleKeyDown2(e7) {
-  if (!this.multi) {
-    this[selectionManager].onKeyDown(e7);
-  }
-};
-_M3eFilterChipSetElement_handleChange = function _M3eFilterChipSetElement_handleChange2(e7) {
-  e7.stopPropagation();
-  this.dispatchEvent(new Event("change", {
-    bubbles: true
-  }));
-};
-_M3eFilterChipSetElement_updateChipRole = function _M3eFilterChipSetElement_updateChipRole2() {
-  this.chips.forEach((x2) => {
-    if (this.multi) {
-      x2.role = "button";
-      x2.ariaPressed = `${x2.selected}`;
-      x2.ariaSelected = x2.ariaChecked = null;
-    } else {
-      x2.role = "radio";
-      x2.ariaChecked = `${x2.selected}`;
-      x2.ariaPressed = x2.ariaSelected = null;
-    }
-  });
-};
-__decorate([n4({
-  type: Boolean
-})], M3eFilterChipSetElement.prototype, "multi", void 0);
-__decorate([n4({
-  attribute: "hide-selection-indicator",
-  type: Boolean
-})], M3eFilterChipSetElement.prototype, "hideSelectionIndicator", void 0);
-M3eFilterChipSetElement = __decorate([customElement("m3e-filter-chip-set")], M3eFilterChipSetElement);
-var defaultInputChipMessages = {
-  remove: "Remove"
-};
-var _M3eInputChipElement_instances;
-var _M3eInputChipElement_translation;
-var _M3eInputChipElement_handleAvatarSlotChange;
-var _M3eInputChipElement_handleRemoveButtonClick;
-var _M3eInputChipElement_handleKeyDown;
-var M3eInputChipElement = class M3eInputChipElement2 extends DisabledInteractive(Disabled(Role(M3eChipElement, "row"))) {
-  constructor() {
-    super(...arguments);
-    _M3eInputChipElement_instances.add(this);
-    _M3eInputChipElement_translation.set(this, new TranslationController(this, new LocaleController(this), "inputChip", {
-      language: "en",
-      messages: defaultInputChipMessages
-    }));
-    this.removable = false;
-  }
-  /**
-   * The accessible label given to the button used to remove the chip.
-   * @default "Remove"
-   */
-  get removeLabel() {
-    return __classPrivateFieldGet(this, _M3eInputChipElement_translation, "f").message("remove");
-  }
-  set removeLabel(value) {
-    __classPrivateFieldGet(this, _M3eInputChipElement_translation, "f").setOverride("remove", value);
-  }
-  /** @internal */
-  _setOptionIcon(option) {
-    const icons = (option?._cloneIcon("icon") ?? []).map((node) => {
-      const icon = node instanceof Element ? node : document.createElement("span");
-      if (icon !== node) icon.appendChild(node);
-      icon.setAttribute("slot", "icon");
-      icon.setAttribute("inert", "");
-      return icon;
-    });
-    const current = [...this.children].filter((child) => child.getAttribute("slot") === "icon");
-    if (current.length === icons.length && current.every((icon, index) => icon.isEqualNode(icons[index]))) return;
-    current.forEach((icon) => icon.remove());
-    this.prepend(...icons);
-  }
-  /** @inheritdoc */
-  connectedCallback() {
-    super.connectedCallback();
-    this.removeAttribute("tabindex");
-  }
-  /** @inheritdoc */
-  update(changedProperties) {
-    super.update(changedProperties);
-    this.removeAttribute("tabindex");
-    if (changedProperties.has("removable")) {
-      setCustomState(this, "--with-trailing-icon", this.removable);
-    }
-  }
-  /** @inheritdoc */
-  render() {
-    return b2`<div class="base"><m3e-elevation class="elevation" for="cell" ?disabled="${this.disabled || this.disabledInteractive}"></m3e-elevation><m3e-state-layer class="state-layer" for="cell" ?disabled="${this.disabled || this.disabledInteractive}"></m3e-state-layer><m3e-focus-ring class="focus-ring" for="cell" ?disabled="${this.disabled}"></m3e-focus-ring><m3e-ripple class="ripple" for="cell" ?disabled="${this.disabled || this.disabledInteractive}"></m3e-ripple><div class="wrapper"><div id="cell" class="cell" role="gridcell" tabindex="${o7(this.disabled ? void 0 : "-1")}" @keydown="${__classPrivateFieldGet(this, _M3eInputChipElement_instances, "m", _M3eInputChipElement_handleKeyDown)}"><slot name="avatar" @slotchange="${__classPrivateFieldGet(this, _M3eInputChipElement_instances, "m", _M3eInputChipElement_handleAvatarSlotChange)}"></slot>${this._renderIcon()}<div class="label">${this._renderSlot()}</div><div class="touch" aria-hidden="true"></div></div>${this._renderTrailingIcon()}</div></div>`;
-  }
-  /** @internal @inheritdoc */
-  _renderTrailingIcon() {
-    return this.removable ? b2`<span role="gridcell" class="remove"><m3e-icon-button class="remove-button" aria-label="${this.removeLabel}" lang="${o7(__classPrivateFieldGet(this, _M3eInputChipElement_translation, "f").language("remove"))}" size="extra-small" tabindex="-1" ?disabled="${this.disabled}" ?disabled-interactive="${this.disabledInteractive}" @click="${__classPrivateFieldGet(this, _M3eInputChipElement_instances, "m", _M3eInputChipElement_handleRemoveButtonClick)}"><slot name="remove-icon"><svg class="remove-icon" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></slot></m3e-icon-button></span>` : A;
-  }
-};
-_M3eInputChipElement_translation = /* @__PURE__ */ new WeakMap();
-_M3eInputChipElement_instances = /* @__PURE__ */ new WeakSet();
-_M3eInputChipElement_handleAvatarSlotChange = function _M3eInputChipElement_handleAvatarSlotChange2(e7) {
-  setCustomState(this, "--with-avatar", hasAssignedNodes(e7.target));
-};
-_M3eInputChipElement_handleRemoveButtonClick = function _M3eInputChipElement_handleRemoveButtonClick2(e7) {
-  e7.stopPropagation();
-  this.dispatchEvent(new Event("remove"));
-};
-_M3eInputChipElement_handleKeyDown = function _M3eInputChipElement_handleKeyDown2(e7) {
-  if (this.removable) {
-    switch (e7.key) {
-      case "Backspace":
-      case "Delete":
-        this.dispatchEvent(new Event("remove"));
-        break;
-    }
-  }
-};
-M3eInputChipElement.formAssociated = true;
-M3eInputChipElement.styles = [M3eChipElement.styles, i`.cell { display: inline-flex; align-items: center; outline: none; column-gap: var(--m3e-chip-spacing, ${DesignToken.measurement.space100}); min-width: 0; } .remove { line-height: 0; } .remove-button { --m3e-icon-button-extra-small-container-height: 24px; --m3e-icon-button-extra-small-icon-size: var(--m3e-chip-icon-size, 18px); width: 24px; } .remove-icon { flex: none; width: var(--m3e-chip-icon-size, 18px); height: var(--m3e-chip-icon-size, 18px); } .touch { top: calc( 0px - calc(calc(48px - calc(var(--m3e-chip-container-height, 32px) + ${DesignToken.density.calc(-3)})) / 2) ); } .wrapper { height: 100%; overflow: visible; min-width: 0; } ::slotted([slot="avatar"]) { flex: none; font-size: var(--m3e-chip-avatar-size, 24px); } ::slotted(m3e-avatar[slot="avatar"]) { --m3e-icon-size: var(--m3e-chip-avatar-icon-size, 18px); --m3e-avatar-size: var(--m3e-chip-avatar-size, 24px); --m3e-avatar-font-size: var( --m3e-chip-avatar-font-size, ${DesignToken.typescale.standard.title.small.fontSize} ); --m3e-avatar-font-weight: var( --m3e-chip-avatar-font-height, ${DesignToken.typescale.standard.title.small.fontWeight} ); --m3e-avatar-line-height: var( --m3e-chip-avatar-line-height, ${DesignToken.typescale.standard.title.small.lineHeight} ); --m3e-avatar-tracking: var(--m3e-chip-avatar-tracking, ${DesignToken.typescale.standard.title.small.tracking}); } :host(:disabled) ::slotted([slot="avatar"]), :host([disabled-interactive]) ::slotted([slot="avatar"]) { opacity: var(--m3e-chip-disabled-avatar-opacity, 38%); color: var(--m3e-chip-disabled-icon-color, ${DesignToken.color.onSurface}); } :host(:is(:state(--with-avatar), :--with-avatar)) ::slotted([slot="icon"]) { display: none; } :host(:is(:state(--with-avatar), :--with-avatar)) .wrapper { padding-inline-start: var(--m3e-chip-with-avatar-padding-start, ${DesignToken.measurement.space50}); } @media (forced-colors: active) { :host(:disabled) ::slotted([slot="avatar"]), :host([disabled-interactive]) ::slotted([slot="avatar"]) { color: CanvasText; } }`];
-__decorate([e5(".cell")], M3eInputChipElement.prototype, "cell", void 0);
-__decorate([e5(".remove-button")], M3eInputChipElement.prototype, "removeButton", void 0);
-__decorate([n4({
-  type: Boolean
-})], M3eInputChipElement.prototype, "removable", void 0);
-__decorate([n4({
-  attribute: "remove-label"
-})], M3eInputChipElement.prototype, "removeLabel", null);
-M3eInputChipElement = __decorate([customElement("m3e-input-chip")], M3eInputChipElement);
-var _M3eInputChipSetElement_instances;
-var _M3eInputChipSetElement_directionality;
-var _M3eInputChipSetElement_directionalitySubscription;
-var _M3eInputChipSetElement_inputChangeHandler;
-var _M3eInputChipSetElement_inputKeyDownHandler;
-var _M3eInputChipSetElement_focusHandler;
-var _M3eInputChipSetElement_focusInHandler;
-var _M3eInputChipSetElement_focusOutHandler;
-var _M3eInputChipSetElement_chipRemoveHandler;
-var _M3eInputChipSetElement_chipClickHandler;
-var _M3eInputChipSetElement_listManager;
-var _M3eInputChipSetElement_listKeyManager;
-var _M3eInputChipSetElement_ignoreInputChange;
-var _M3eInputChipSetElement_input;
-var _M3eInputChipSetElement_tabindex;
-var _M3eInputChipSetElement_defaultChips;
-var _M3eInputChipSetElement_handleKeyDown;
-var _M3eInputChipSetElement_captureDefaultChips;
-var _M3eInputChipSetElement_handleSlotChange;
-var _M3eInputChipSetElement_handleInputSlotChange;
-var _M3eInputChipSetElement_handleFocus;
-var _M3eInputChipSetElement_handleFocusIn;
-var _M3eInputChipSetElement_handleFocusOut;
-var _M3eInputChipSetElement_handleChipRemove;
-var _M3eInputChipSetElement_handleChipClick;
-var _M3eInputChipSetElement_handleInputChange;
-var _M3eInputChipSetElement_handleInputKeyDown;
-var _M3eInputChipSetElement_updateChipVisibility;
-var M3eInputChipSetElement = class M3eInputChipSetElement2 extends RequiredConstraintValidation(Required(LocalizedConstraintValidation(ConstraintValidation(Dirty(Touched(FormAssociated(Disabled(AttachInternals(Role(M3eChipSetElement, "grid")))))))), false)) {
-  constructor() {
-    super(...arguments);
-    _M3eInputChipSetElement_instances.add(this);
-    _M3eInputChipSetElement_directionality.set(this, new DirectionalityController(this));
-    _M3eInputChipSetElement_directionalitySubscription.set(this, void 0);
-    _M3eInputChipSetElement_inputChangeHandler.set(this, () => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleInputChange).call(this));
-    _M3eInputChipSetElement_inputKeyDownHandler.set(this, (e7) => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleInputKeyDown).call(this, e7));
-    _M3eInputChipSetElement_focusHandler.set(this, () => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleFocus).call(this));
-    _M3eInputChipSetElement_focusInHandler.set(this, () => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleFocusIn).call(this));
-    _M3eInputChipSetElement_focusOutHandler.set(this, () => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleFocusOut).call(this));
-    _M3eInputChipSetElement_chipRemoveHandler.set(this, (e7) => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleChipRemove).call(this, e7));
-    _M3eInputChipSetElement_chipClickHandler.set(this, (e7) => __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleChipClick).call(this, e7));
-    _M3eInputChipSetElement_listManager.set(this, new ListManager());
-    _M3eInputChipSetElement_listKeyManager.set(this, new ListKeyManager().onActiveItemChange(() => __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").activeItem?.focus()).withHomeAndEnd().withSkipPredicate((x2) => !x2.hasAttribute("tabindex")).withDirectionality(__classPrivateFieldGet(this, _M3eInputChipSetElement_directionality, "f").direction));
-    _M3eInputChipSetElement_ignoreInputChange.set(this, false);
-    _M3eInputChipSetElement_input.set(this, null);
-    _M3eInputChipSetElement_tabindex.set(this, 0);
-    _M3eInputChipSetElement_defaultChips.set(this, void 0);
-    this._focused = false;
-    this.maxChips = null;
-  }
-  /** The chips of the set. */
-  get chips() {
-    return [...this.querySelectorAll("m3e-input-chip")];
-  }
-  /** The values of the set. */
-  get value() {
-    const values = this.chips.filter((x2) => !x2.disabled).map((x2) => x2.value);
-    return values.length == 0 ? null : values;
-  }
-  /** @inheritdoc @internal */
-  get [(_M3eInputChipSetElement_directionality = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_directionalitySubscription = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_inputChangeHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_inputKeyDownHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_focusHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_focusInHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_focusOutHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_chipRemoveHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_chipClickHandler = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_listManager = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_listKeyManager = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_ignoreInputChange = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_input = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_tabindex = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_defaultChips = /* @__PURE__ */ new WeakMap(), _M3eInputChipSetElement_instances = /* @__PURE__ */ new WeakSet(), formValue)]() {
-    const values = this.value;
-    if (!values) return null;
-    const data = new FormData();
-    for (const value of values) {
-      data.append(this.name, value);
-    }
-    return data;
-  }
-  /** @inheritdoc */
-  get shouldLabelFloat() {
-    return this.chips.length > 0;
-  }
-  /** @inheritdoc */
-  onContainerClick() {
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")?.focus();
-  }
-  /** @inheritdoc */
-  connectedCallback() {
-    super.connectedCallback();
-    if (!customElements.get("m3e-form-field")) {
-      customElements.whenDefined("m3e-form-field").then(() => {
-        this.closest("m3e-form-field")?.notifyControlStateChange();
-      });
-    } else {
-      this.closest("m3e-form-field")?.notifyControlStateChange();
-    }
-    __classPrivateFieldSet(this, _M3eInputChipSetElement_tabindex, Number.parseInt(this.getAttribute("tabindex") ?? "0"), "f");
-    this.addEventListener("focus", __classPrivateFieldGet(this, _M3eInputChipSetElement_focusHandler, "f"));
-    this.addEventListener("focusin", __classPrivateFieldGet(this, _M3eInputChipSetElement_focusInHandler, "f"));
-    this.addEventListener("focusout", __classPrivateFieldGet(this, _M3eInputChipSetElement_focusOutHandler, "f"));
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").directionality = __classPrivateFieldGet(this, _M3eInputChipSetElement_directionality, "f").direction;
-    __classPrivateFieldSet(this, _M3eInputChipSetElement_directionalitySubscription, __classPrivateFieldGet(this, _M3eInputChipSetElement_directionality, "f").observe(() => __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").directionality = __classPrivateFieldGet(this, _M3eInputChipSetElement_directionality, "f").direction), "f");
-  }
-  /** @inheritdoc */
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    this.removeEventListener("focus", __classPrivateFieldGet(this, _M3eInputChipSetElement_focusHandler, "f"));
-    this.removeEventListener("focusin", __classPrivateFieldGet(this, _M3eInputChipSetElement_focusInHandler, "f"));
-    this.removeEventListener("focusout", __classPrivateFieldGet(this, _M3eInputChipSetElement_focusOutHandler, "f"));
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_directionalitySubscription, "f")?.call(this);
-  }
-  /** @inheritdoc */
-  formResetCallback() {
-    const defaults = __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_captureDefaultChips).call(this);
-    const defaultChips = new Set(defaults.map(({
-      chip
-    }) => chip));
-    for (const chip of this.chips) {
-      if (!defaultChips.has(chip)) {
-        chip.remove();
-      }
-    }
-    for (let i6 = defaults.length - 1; i6 >= 0; i6--) {
-      const {
-        chip,
-        parent: originalParent,
-        nextSibling
-      } = defaults[i6];
-      if (chip.isConnected && !this.contains(chip)) continue;
-      const parent = originalParent === this || this.contains(originalParent) ? originalParent : this;
-      let referenceNode = nextSibling;
-      if (referenceNode?.parentNode !== parent) {
-        referenceNode = defaults.slice(i6 + 1).find((entry) => entry.chip.parentNode === parent)?.chip ?? null;
-      }
-      if (chip.parentNode !== parent || chip.nextSibling !== referenceNode) {
-        parent.insertBefore(chip, referenceNode);
-      }
-    }
-    this.requestUpdate();
-    this.markAsPristine();
-    this.markAsUntouched();
-  }
-  /** @inheritdoc */
-  firstUpdated(_changedProperties) {
-    super.firstUpdated(_changedProperties);
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_captureDefaultChips).call(this);
-    if (!this.hasAttribute("tabindex")) {
-      this.setAttribute("tabindex", `${__classPrivateFieldGet(this, _M3eInputChipSetElement_tabindex, "f")}`);
-    }
-  }
-  /** @inheritdoc */
-  update(changedProperties) {
-    super.update(changedProperties);
-    if (changedProperties.has("vertical")) {
-      this.ariaOrientation = null;
-    }
-    if (changedProperties.has("disabled")) {
-      __classPrivateFieldGet(this, _M3eInputChipSetElement_listManager, "f").items.forEach((x2) => x2.disabled = this.disabled);
-      if (__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")) {
-        __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").disabled = this.disabled;
-      }
-    }
-  }
-  /** @inherit */
-  updated(_changedProperties) {
-    super.updated(_changedProperties);
-    if (_changedProperties.has("maxChips") || _changedProperties.has("_focused")) {
-      __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_updateChipVisibility).call(this);
-    }
-  }
-  /** @inheritdoc */
-  render() {
-    return b2`<slot @keydown="${__classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleKeyDown)}" @slotchange="${__classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleSlotChange)}"></slot>${!this._focused && this.maxChips != null && this.chips.length > this.maxChips ? b2`<div class="overflow">+${this.chips.length - this.maxChips}</div>` : A} <span role="row"><span role="gridcell"><slot name="input" @slotchange="${__classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleInputSlotChange)}"></slot></span></span>`;
-  }
-};
-_M3eInputChipSetElement_handleKeyDown = function _M3eInputChipSetElement_handleKeyDown2(e7) {
-  __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").onKeyDown(e7);
-};
-_M3eInputChipSetElement_captureDefaultChips = function _M3eInputChipSetElement_captureDefaultChips2() {
-  if (!__classPrivateFieldGet(this, _M3eInputChipSetElement_defaultChips, "f")) {
-    __classPrivateFieldSet(this, _M3eInputChipSetElement_defaultChips, this.chips.map((chip) => {
-      const parent = chip.parentNode;
-      if (!parent) throw new Error("Initial input chip parent is missing.");
-      return {
-        chip,
-        parent,
-        nextSibling: chip.nextSibling
-      };
-    }), "f");
-  }
-  return __classPrivateFieldGet(this, _M3eInputChipSetElement_defaultChips, "f");
-};
-_M3eInputChipSetElement_handleSlotChange = /** @private */
-async function _M3eInputChipSetElement_handleSlotChange2() {
-  const {
-    added,
-    removed
-  } = __classPrivateFieldGet(this, _M3eInputChipSetElement_listManager, "f").setItems([...this.querySelectorAll("m3e-input-chip")]);
-  this.requestUpdate();
-  for (const chip of added) {
-    await waitForUpdate(chip);
-    if (this.disabled) {
-      chip.disabled = true;
-    }
-    chip.addEventListener("remove", __classPrivateFieldGet(this, _M3eInputChipSetElement_chipRemoveHandler, "f"));
-    chip.cell.addEventListener("click", __classPrivateFieldGet(this, _M3eInputChipSetElement_chipClickHandler, "f"));
-  }
-  removed.forEach((x2) => {
-    x2.removeEventListener("remove", __classPrivateFieldGet(this, _M3eInputChipSetElement_chipRemoveHandler, "f"));
-    x2.cell.removeEventListener("click", __classPrivateFieldGet(this, _M3eInputChipSetElement_chipClickHandler, "f"));
-  });
-  this.requestUpdate();
-  __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").setItems(__classPrivateFieldGet(this, _M3eInputChipSetElement_listManager, "f").items.flatMap((x2) => x2.removeButton ? [x2.cell, x2.removeButton] : [x2.cell]));
-  if (!__classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").activeItem) {
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").updateActiveItem(__classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").items.find((x2) => x2.hasAttribute("tabindex")));
-  }
-  __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_updateChipVisibility).call(this);
-};
-_M3eInputChipSetElement_handleInputSlotChange = function _M3eInputChipSetElement_handleInputSlotChange2() {
-  const input = this.querySelector("input");
-  if (__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")) {
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").removeEventListener("change", __classPrivateFieldGet(this, _M3eInputChipSetElement_inputChangeHandler, "f"));
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").removeEventListener("keydown", __classPrivateFieldGet(this, _M3eInputChipSetElement_inputKeyDownHandler, "f"));
-  }
-  __classPrivateFieldSet(this, _M3eInputChipSetElement_input, input, "f");
-  if (__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")) {
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").disabled = this.disabled;
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").addEventListener("change", __classPrivateFieldGet(this, _M3eInputChipSetElement_inputChangeHandler, "f"));
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").addEventListener("keydown", __classPrivateFieldGet(this, _M3eInputChipSetElement_inputKeyDownHandler, "f"));
-    const property = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
-    Object.defineProperty(input, "value", {
-      get: () => property.get?.call(input),
-      set: (value) => {
-        property.set?.call(input, value);
-        if (__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f") === input && !__classPrivateFieldGet(this, _M3eInputChipSetElement_ignoreInputChange, "f")) {
-          __classPrivateFieldGet(this, _M3eInputChipSetElement_instances, "m", _M3eInputChipSetElement_handleInputChange).call(this);
-        }
-      }
-    });
-  }
-};
-_M3eInputChipSetElement_handleFocus = function _M3eInputChipSetElement_handleFocus2() {
-  setTimeout(() => (__classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").activeItem ?? __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f"))?.focus());
-};
-_M3eInputChipSetElement_handleFocusIn = function _M3eInputChipSetElement_handleFocusIn2() {
-  this.setAttribute("tabindex", "-1");
-  this._focused = true;
-};
-_M3eInputChipSetElement_handleFocusOut = function _M3eInputChipSetElement_handleFocusOut2() {
-  this.setAttribute("tabindex", `${__classPrivateFieldGet(this, _M3eInputChipSetElement_tabindex, "f")}`);
-  this._focused = false;
-};
-_M3eInputChipSetElement_handleChipRemove = function _M3eInputChipSetElement_handleChipRemove2(e7) {
-  const chip = e7.target;
-  const index = __classPrivateFieldGet(this, _M3eInputChipSetElement_listManager, "f").items.indexOf(chip);
-  const nextChip = __classPrivateFieldGet(this, _M3eInputChipSetElement_listManager, "f").items.find((x2, y3) => y3 > index && !x2.disabled && x2.removable);
-  chip.remove();
-  __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").setActiveItem(__classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").items.find((x2) => x2 === nextChip?.removeButton));
-  if (!__classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").activeItem) {
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")?.focus();
-  }
-  this.dispatchEvent(new CustomEvent("change", {
-    bubbles: true,
-    detail: {
-      type: "remove",
-      value: chip.value,
-      chip
-    }
-  }));
-};
-_M3eInputChipSetElement_handleChipClick = function _M3eInputChipSetElement_handleChipClick2(e7) {
-  __classPrivateFieldGet(this, _M3eInputChipSetElement_listKeyManager, "f").updateActiveItem(e7.composedPath().find((x2) => x2 instanceof M3eInputChipElement)?.cell);
-};
-_M3eInputChipSetElement_handleInputChange = /** @private */
-async function _M3eInputChipSetElement_handleInputChange2() {
-  if (!__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f") || this.disabled || __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").readOnly) return;
-  const value = __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").value;
-  if (!value) return;
-  if (__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").validity.tooShort || __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").validity.tooLong) {
-    __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").reportValidity();
-    return;
-  }
-  const autocomplete = this.getRootNode().querySelector(`m3e-autocomplete[for="${__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").id}"]`);
-  const selected = autocomplete?.selected;
-  let matchedOption = selected?.label.replace(/[\r\n]/g, "") === value ? selected : null;
-  const options = autocomplete?.options;
-  if (options && !matchedOption) {
-    for (const option of options) {
-      if (option.label === value) {
-        matchedOption = option;
-        break;
-      }
-    }
-  }
-  if (autocomplete?.required && (!matchedOption || matchedOption.disabled)) return;
-  let newChip = null;
-  if (!this.chips.some((x2) => x2.value === (matchedOption?.value ?? value))) {
-    newChip = document.createElement("m3e-input-chip");
-    newChip.removable = true;
-    newChip.appendChild(document.createTextNode(value));
-    if (matchedOption) {
-      newChip.value = matchedOption.value;
-      newChip._setOptionIcon(matchedOption);
-    }
-    this.appendChild(newChip);
-    await waitForUpdate(newChip);
-  }
-  if (__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")) {
-    try {
-      __classPrivateFieldSet(this, _M3eInputChipSetElement_ignoreInputChange, true, "f");
-      __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f").value = "";
-    } finally {
-      __classPrivateFieldSet(this, _M3eInputChipSetElement_ignoreInputChange, false, "f");
-    }
-  }
-  if (newChip) {
-    this.dispatchEvent(new CustomEvent("change", {
-      bubbles: true,
-      detail: {
-        type: "add",
-        value,
-        chip: newChip
-      }
-    }));
-  }
-};
-_M3eInputChipSetElement_handleInputKeyDown = function _M3eInputChipSetElement_handleInputKeyDown2(e7) {
-  if (e7.defaultPrevented || this.disabled || __classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")?.readOnly) return;
-  if (e7.key === "Backspace" && !__classPrivateFieldGet(this, _M3eInputChipSetElement_input, "f")?.value) {
-    const item = [...__classPrivateFieldGet(this, _M3eInputChipSetElement_listManager, "f").items].reverse().find((x2) => !x2.disabled && !x2.disabledInteractive && x2.removable);
-    if (item) {
-      item.dispatchEvent(new Event("remove"));
-    }
-  }
-};
-_M3eInputChipSetElement_updateChipVisibility = function _M3eInputChipSetElement_updateChipVisibility2() {
-  this.chips.forEach((chip, i6) => chip.hidden = !this._focused && this.maxChips != null && i6 >= this.maxChips);
-  this.closest("m3e-form-field")?.notifyControlStateChange();
-};
-M3eInputChipSetElement.styles = [M3eChipSetElement.styles, i`::slotted([slot="input"]) { outline: unset; border: unset; background-color: transparent; box-shadow: none; font-family: inherit; font-size: inherit; line-height: initial; letter-spacing: inherit; color: var(--_form-field-input-color, inherit); flex: 1 1 auto; min-width: 0; padding: unset; } ::slotted([slot="input"])::placeholder { user-select: none; color: currentColor; transition: opacity ${DesignToken.motion.duration.extraLong1}; } :host(:not(:focus-within)) ::slotted([slot="input"])::placeholder { opacity: 0; transition: 0s; } :host(:hover) ::slotted([slot="input"])::placeholder { transition: 0s; } @media (prefers-reduced-motion) { ::slotted([slot="input"])::placeholder { transition: none !important; } } ::slotted(m3e-input-chip) { min-width: 0; } ::slotted(m3e-input-chip[hidden]) { display: none; } span[role="row"], span[role="gridcell"] { display: contents; } .overflow { display: flex; flex: none; align-items: center; justify-content: center; font-size: var(--m3e-chip-label-text-font-size, ${DesignToken.typescale.standard.label.large.fontSize}); font-weight: var(--m3e-chip-label-text-font-weight, ${DesignToken.typescale.standard.label.large.fontWeight}); line-height: var(--m3e-chip-label-text-line-height, ${DesignToken.typescale.standard.label.large.lineHeight}); letter-spacing: var(--m3e-chip-label-text-tracking, ${DesignToken.typescale.standard.label.large.tracking}); } :host(:not(:disabled)) .overflow { color: var(--m3e-chip-label-text-color, ${DesignToken.color.onSurface}); } :host(:disabled) .overflow { color: color-mix( in srgb, var(--m3e-chip-disabled-label-text-color, ${DesignToken.color.onSurface}) var(--m3e-chip-disabled-label-text-opacity, 38%), transparent ); }`];
-__decorate([r5()], M3eInputChipSetElement.prototype, "_focused", void 0);
-__decorate([n4({
-  attribute: "max-chips",
-  type: Number
-})], M3eInputChipSetElement.prototype, "maxChips", void 0);
-M3eInputChipSetElement = __decorate([customElement("m3e-input-chip-set")], M3eInputChipSetElement);
-var M3eSuggestionChipElement = class M3eSuggestionChipElement2 extends FormSubmitter(LinkButton(KeyboardClick(Focusable(DisabledInteractive(Disabled(Role(M3eChipElement, "button"))))))) {
-  /** @internal @inheritdoc */
-  _renderTrailingIcon() {
-    return A;
-  }
-};
-M3eSuggestionChipElement.formAssociated = true;
-M3eSuggestionChipElement = __decorate([customElement("m3e-suggestion-chip")], M3eSuggestionChipElement);
 
 // node_modules/.pnpm/@m3e+web@2.17.0_@floating-ui+utils@0.2.13_lit@3.3.3_tslib@2.9.1/node_modules/@m3e/web/dist/loading-indicator.js
 function isLoadingIndicatorVariant(value) {
@@ -27759,15 +26971,15 @@ function parseIntHex2(value) {
 var THEME_LAYER_SOURCE = "dsh-m3e4dsh";
 var STORAGE_KEY = "dsh-m3e4dsh.settings.v1";
 var PALETTE_VARIANTS = [
-  { id: "tonal-spot", variant: 2, label: "Tonal Spot" },
-  { id: "vibrant", variant: 3, label: "Vibrant" },
-  { id: "expressive", variant: 4, label: "Expressive" },
-  { id: "fidelity", variant: 5, label: "Fidelity" },
-  { id: "content", variant: 6, label: "Content" },
-  { id: "rainbow", variant: 7, label: "Rainbow" },
-  { id: "fruit-salad", variant: 8, label: "Fruit Salad" },
-  { id: "neutral", variant: 1, label: "Neutral" },
-  { id: "monochrome", variant: 0, label: "Monochrome" }
+  { id: "tonal-spot", variant: 2, label: "Tonal Spot", spec2025: true },
+  { id: "vibrant", variant: 3, label: "Vibrant", spec2025: true },
+  { id: "expressive", variant: 4, label: "Expressive", spec2025: true },
+  { id: "fidelity", variant: 5, label: "Fidelity", spec2025: false },
+  { id: "content", variant: 6, label: "Content", spec2025: false },
+  { id: "rainbow", variant: 7, label: "Rainbow", spec2025: false },
+  { id: "fruit-salad", variant: 8, label: "Fruit Salad", spec2025: false },
+  { id: "neutral", variant: 1, label: "Neutral", spec2025: true },
+  { id: "monochrome", variant: 0, label: "Monochrome", spec2025: false }
 ];
 var CONTRAST_LEVELS = [
   { id: "standard", value: 0 },
@@ -27920,23 +27132,9 @@ function buildSpringTokens(motion, linearSupported2 = supportsLinearEasing2()) {
   const params = SPRING_PARAMS[motion] ?? SPRING_PARAMS.expressive;
   const fallback = SPRING_CUBIC_FALLBACK[motion] ?? SPRING_CUBIC_FALLBACK.expressive;
   const tokens = {};
-  const helpers = {
-    "--m3e4dsh-ease-fast-spatial": "fast-spatial",
-    "--m3e4dsh-ease-default-spatial": "default-spatial",
-    "--m3e4dsh-ease-slow-spatial": "slow-spatial",
-    "--m3e4dsh-ease-fast-effects": "fast-effects",
-    "--m3e4dsh-ease-default-effects": "default-effects",
-    "--m3e4dsh-ease-slow-effects": "slow-effects"
-  };
   for (const [name, { damping, stiffness, duration }] of Object.entries(params)) {
     const ease = linearSupported2 ? springEasing(damping, stiffness, duration) : fallback[name];
     tokens[`--md-sys-motion-spring-${name}`] = both(`${duration}ms ${ease}`);
-  }
-  for (const [cssVar, springName] of Object.entries(helpers)) {
-    const { damping, stiffness, duration } = params[springName];
-    const ease = linearSupported2 ? springEasing(damping, stiffness, duration) : fallback[springName];
-    tokens[cssVar] = both(ease);
-    tokens[`${cssVar.replace("--m3e4dsh-ease-", "--m3e4dsh-dur-")}`] = both(`${duration}ms`);
   }
   return tokens;
 }
@@ -28014,25 +27212,37 @@ function buildRolesPairs(settings) {
   for (const name of Object.keys(light)) {
     out[`--md-sys-color-${name}`] = pair(light[name], dark[name]);
   }
-  out["--md-sys-color-state-hover"] = pair(withAlpha(light["on-surface"], 0.08 * 255), withAlpha(dark["on-surface"], 0.08 * 255));
-  out["--md-sys-color-state-active"] = pair(withAlpha(light["on-surface"], 0.1 * 255), withAlpha(dark["on-surface"], 0.1 * 255));
-  out["--md-sys-color-state-hover-accent"] = pair(withAlpha(light.primary, 0.08 * 255), withAlpha(dark.primary, 0.08 * 255));
-  out["--md-sys-color-scrim-soft"] = pair(withAlpha(light.scrim, 0.2 * 255), withAlpha(dark.scrim, 0.3 * 255));
-  out["--md-sys-color-scrim-strong"] = pair(withAlpha(light.scrim, 0.5 * 255), withAlpha(dark.scrim, 0.6 * 255));
-  out["--md-sys-color-scrim-half"] = pair(withAlpha(light.scrim, 0.32 * 255), withAlpha(dark.scrim, 0.5 * 255));
-  out["--md-sys-color-border-faint"] = pair(withAlpha(light["outline-variant"], 0.45 * 255), withAlpha(dark["outline-variant"], 0.4 * 255));
-  out["--md-sys-color-border-soft"] = pair(withAlpha(light.outline, 0.24 * 255), withAlpha(dark.outline, 0.24 * 255));
-  out["--md-sys-color-primary-hover"] = pair(light.primary, dark.primary);
+  out["--md-sys-color-state-hover"] = pair(
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent)`,
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent)`
+  );
+  out["--md-sys-color-state-active"] = pair(
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent)`,
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 14%, transparent)`
+  );
+  out["--md-sys-color-state-hover-accent"] = pair(
+    `color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent)`,
+    `color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent)`
+  );
+  out["--m3e4dsh-scrim-soft"] = pair(withAlpha(light.scrim, 0.2 * 255), withAlpha(dark.scrim, 0.3 * 255));
+  out["--m3e4dsh-scrim-strong"] = pair(withAlpha(light.scrim, 0.5 * 255), withAlpha(dark.scrim, 0.6 * 255));
+  out["--m3e4dsh-scrim-half"] = pair(withAlpha(light.scrim, 0.32 * 255), withAlpha(dark.scrim, 0.5 * 255));
+  out["--m3e4dsh-border-faint"] = pair(withAlpha(light["outline-variant"], 0.45 * 255), withAlpha(dark["outline-variant"], 0.4 * 255));
+  out["--m3e4dsh-border-soft"] = pair(withAlpha(light.outline, 0.24 * 255), withAlpha(dark.outline, 0.24 * 255));
+  out["--m3e4dsh-primary-hover"] = pair(light.primary, dark.primary);
   return { out, light, dark };
 }
 var r7 = (name) => both(`var(--md-sys-color-${name})`);
+var rm = (name) => both(`var(--m3e4dsh-${name})`);
 function buildOverrideTokens(settings) {
   const { out: tokens, light, dark } = buildRolesPairs(settings);
   const semantic = {
     "--m3e4dsh-success": pair(light.success, dark.success),
     "--m3e4dsh-success-soft": pair(light["success-container"], dark["success-container"]),
     "--m3e4dsh-warn": pair(light["warn"], dark["warn"]),
-    "--m3e4dsh-warn-soft": pair(light["warn-container"], dark["warn-container"])
+    "--m3e4dsh-warn-soft": pair(light["warn-container"], dark["warn-container"]),
+    "--m3e4dsh-warn-label": pair(light["warn-label"], dark["warn-label"]),
+    "--m3e4dsh-code-string": pair(light["code-string"], dark["code-string"])
   };
   Object.assign(tokens, semantic);
   const ALIASES = {
@@ -28045,18 +27255,18 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-bg-module-platform": r7("surface-container-low"),
     "--dsw-alias-bg-multi-select": r7("surface-container"),
     "--dsw-alias-bg-skeleton": r7("surface-container-high"),
-    "--dsw-alias-bg-mask-1": r7("scrim-half"),
-    "--dsw-alias-bg-mask-2": r7("scrim-soft"),
-    "--dsw-alias-bg-mask-3": r7("scrim-strong"),
+    "--dsw-alias-bg-mask-1": rm("scrim-half"),
+    "--dsw-alias-bg-mask-2": rm("scrim-soft"),
+    "--dsw-alias-bg-mask-3": rm("scrim-strong"),
     "--dsw-alias-bg-mask-drop": pair(withAlpha(light.surface, 0.72 * 255), withAlpha(dark.surface, 0.72 * 255)),
-    "--dsw-alias-bg-mask-photo": both("rgba(0, 0, 0, 0.88)"),
+    "--dsw-alias-bg-mask-photo": both("color-mix(in srgb, var(--md-sys-color-scrim) 88%, transparent)"),
     "--dsw-alias-bg-document-preview": r7("surface-container-low"),
     "--dsw-alias-bg-document-selection": pair(withAlpha(light.primary, 0.3 * 255), withAlpha(dark.primary, 0.3 * 255)),
     "--dsw-alias-border-l1": r7("outline-variant"),
     "--dsw-alias-border-l2": r7("outline-variant"),
     "--dsw-alias-border-l3": r7("outline-variant"),
     "--dsw-alias-border-l4": r7("outline"),
-    "--dsw-alias-border-l2-darkmode-thin": r7("border-soft"),
+    "--dsw-alias-border-l2-darkmode-thin": rm("border-soft"),
     "--dsw-alias-border-inverted": pair("transparent", withAlpha(dark["inverse-on-surface"], 0.08 * 255)),
     "--dsw-alias-border-inverted2": pair("transparent", withAlpha(dark["inverse-on-surface"], 0.12 * 255)),
     "--dsw-alias-brand-primary": r7("primary"),
@@ -28075,9 +27285,9 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-button-ghost-active-fill": r7("secondary-container"),
     "--dsw-alias-button-ghost-active-hover": r7("secondary-container"),
     "--dsw-alias-button-ghost-active-border": r7("outline"),
-    "--dsw-alias-button-tool-bar-fill": r7("scrim-half"),
-    "--dsw-alias-button-tool-bar-fill-invisible": r7("scrim-soft"),
-    "--dsw-alias-button-tool-bar-hover": r7("scrim-strong"),
+    "--dsw-alias-button-tool-bar-fill": rm("scrim-half"),
+    "--dsw-alias-button-tool-bar-fill-invisible": rm("scrim-soft"),
+    "--dsw-alias-button-tool-bar-hover": rm("scrim-strong"),
     "--dsw-alias-interactive-bg-hover": r7("state-hover"),
     "--dsw-alias-interactive-bg-active": r7("state-active"),
     "--dsw-alias-interactive-bg-hover-accent": r7("state-hover-accent"),
@@ -28133,7 +27343,7 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-code-diff-deleted": both("color-mix(in srgb, var(--md-sys-color-error) 10%, transparent)"),
     "--dsw-alias-file-diff-added-bg": both("color-mix(in srgb, var(--md-sys-color-success) 12%, var(--md-sys-color-surface))"),
     "--dsw-alias-file-diff-added-gutter": both("color-mix(in srgb, var(--md-sys-color-success) 6%, var(--md-sys-color-surface))"),
-    "--dsw-alias-file-diff-added-marker": r7("success"),
+    "--dsw-alias-file-diff-added-marker": rm("success"),
     "--dsw-alias-file-diff-deleted-bg": both("color-mix(in srgb, var(--md-sys-color-error) 12%, var(--md-sys-color-surface))"),
     "--dsw-alias-file-diff-deleted-gutter": both("color-mix(in srgb, var(--md-sys-color-error) 6%, var(--md-sys-color-surface))"),
     "--dsw-alias-file-diff-deleted-marker": r7("error"),
@@ -28141,13 +27351,13 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-state-business-tertiary": r7("primary-container"),
     "--dsw-alias-state-error-primary": r7("error"),
     "--dsw-alias-state-error-secondary": r7("error-container"),
-    "--dsw-alias-state-success-primary": r7("success"),
-    "--dsw-alias-state-success-secondary": r7("success-container"),
-    "--dsw-alias-state-success-tertiary": r7("success-container"),
-    "--dsw-alias-state-warn-primary": r7("warn"),
-    "--dsw-alias-state-warn-secondary": r7("warn-container"),
-    "--dsw-alias-state-warn-tertiary": r7("warn-container"),
-    "--dsw-alias-state-warn-label": pair(light["warn-label"], dark["warn-label"]),
+    "--dsw-alias-state-success-primary": rm("success"),
+    "--dsw-alias-state-success-secondary": rm("success-soft"),
+    "--dsw-alias-state-success-tertiary": rm("success-soft"),
+    "--dsw-alias-state-warn-primary": rm("warn"),
+    "--dsw-alias-state-warn-secondary": rm("warn-soft"),
+    "--dsw-alias-state-warn-tertiary": rm("warn-soft"),
+    "--dsw-alias-state-warn-label": rm("warn-label"),
     "--dsw-alias-state-idle-primary": r7("outline-variant"),
     "--dsw-alias-state-done-primary": r7("tertiary"),
     "--dsw-alias-turn-trigger-bg": r7("surface-container"),
@@ -28163,7 +27373,7 @@ function buildOverrideTokens(settings) {
     "--dsw-alias-onboarding-checkbox-border": r7("outline"),
     "--dsw-alias-onboarding-secondary-fill": r7("surface-container-high"),
     "--dsw-alias-settings-card-fill": r7("surface-container-low"),
-    "--dsw-alias-settings-card-stroke": r7("border-soft"),
+    "--dsw-alias-settings-card-stroke": rm("border-soft"),
     "--dsw-specific-bubble": r7("primary-container"),
     "--dsw-specific-bubble-highlight": r7("secondary-container"),
     "--dsw-specific-input-major": r7("surface-container"),
@@ -28179,19 +27389,24 @@ function buildOverrideTokens(settings) {
     "--dsw-mask-blur": both("none")
   };
   for (const [name, value] of Object.entries(ALIASES)) tokens[name] = value;
-  tokens["--m3e4dsh-code-string"] = pair(light["code-string"], dark["code-string"]);
   Object.assign(tokens, {
-    "--dsw-radius-xs": both("8px"),
-    "--dsw-radius-sm": both("12px"),
-    "--dsw-radius-md": both("16px"),
-    "--dsw-radius-lg": both("20px"),
+    "--dsw-radius-xs": both("4px"),
+    "--dsw-radius-sm": both("8px"),
+    "--dsw-radius-md": both("12px"),
+    "--dsw-radius-lg": both("16px"),
     "--dsw-radius-xl": both("28px"),
     "--dsw-radius-panel": both("28px"),
     "--dsw-focus-ring-color": r7("primary"),
     "--dsw-focus-ring-width": both(settings.strongFocus ? "3px" : "2px"),
-    "--dsw-mask-blur": both("none"),
-    "--m3e-shape-family": both(settings.squircle ? "squircle" : "round"),
+    // M3E focus ring visibility drives every m3e-* component's focus indicator.
+    "--m3e-focus-ring-visibility": both(settings.strongFocus ? "visible" : "hidden"),
+    // Material 3 shape families are rounded or cut; M3E maps them to round/bevel.
+    // The squircle is a plugin-owned superellipse opt-in, not an M3 family. The
+    // host's corner-shape.css reads --dsw-corner-shape; plugin surfaces read
+    // --m3e4dsh-corner-shape so the two stay independent.
+    "--m3e-shape-family": both("round"),
     "--dsw-corner-shape": both(settings.squircle ? "squircle" : "round"),
+    "--m3e4dsh-corner-shape": both(settings.squircle ? "squircle" : "round"),
     "--md-sys-density-scale": both("0")
   });
   for (const [name, value] of Object.entries(TYPE_SCALE_TOKENS)) tokens[name] = both(value);
@@ -28240,16 +27455,12 @@ function previewVariantColors(seedHex, variantId, isDark = false) {
 function buildThemeCss(settings) {
   return `
 /* M3E4DSH — Material 3 Expressive global surface, shape and spring styling */
-:root {
-  color-scheme: light dark;
-}
 
 /* Fonts: --dsh-font-family-* and --dsw-font-family / --ds-font-family-code are also
    published via ctx.theme.overrideTokens; these selectors catch rules that hardcode
    Inter or reference --dsw-font-mono. */
 body {
   font-family: var(--dsw-font-family);
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -28266,7 +27477,8 @@ pre, code, kbd, samp,
   font-family: var(--dsw-font-family) !important;
 }
 
-/* Squircle corner family where enabled (host corner-shape.css reads --dsw-corner-shape). */
+/* Squircle corner family where enabled. The host corner-shape.css reads
+   --dsw-corner-shape; plugin surfaces read --m3e4dsh-corner-shape. */
 ${settings.squircle ? `
 @supports (corner-shape: squircle) {
   [data-composer-card],
@@ -28278,7 +27490,7 @@ ${settings.squircle ? `
   [class*="_settingsCard"],
   [class*="_bubble"],
   [data-message-bubble] {
-    corner-shape: squircle;
+    corner-shape: var(--m3e4dsh-corner-shape);
   }
 }
 ` : ""}
@@ -28300,29 +27512,30 @@ ${settings.squircle ? `
   --dsw-mask-blur: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-radius: var(--md-sys-shape-corner-large);
+  border-radius: var(--md-sys-shape-corner-small);
   box-shadow: var(--md-sys-elevation-level3);
   border-color: transparent;
-  padding: 4px !important;
+  padding: 4px;
 }
 [role="listbox"] {
   background-color: var(--md-sys-color-surface-container);
-  border-radius: var(--md-sys-shape-corner-large);
+  border-radius: var(--md-sys-shape-corner-small);
   box-shadow: var(--md-sys-elevation-level3);
-  padding: 4px !important;
+  padding: 4px;
 }
 [role="menu"] [role="menuitem"],
 [role="menu"] [role="menuitemradio"],
 [role="menu"] [role="menuitemcheckbox"],
 [role="listbox"] [role="option"],
 [data-context-menu] [role="menuitem"] {
-  min-height: 44px;
-  border-radius: 12px;
-  margin-inline: 0 !important;
-  width: 100% !important;
+  min-height: 48px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  margin-inline: 0;
+  width: 100%;
   box-sizing: border-box;
   color: var(--md-sys-color-on-surface);
-  transition: background-color 150ms var(--m3e4dsh-ease-fast-effects), color 150ms var(--m3e4dsh-ease-fast-effects);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              color var(--md-sys-motion-spring-fast-effects);
 }
 [role="menu"] [role="menuitem"][aria-checked="true"],
 [role="menu"] [role="menuitemradio"][aria-checked="true"],
@@ -28340,7 +27553,7 @@ ${settings.squircle ? `
 [role="tooltip"] {
   background-color: var(--md-sys-color-inverse-surface) !important;
   color: var(--md-sys-color-inverse-on-surface) !important;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
   font-family: var(--dsw-font-family);
   font-weight: 500;
   box-shadow: var(--md-sys-elevation-level1);
@@ -28349,8 +27562,8 @@ ${settings.squircle ? `
 
 /* ── Sidebar: tonal surface + M3 pill navigation ─────────────────────────── */
 [class*="_sidebar"][data-sidebar-drawer] {
-  border-start-end-radius: 28px;
-  border-end-end-radius: 28px;
+  border-start-end-radius: var(--md-sys-shape-corner-extra-large);
+  border-end-end-radius: var(--md-sys-shape-corner-extra-large);
   background-color: var(--md-sys-color-surface-container-low);
 }
 .navCell, [class*="_navCell"] {
@@ -28358,9 +27571,9 @@ ${settings.squircle ? `
   height: 44px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  transition: background-color 200ms var(--m3e4dsh-ease-fast-spatial),
-              color 200ms var(--m3e4dsh-ease-fast-effects),
-              transform 250ms var(--m3e4dsh-ease-fast-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              color var(--md-sys-motion-spring-fast-effects),
+              transform var(--md-sys-motion-spring-fast-spatial);
 }
 [class*="_navCell"].active, [class*="_navCell"][aria-current="true"] {
   background-color: var(--md-sys-color-secondary-container) !important;
@@ -28371,8 +27584,9 @@ ${settings.squircle ? `
   color: var(--md-sys-color-on-secondary-container);
 }
 [class*="_sessionRow"], [class*="_projectRow"] {
-  border-radius: 12px;
-  transition: background-color 180ms var(--m3e4dsh-ease-fast-effects), border-radius 250ms var(--m3e4dsh-ease-fast-spatial);
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-fast-spatial);
 }
 [class*="_sessionRow"][class*="_selected"], [class*="_searchResultRow"][class*="_selected"] {
   background-color: var(--md-sys-color-secondary-container) !important;
@@ -28383,8 +27597,9 @@ ${settings.squircle ? `
 body [data-message-bubble] {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
-  border-radius: 24px;
-  border-end-end-radius: 10px;
+  border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large)
+    var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+  border-end-end-radius: var(--md-sys-shape-corner-medium);
   padding: 12px 18px;
   box-shadow: none;
 }
@@ -28394,9 +27609,10 @@ body [data-message-bubble] a { color: var(--md-sys-color-primary); }
 /* Composer: keep host native geometry & row alignment; apply M3E color, pill radius and surface elevation only. */
 body [data-composer-card] {
   background-color: var(--md-sys-color-surface-container);
-  border-radius: 28px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-level1);
-  transition: background-color 250ms var(--m3e4dsh-ease-default-effects), box-shadow 300ms ease;
+  transition: background-color var(--md-sys-motion-spring-default-effects),
+              box-shadow var(--md-sys-motion-spring-default-effects);
 }
 body [data-composer-card]:focus-within {
   background-color: var(--md-sys-color-surface-container-high);
@@ -28404,16 +27620,16 @@ body [data-composer-card]:focus-within {
 }
 body [data-composer-card] button[class*="_trigger"],
 body [data-composer-card] button[class*="_select"] {
-  border-radius: 999px !important;
-  transition: background-color 150ms ease !important;
+  border-radius: 999px;
+  transition: background-color var(--md-sys-motion-spring-fast-effects);
 }
 body [data-composer-card] button[class*="_trigger"]:hover:not(:disabled),
 body [data-composer-card] button[class*="_select"]:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 70%, transparent);
 }
 body [data-composer-card] button[class*="_add"] {
-  border-radius: 999px !important;
-  transition: background-color 150ms ease !important;
+  border-radius: 999px;
+  transition: background-color var(--md-sys-motion-spring-fast-effects);
 }
 body [data-composer-card] button[class*="_add"]:hover:not(:disabled) {
   background-color: var(--md-sys-color-secondary-container);
@@ -28423,25 +27639,23 @@ body [data-composer-card] button[class*="_primary"] {
   background-color: var(--md-sys-color-primary) !important;
   color: var(--md-sys-color-on-primary) !important;
   border-radius: 999px !important;
-  transform: translateY(-2px) !important;
-  transition: background-color 150ms ease, transform 300ms var(--m3e4dsh-ease-fast-spatial) !important;
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial) !important;
 }
 body [data-composer-card] button[class*="_primary"]:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%) !important;
 }
-body [data-composer-card] button:active:not(:disabled):not([class*="_primary"]) {
-  transform: none !important;
-}
+/* Press feedback is a shape morph, not a transform, so it never fights layout. */
 body [data-composer-card] button[class*="_primary"]:active:not(:disabled) {
-  transform: translateY(-2px) scale(0.94) !important;
-  border-radius: 999px !important;
+  border-radius: var(--md-sys-shape-corner-large) !important;
+  transition: border-radius var(--md-sys-motion-spring-fast-spatial) !important;
 }
 
 /* ── Code blocks & cards: M3 surface container + squircle ────────────────── */
 body .md-code-block {
   background: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: 20px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
   box-shadow: none;
   overflow: hidden;
 }
@@ -28450,21 +27664,23 @@ body [data-code-block-banner] {
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
-/* ── Host switch buttons (button[role="switch"]) -> M3 switch geometry ────── */
-button[role="switch"][aria-checked] {
-  transition: background-color 200ms var(--m3e4dsh-ease-fast-spatial), box-shadow 200ms var(--m3e4dsh-ease-fast-effects);
+/* ── Host switch buttons in the composer only (enhanced switches are real
+      <m3e-switch> and own their geometry) ──────────────────────────────────── */
+[data-composer-card] button[role="switch"][aria-checked] {
+  transition: background-color var(--md-sys-motion-spring-fast-spatial),
+              box-shadow var(--md-sys-motion-spring-fast-effects);
 }
-button[role="switch"][aria-checked="true"] {
+[data-composer-card] button[role="switch"][aria-checked="true"] {
   background-color: var(--md-sys-color-primary) !important;
 }
-button[role="switch"][aria-checked="false"] {
+[data-composer-card] button[role="switch"][aria-checked="false"] {
   background-color: var(--md-sys-color-surface-container-highest) !important;
   box-shadow: inset 0 0 0 2px var(--md-sys-color-outline);
 }
-button[role="switch"][aria-checked="true"] [class*="_thumb"] {
+[data-composer-card] button[role="switch"][aria-checked="true"] [class*="_thumb"] {
   background-color: var(--md-sys-color-on-primary) !important;
 }
-button[role="switch"][aria-checked="false"] [class*="_thumb"] {
+[data-composer-card] button[role="switch"][aria-checked="false"] [class*="_thumb"] {
   background-color: var(--md-sys-color-outline) !important;
 }
 
@@ -28479,31 +27695,35 @@ ${settings.strongFocus ? `
 }
 ` : ""}
 
-/* ── Dialogs: spring spatial entrance (movement only, no scrim blur fade) ── */
+/* ── Dialogs: spring spatial entrance (movement only) ─────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes m3e4dsh-dialog-in {
     from { transform: scale(0.86); }
     to { transform: scale(1); }
   }
   [role="dialog"][aria-modal="true"] {
-    animation: m3e4dsh-dialog-in 500ms var(--m3e4dsh-ease-default-spatial) backwards;
+    animation: m3e4dsh-dialog-in var(--md-sys-motion-spring-default-spatial) backwards;
   }
 
-  /* Expressive press physics on ordinary buttons (skipping menu/list/tab items
-     where scale fights layout). */
-  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]),
+  /* Expressive press physics on ordinary buttons, scoped so real M3E buttons
+     (which own their pressed shape morph) are untouched. */
+  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]):not(:is(m3e-button, m3e-button-segment, m3e-icon-button, m3e-switch)),
   [role="button"]:not([role="menuitem"]):not([role="option"]) {
-    transition-property: background-color, color, border-color, box-shadow, transform, border-radius, opacity;
-    transition-duration: 150ms, 150ms, 150ms, 150ms, 300ms, 350ms, 150ms;
-    transition-timing-function: var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-fast-effects), var(--m3e4dsh-ease-default-spatial), var(--m3e4dsh-ease-default-spatial), var(--m3e4dsh-ease-fast-effects);
+    transition-property: background-color, color, border-color, box-shadow, border-radius;
+    transition-duration: var(--md-sys-motion-spring-fast-effects), var(--md-sys-motion-spring-fast-effects),
+      var(--md-sys-motion-spring-fast-effects), var(--md-sys-motion-spring-fast-effects),
+      var(--md-sys-motion-spring-default-spatial);
   }
-  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]):not([class*="_primary"]):active:not(:disabled):not([aria-disabled="true"]) {
-    transform: scale(0.95);
+  button:not([role="menuitem"]):not([role="menuitemradio"]):not([role="menuitemcheckbox"]):not([role="option"]):not([role="tab"]):not([role="switch"]):not(:is(m3e-button, m3e-button-segment, m3e-icon-button, m3e-switch)):active:not(:disabled):not([aria-disabled="true"]) {
+    border-radius: var(--md-sys-shape-corner-medium);
   }
 }
 
+/* Reduced motion: neutralize plugin-owned animations only; M3E components and
+   the host own their own reduced-motion handling. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  .m3e4dsh-*, [data-m3e4dsh-*], [data-message-bubble], [data-composer-card],
+  [role="menu"], [role="dialog"], [class*="_navCell"], [class*="_sessionRow"] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -28532,22 +27752,25 @@ var SETTINGS_CSS = `
   gap: 16px;
   padding: 24px;
   min-width: 0;
-  border-radius: 28px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-primary-container, var(--dsw-alias-bg-layer-2));
   color: var(--md-sys-color-on-primary-container, var(--dsw-alias-label-primary));
 }
 .m3e4dsh-hero-copy { min-width: 0; flex: 1; }
 .m3e4dsh-hero-title {
   margin: 0;
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
+  font: var(--md-sys-typescale-title-large-font-weight, 600)
+    var(--md-sys-typescale-title-large-font-size, 22px)
+    / var(--md-sys-typescale-title-large-line-height, 28px)
+    var(--dsw-font-family);
   letter-spacing: 0.01em;
 }
 .m3e4dsh-hero-sub {
   margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 19px;
+  font: var(--md-sys-typescale-body-medium-font-weight, 400)
+    var(--md-sys-typescale-body-medium-font-size, 14px)
+    / var(--md-sys-typescale-body-medium-line-height, 20px)
+    var(--dsw-font-family);
   opacity: 0.88;
 }
 .m3e4dsh-hero-art {
@@ -28558,7 +27781,7 @@ var SETTINGS_CSS = `
 }
 .m3e4dsh-card {
   padding: 20px;
-  border-radius: 24px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--dsw-alias-bg-layer-1, var(--md-sys-color-surface-container-low));
   border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l1, transparent));
   min-width: 0;
@@ -28572,8 +27795,22 @@ var SETTINGS_CSS = `
   justify-content: space-between;
   gap: 16px;
 }
-.m3e4dsh-label { margin: 0; font-size: 15px; font-weight: 500; line-height: 22px; color: var(--dsw-alias-label-primary); }
-.m3e4dsh-desc { font-size: 13px; line-height: 19px; color: var(--dsw-alias-label-secondary); margin-top: 3px; }
+.m3e4dsh-label {
+  margin: 0;
+  font: var(--md-sys-typescale-title-medium-font-weight, 500)
+    var(--md-sys-typescale-title-medium-font-size, 16px)
+    / var(--md-sys-typescale-title-medium-line-height, 24px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-primary);
+}
+.m3e4dsh-desc {
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-secondary);
+  margin-top: 3px;
+}
 .m3e4dsh-switch-line { display: inline-flex; align-items: center; gap: 12px; flex: none; }
 .m3e4dsh-swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .m3e4dsh-swatch {
@@ -28585,16 +27822,18 @@ var SETTINGS_CSS = `
   cursor: pointer;
   display: inline-grid;
   place-items: center;
-  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, border-radius 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+  transition: transform var(--md-sys-motion-spring-default-spatial),
+              border-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
 }
-.m3e4dsh-swatch:hover { transform: scale(1.1); border-radius: 12px; }
+.m3e4dsh-swatch:hover { transform: scale(1.1); border-radius: var(--md-sys-shape-corner-medium); }
 .m3e4dsh-swatch[aria-pressed="true"] {
   border-color: var(--dsw-alias-label-primary);
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   transform: scale(1.06);
 }
-.m3e4dsh-swatch svg { width: 18px; height: 18px; fill: #fff; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)); }
+.m3e4dsh-swatch m3e-icon { color: var(--md-sys-color-on-primary); filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--md-sys-color-on-surface) 40%, transparent)); }
 .m3e4dsh-color-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .m3e4dsh-native-color {
   width: 40px;
@@ -28603,13 +27842,13 @@ var SETTINGS_CSS = `
   padding: 0;
   background: transparent;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   overflow: hidden;
 }
 .m3e4dsh-hex-input {
   height: 40px;
   width: 112px;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l3));
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
@@ -28631,7 +27870,7 @@ var SETTINGS_CSS = `
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
   border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
@@ -28640,10 +27879,13 @@ var SETTINGS_CSS = `
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: background-color 150ms ease, border-color 150ms ease, border-radius 300ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial),
+              transform var(--md-sys-motion-spring-default-spatial);
 }
 .m3e4dsh-variant:hover { background: var(--dsw-alias-interactive-bg-hover); transform: translateY(-1px); }
-.m3e4dsh-variant:active { transform: scale(0.97); border-radius: 12px; }
+.m3e4dsh-variant:active { transform: scale(0.97); border-radius: var(--md-sys-shape-corner-medium); }
 .m3e4dsh-variant[aria-pressed="true"] {
   background: var(--md-sys-color-secondary-container, var(--dsw-alias-interactive-bg-hover));
   color: var(--md-sys-color-on-secondary-container, var(--dsw-alias-label-primary));
@@ -28656,9 +27898,8 @@ var SETTINGS_CSS = `
 .m3e4dsh-seg-row m3e-segmented-button { min-width: 230px; max-width: 100%; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
 .m3e4dsh-page m3e-button, .m3e4dsh-page m3e-icon-button, .m3e4dsh-page m3e-button-segment {
   font-family: 'Google Sans Flex', 'Noto Sans SC', system-ui, sans-serif;
-  --m3e-button-font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif;
 }
-.m3e4dsh-page m3e-icon { width: 20px; height: 20px; font-size: 20px; display: inline-block; }
+.m3e4dsh-page m3e-icon { --m3e-icon-size: 20px; display: inline-block; }
 .m3e4dsh-playground {
   display: flex;
   flex-wrap: wrap;
@@ -28666,24 +27907,30 @@ var SETTINGS_CSS = `
   justify-content: space-between;
   gap: 18px;
   padding: 18px 20px;
-  border-radius: 24px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container, var(--dsw-alias-bg-layer-2));
 }
 .m3e4dsh-shapes { display: flex; align-items: center; gap: 14px; }
 .m3e4dsh-shape-btn { cursor: pointer; padding: 0; border: none; background: transparent; display: inline-flex; }
-.m3e4dsh-shape-btn:focus-visible { outline: 2px solid var(--md-sys-color-primary, var(--dsw-alias-brand-primary)); outline-offset: 4px; border-radius: 16px; }
+.m3e4dsh-shape-btn:focus-visible { outline: 2px solid var(--md-sys-color-primary, var(--dsw-alias-brand-primary)); outline-offset: 4px; border-radius: var(--md-sys-shape-corner-large); }
 .m3e4dsh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.m3e4dsh-note { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary)); }
+.m3e4dsh-note {
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+}
 .m3e4dsh-note code {
   font-family: 'Google Sans Code', ui-monospace, monospace;
   font-size: 11.5px;
   background: var(--dsw-alias-markdown-inline-code, var(--dsw-alias-bg-layer-2));
-  border-radius: 6px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
   padding: 1px 5px;
 }
 @media (max-width: 700px) {
   .m3e4dsh-page { padding: 0 !important; max-width: 100% !important; }
-  .m3e4dsh-card { padding: 16px; border-radius: 20px; }
+  .m3e4dsh-card { padding: 16px; border-radius: var(--md-sys-shape-corner-large); }
   .m3e4dsh-palette-dropdown, .m3e4dsh-page m3e-dropdown, .m3e4dsh-page m3e-text-field { min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
   .m3e4dsh-hex-wrap { min-width: 0 !important; flex: 1 1 120px; }
   .m3e4dsh-hero { flex-direction: column; align-items: flex-start; }
@@ -28713,20 +27960,25 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 
 .m3e4dsh-think {
   position: relative;
-  margin: 6px 0 4px -6px;
+  /* Vertical rhythm is owned by the host: the reasoning thinkBody pads 4px and
+     tool-call rows use the same 4px container gap, so thinking and command rows
+     share one spacing scale instead of ad-hoc margins. */
+  margin: 0 0 0 -6px;
   padding: 12px 18px 14px;
-  border-radius: 12px 28px 28px 12px;
+  border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-extra-large)
+    var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-inline-start: 4px solid var(--md-sys-color-outline-variant);
   box-shadow: none;
-  transition: border-radius 520ms var(--m3e4dsh-ease-default-spatial),
-              background-color 320ms var(--m3e4dsh-ease-default-effects),
-              border-color 240ms ease,
-              box-shadow 320ms ease;
+  transition: border-radius var(--md-sys-motion-spring-default-spatial),
+              background-color var(--md-sys-motion-spring-default-effects),
+              border-color var(--md-sys-motion-spring-fast-effects),
+              box-shadow var(--md-sys-motion-spring-default-effects);
 }
 .m3e4dsh-think[data-running="true"] {
-  border-radius: 10px 32px 32px 10px;
+  border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-extra-large-increased)
+    var(--md-sys-shape-corner-extra-large-increased) var(--md-sys-shape-corner-medium);
   background: linear-gradient(135deg,
     color-mix(in srgb, var(--md-sys-color-primary-container) 42%, var(--md-sys-color-surface-container-low)) 0%,
     var(--md-sys-color-surface-container-low) 58%,
@@ -28735,7 +27987,11 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
   border-color: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
   border-inline-start-color: var(--md-sys-color-primary);
   box-shadow: 0 6px 24px -12px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
-  animation: m3e4dsh-think-aurora 6s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m3e4dsh-think[data-running="true"] {
+    animation: m3e4dsh-think-aurora 6s ease-in-out infinite alternate;
+  }
 }
 @keyframes m3e4dsh-think-aurora {
   from { background-position: 0% 40%; }
@@ -28768,11 +28024,15 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 .m3e4dsh-think-md strong { color: var(--md-sys-color-on-surface); font-weight: 600; }
 .m3e4dsh-think-md code { color: var(--md-sys-color-primary); }
 
-/* Thinking disclosure rows */
+/* Thinking disclosure rows: same 4px vertical rhythm as the think card. */
+.lcKema_root[data-variant="think"] {
+  gap: 4px;
+}
 .lcKema_root[data-variant="think"] [data-disclosure-row] {
-  border-radius: 14px;
+  border-radius: var(--md-sys-shape-corner-medium);
   min-height: 36px;
-  transition: background-color 180ms ease, transform 350ms var(--m3e4dsh-ease-fast-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              transform var(--md-sys-motion-spring-fast-spatial);
 }
 .lcKema_root[data-variant="think"] [data-disclosure-row]:hover {
   background-color: color-mix(in srgb, var(--md-sys-color-primary) 6%, transparent);
@@ -28790,7 +28050,8 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
   height: 22px;
   margin-left: 6px;
   flex: none;
-  transition: opacity 450ms ease, transform 520ms var(--m3e4dsh-ease-default-spatial);
+  transition: opacity var(--md-sys-motion-spring-default-effects),
+              transform var(--md-sys-motion-spring-default-spatial);
 }
 .m3e4dsh-think-badge m3e-shape {
   width: 20px;
@@ -28807,11 +28068,13 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 [class*="_sidebar"] [class*="_navRow"] {
   border-radius: 999px !important;
   min-height: 40px;
-  transition: background-color 180ms ease, color 180ms ease, transform 320ms var(--m3e4dsh-ease-fast-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              color var(--md-sys-motion-spring-fast-effects),
+              transform var(--md-sys-motion-spring-fast-spatial);
 }
 [class*="_sidebar"] [class*="_sessionRow"],
 [class*="_sidebar"] [class*="_projectRow"] {
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-medium);
 }
 [class*="_sidebar"] [class*="_sessionRow"][class*="_selected"] {
   background-color: var(--md-sys-color-secondary-container) !important;
@@ -28825,8 +28088,8 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 
 /* ── Menus & dropdowns: m3e-menu surface geometry + spring open ─────────── */
 [role="menu"] {
-  padding: 4px !important;
-  border-radius: var(--md-sys-shape-corner-large) !important;
+  padding: 4px;
+  border-radius: var(--md-sys-shape-corner-small) !important;
   box-shadow: var(--md-sys-elevation-level3) !important;
   max-width: min(360px, calc(100vw - 24px));
 }
@@ -28835,18 +28098,20 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 [role="menu"] [role="menuitemradio"],
 [role="menu"] [role="menuitemcheckbox"],
 [data-context-menu] [role="menuitem"] {
-  border-radius: 12px !important;
-  min-height: 44px !important;
+  border-radius: var(--md-sys-shape-corner-extra-small) !important;
+  min-height: 48px !important;
   margin-inline: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  transition: background-color 150ms ease, transform 300ms var(--m3e4dsh-ease-fast-spatial), border-radius 300ms var(--m3e4dsh-ease-default-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              transform var(--md-sys-motion-spring-fast-spatial),
+              border-radius var(--md-sys-motion-spring-default-spatial);
 }
 [data-menu-material] [role="menuitem"]:active,
 [role="menu"] [role="menuitem"]:active {
   transform: scale(0.97);
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
 /* ── Native settings lists -> M3 segmented ListItem geometry ─────────────── */
@@ -28865,15 +28130,17 @@ div[data-m3e4dsh-seg][data-m3e4dsh-seg] {
   border-right: none !important;
   box-shadow: none !important;
   padding: 14px 18px;
-  transition: background-color 180ms ease, border-radius 420ms var(--m3e4dsh-ease-default-spatial), transform 300ms var(--m3e4dsh-ease-fast-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial),
+              transform var(--md-sys-motion-spring-fast-spatial);
 }
 div[data-m3e4dsh-seg][data-m3e4dsh-seg]:hover {
   background: var(--md-sys-color-surface-container-high) !important;
 }
-div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="first"] { border-radius: 24px 24px 10px 10px !important; }
-div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="middle"] { border-radius: 10px !important; }
-div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="last"] { border-radius: 10px 10px 24px 24px !important; }
-div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="only"] { border-radius: 24px !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="first"] { border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="middle"] { border-radius: var(--md-sys-shape-corner-medium) !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="last"] { border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) !important; }
+div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="only"] { border-radius: var(--md-sys-shape-corner-extra-large) !important; }
 [data-m3e4dsh-seg-group] div[data-m3e4dsh-seg][data-m3e4dsh-seg] > div:last-child, div[data-m3e4dsh-seg][data-m3e4dsh-seg][class*="_row"] { border-bottom-color: transparent !important; }
 
 /* ── Native dropdown selector buttons -> M3 tonal select pill ───────────── */
@@ -28887,35 +28154,38 @@ div[data-m3e4dsh-seg][data-m3e4dsh-seg-pos="only"] { border-radius: 24px !import
   font-weight: 500 !important;
   font-family: var(--dsw-font-family) !important;
   box-shadow: none !important;
-  transition: transform 340ms var(--m3e4dsh-ease-default-spatial), border-radius 340ms var(--m3e4dsh-ease-default-spatial), background-color 160ms ease !important;
+  transition: transform var(--md-sys-motion-spring-default-spatial),
+              border-radius var(--md-sys-motion-spring-default-spatial),
+              background-color var(--md-sys-motion-spring-fast-effects) !important;
 }
 [data-m3e4dsh-select-btn]:hover {
   background: color-mix(in srgb, var(--md-sys-color-secondary-container) 88%, var(--md-sys-color-on-secondary-container) 12%) !important;
 }
 [data-m3e4dsh-select-btn]:active {
   transform: scale(0.95) !important;
-  border-radius: 12px !important;
+  border-radius: var(--md-sys-shape-corner-medium) !important;
 }
 [data-m3e4dsh-select-btn] svg { color: currentColor !important; }
 
-/* ── Native text inputs -> M3 filled text-field geometry ────────────────── */
+/* ── Native text inputs -> M3 outlined text-field geometry ────────────────── */
 [data-m3e4dsh-input] {
   background: var(--md-sys-color-surface-container-highest) !important;
   background-color: var(--md-sys-color-surface-container-highest) !important;
   color: var(--md-sys-color-on-surface) !important;
   border: none !important;
-  border-bottom: 2px solid var(--md-sys-color-outline) !important;
-  border-radius: 14px 14px 6px 6px !important;
+  border-bottom: 1px solid var(--md-sys-color-outline) !important;
+  border-radius: var(--md-sys-shape-corner-extra-small) !important;
   min-height: 42px;
   padding-inline: 14px !important;
   font-family: var(--dsw-font-family) !important;
   box-shadow: none !important;
-  transition: background-color 160ms ease, border-color 160ms ease, border-radius 360ms var(--m3e4dsh-ease-default-spatial);
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              border-color var(--md-sys-motion-spring-fast-effects),
+              border-radius var(--md-sys-motion-spring-default-spatial);
 }
 [data-m3e4dsh-input]:focus {
-  background: var(--md-sys-color-surface-container) !important;
   border-bottom-color: var(--md-sys-color-primary) !important;
-  border-radius: 16px 16px 8px 8px !important;
+  border-bottom-width: 3px !important;
   outline: none !important;
   box-shadow: 0 3px 0 -1px var(--md-sys-color-primary) !important;
 }
@@ -28939,7 +28209,9 @@ div[role="dialog"] button[class*="navCell"] {
   border-radius: 999px !important;
   height: 44px;
   margin-block: 2px;
-  transition: background-color 180ms ease, color 180ms ease, transform 320ms var(--m3e4dsh-ease-fast-spatial) !important;
+  transition: background-color var(--md-sys-motion-spring-fast-effects),
+              color var(--md-sys-motion-spring-fast-effects),
+              transform var(--md-sys-motion-spring-fast-spatial) !important;
 }
 div[role="dialog"] button[class*="navCell"][class*="active"],
 div[role="dialog"] button[class*="navCell"][aria-current="true"] {
@@ -28950,7 +28222,7 @@ div[role="dialog"] button[class*="navCell"][aria-current="true"] {
 div[role="dialog"] button[class*="navCell"][class*="active"] svg,
 div[role="dialog"] button[class*="navCell"][aria-current="true"] svg { color: var(--md-sys-color-primary); }
 div[role="dialog"][class*="panel"] {
-  border-radius: 32px !important;
+  border-radius: var(--md-sys-shape-corner-extra-large) !important;
   background: var(--md-sys-color-surface) !important;
   box-shadow: var(--md-sys-elevation-level3) !important;
 }
@@ -28961,7 +28233,7 @@ var COMPONENT_PAGE_CSS = `
 .m3e4dsh-card-icon {
   width: 40px;
   height: 40px;
-  border-radius: 14px;
+  border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-primary-container, var(--dsw-alias-bg-layer-3));
   color: var(--md-sys-color-on-primary-container, var(--dsw-alias-label-primary));
   display: inline-flex;
@@ -28973,8 +28245,10 @@ var COMPONENT_PAGE_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
+  font: var(--md-sys-typescale-label-large-font-weight, 600)
+    var(--md-sys-typescale-label-large-font-size, 14px)
+    / var(--md-sys-typescale-label-large-line-height, 20px)
+    var(--dsw-font-family);
   letter-spacing: 0.08em;
   margin-bottom: 8px;
   opacity: 0.88;
@@ -28984,20 +28258,34 @@ var COMPONENT_PAGE_CSS = `
 .m3e4dsh-list-section { display: flex; flex-direction: column; gap: 10px; }
 .m3e4dsh-group-label {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font: var(--md-sys-typescale-label-large-font-weight, 600)
+    var(--md-sys-typescale-label-large-font-size, 14px)
+    / var(--md-sys-typescale-label-large-line-height, 20px)
+    var(--dsw-font-family);
   letter-spacing: 0.03em;
   color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary));
 }
 .m3e4dsh-seg-list {
   width: 100%;
   --m3e-segmented-list-item-container-color: var(--dsw-alias-bg-layer-1, var(--md-sys-color-surface-container));
-  --m3e-segmented-list-segment-gap: 3px;
+  --m3e-segmented-list-segment-gap: 2px;
   --m3e-list-item-container-color: var(--dsw-alias-bg-layer-1, var(--md-sys-color-surface-container));
 }
 .m3e4dsh-switch-li { cursor: default; }
-.m3e4dsh-li-headline { font-size: 15px; font-weight: 500; line-height: 22px; color: var(--dsw-alias-label-primary); }
-.m3e4dsh-li-desc { font-size: 12.5px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
+.m3e4dsh-li-headline {
+  font: var(--md-sys-typescale-title-medium-font-weight, 500)
+    var(--md-sys-typescale-title-medium-font-size, 16px)
+    / var(--md-sys-typescale-title-medium-line-height, 24px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-primary);
+}
+.m3e4dsh-li-desc {
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-secondary);
+}
 .m3e4dsh-lead-icon {
   display: inline-flex;
   align-items: center;
@@ -29016,7 +28304,7 @@ var COMPONENT_PAGE_CSS = `
   position: relative;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--md-sys-shape-corner-large);
   border: 1.5px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l3));
   display: inline-flex;
   align-items: center;
@@ -29026,9 +28314,10 @@ var COMPONENT_PAGE_CSS = `
   flex: none;
   color: var(--dsw-alias-label-primary);
   background: var(--dsw-alias-bg-base);
-  transition: border-radius 300ms var(--m3e4dsh-ease-default-spatial), transform 300ms var(--m3e4dsh-ease-fast-spatial);
+  transition: border-radius var(--md-sys-motion-spring-default-spatial),
+              transform var(--md-sys-motion-spring-fast-spatial);
 }
-.m3e4dsh-color-well:hover { border-radius: 20px; transform: scale(1.05); }
+.m3e4dsh-color-well:hover { border-radius: var(--md-sys-shape-corner-large-increased); transform: scale(1.05); }
 .m3e4dsh-color-well input[type="color"] {
   position: absolute;
   inset: 0;
@@ -29053,21 +28342,22 @@ var COMPONENT_PAGE_CSS = `
 .m3e4dsh-palette-select-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
 .m3e4dsh-palette-dropdown { flex: 1 1 280px; min-width: 240px; max-width: 100%; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
 .m3e4dsh-page m3e-text-field, .m3e4dsh-page m3e-dropdown {
-  --m3e-form-field-outline-color: var(--md-sys-color-outline-variant);
+  --m3e-form-field-outline-color: var(--md-sys-color-outline);
   --m3e-form-field-focused-outline-color: var(--md-sys-color-primary);
-  --m3e-form-field-container-shape: 14px;
+  --m3e-outlined-form-field-container-shape: var(--md-sys-shape-corner-extra-small);
+  --m3e-form-field-container-shape: var(--md-sys-shape-corner-extra-small-top);
   max-width: 100%;
 }
 .m3e4dsh-opt-dots { display: inline-flex; align-items: center; width: 28px; height: 22px; }
-.m3e4dsh-opt-dots i { width: 14px; height: 14px; border-radius: 999px; display: inline-block; border: 2px solid var(--md-sys-color-surface, #fff); }
+.m3e4dsh-opt-dots i { width: 14px; height: 14px; border-radius: 999px; display: inline-block; border: 2px solid var(--md-sys-color-surface, var(--dsw-alias-bg-base)); }
 .m3e4dsh-opt-dots i + i { margin-left: -6px; }
 .m3e4dsh-role-preview { display: inline-flex; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 999px; background: var(--dsw-alias-bg-layer-2); }
-.m3e4dsh-role-swatch { width: 26px; height: 26px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+.m3e4dsh-role-swatch { width: 26px; height: 26px; border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
 .m3e4dsh-ms-strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .m3e4dsh-ms-chip {
   width: 40px;
   height: 40px;
-  border-radius: 14px;
+  border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface-container-high, var(--dsw-alias-bg-layer-2));
   color: var(--dsw-alias-label-primary);
   display: inline-flex;
@@ -29082,13 +28372,13 @@ var COMPONENT_PAGE_CSS = `
   align-items: center;
   gap: 14px;
   padding: 20px 16px 16px;
-  border-radius: 22px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--dsw-alias-bg-base);
   border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
 }
 .m3e4dsh-shapes { gap: 20px; min-height: 76px; }
 .m3e4dsh-shape-btn {
-  transition: transform 420ms var(--m3e4dsh-ease-default-spatial);
+  transition: transform var(--md-sys-motion-spring-default-spatial);
 }
 .m3e4dsh-shape-btn:hover { transform: scale(1.1) rotate(-6deg); }
 .m3e4dsh-shape-btn:active { transform: scale(0.9); }
@@ -29101,7 +28391,14 @@ var COMPONENT_PAGE_CSS = `
   background: var(--md-sys-color-secondary-container, var(--dsw-alias-bg-layer-2));
   color: var(--md-sys-color-on-secondary-container, var(--dsw-alias-label-primary));
 }
-.m3e4dsh-pulse-count { font-size: 12px; font-weight: 600; color: var(--dsw-alias-label-secondary); min-width: 14px; }
+.m3e4dsh-pulse-count {
+  font: var(--md-sys-typescale-label-large-font-weight, 600)
+    var(--md-sys-typescale-label-large-font-size, 14px)
+    / var(--md-sys-typescale-label-large-line-height, 20px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-secondary);
+  min-width: 14px;
+}
 
 /* Quick palette menu in composer */
 .m3e4dsh-quick-menu { display: inline-flex; align-items: center; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
@@ -29163,7 +28460,7 @@ div[data-m3e4dsh-seg][data-m3e4dsh-seg]::after {
 div[data-m3e4dsh-seg][data-m3e4dsh-seg] [class*="_divider"] { display: none !important; }
 [class*="_themeCube"] {
   border-color: var(--md-sys-color-outline-variant) !important;
-  border-radius: 16px !important;
+  border-radius: var(--md-sys-shape-corner-large) !important;
 }
 body [data-composer-card] button [class*="_triggerIcon"],
 body [data-composer-card] button [class*="_chevron"] {
@@ -29188,12 +28485,12 @@ var en = {
   enabledLabel: "Apply M3E theme",
   enabledDesc: "Turn off to restore stock DSH appearance, icons and controls without uninstalling.",
   seedLabel: "Seed color",
-  seedDesc: "All color roles are generated from one seed using Material Color Utilities (2025 spec).",
+  seedDesc: "All color roles are generated from one seed using Material Color Utilities.",
   customSeed: "Custom seed color",
   seedHexLabel: "Hex seed color",
   randomSeed: "Random",
   paletteLabel: "Palette style",
-  paletteDesc: "Tonal Spot is the Material default. Try Vibrant or Expressive for stronger M3E personality.",
+  paletteDesc: "Tonal Spot is the Material default. Vibrant and Expressive have the strongest M3E personality; Fidelity, Content, Rainbow, Fruit Salad and Monochrome use the 2021 tone curve.",
   contrastLabel: "Contrast level",
   contrastStandard: "Standard",
   contrastMedium: "Medium",
@@ -29242,7 +28539,7 @@ var zh = {
   seedHexLabel: "十六进制种子色",
   randomSeed: "随机",
   paletteLabel: "调色板风格",
-  paletteDesc: "Tonal Spot 为默认风格；Vibrant 与 Expressive 具有更鲜明的 M3E 个性。",
+  paletteDesc: "Tonal Spot 为默认风格；Vibrant 与 Expressive 具有最鲜明的 M3E 个性，Fidelity、Content、Rainbow、Fruit Salad 与 Monochrome 采用 2021 色调曲线。",
   contrastLabel: "对比度",
   contrastStandard: "标准",
   contrastMedium: "中等",
@@ -29658,23 +28955,6 @@ for (const [id, svg] of Object.entries(SPRITE_ICONS)) {
 function msPath(name) {
   return MS_PATHS[name] || GLYPH_PATHS[name] || MS_PATHS.palette;
 }
-function MSIcon({ name, size = 20, slot, className, style }) {
-  return import_react.default.createElement(
-    "svg",
-    {
-      className: className ? `m3e4dsh-ms ${className}` : "m3e4dsh-ms",
-      viewBox: "0 -960 960 960",
-      width: size,
-      height: size,
-      fill: "currentColor",
-      "aria-hidden": "true",
-      focusable: "false",
-      ...slot ? { slot } : {},
-      style
-    },
-    import_react.default.createElement("path", { d: msPath(name), fill: "currentColor" })
-  );
-}
 var SVG_NS = "http://www.w3.org/2000/svg";
 function buildPathNode(d3) {
   const p4 = document.createElementNS(SVG_NS, "path");
@@ -29884,38 +29164,15 @@ function installMaterialIcons(ctx) {
 
 // src/thinking.js
 var import_react2 = __toESM(require("react"), 1);
-var h3 = import_react2.default.createElement;
-function buildSpring(dampingRatio = 0.56, stiffness = 760, mass = 1) {
-  const omega0 = Math.sqrt(stiffness / mass);
-  const zeta = dampingRatio;
-  const omegaD = zeta < 1 ? omega0 * Math.sqrt(1 - zeta * zeta) : 0;
-  const pos = (t5) => {
-    if (t5 <= 0) return 0;
-    if (zeta < 1) {
-      const env = Math.exp(-zeta * omega0 * t5);
-      return 1 - env * (Math.cos(omegaD * t5) + zeta * omega0 / omegaD * Math.sin(omegaD * t5));
-    }
-    return 1 - Math.exp(-omega0 * t5) * (1 + omega0 * t5);
-  };
-  let settle = 1.2;
-  for (let t5 = 0.08; t5 <= 2.5; t5 += 4e-3) {
-    if (t5 > 0.16 && Math.abs(1 - pos(t5)) < 2e-3 && Math.abs(1 - pos(t5 + 0.03)) < 2e-3) {
-      settle = t5;
-      break;
-    }
-  }
-  const n5 = 36;
-  const samples = [];
-  for (let i6 = 0; i6 <= n5; i6++) {
-    samples.push(Math.round(pos(i6 / n5 * settle) * 1e3) / 1e3);
-  }
-  return {
-    easing: `linear(${samples.join(", ")})`,
-    duration: Math.round(settle * 1e3)
-  };
-}
-var SPRING_FLOAT = buildSpring(0.56, 760);
-var SPRING_SOFT = buildSpring(0.84, 640);
+
+// src/expressive-motion.js
+var SPRING_FLOAT = springEasing(0.8, 380, 500);
+var SPRING_EFFECTS = springEasing(1, 1600, 200);
+var SPRING_BLOCK = springEasing(0.8, 200, 650);
+var FLOAT_DURATION = 500;
+var EFFECTS_DURATION = 200;
+var BLUR_DURATION = 300;
+var BLOCK_DURATION = 650;
 function prefersReducedMotion2() {
   try {
     return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
@@ -29923,26 +29180,57 @@ function prefersReducedMotion2() {
     return false;
   }
 }
+function animateTextIn(el, { delay = 0 } = {}) {
+  if (!el || typeof el.animate !== "function" || prefersReducedMotion2()) return;
+  el.animate(
+    [
+      { transform: "translateY(0.34em)", opacity: 0, filter: "blur(4px)" },
+      { transform: "translateY(0em)", opacity: 1, filter: "blur(0px)" }
+    ],
+    { duration: FLOAT_DURATION, easing: SPRING_FLOAT, delay, fill: "backwards" }
+  );
+  el.animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { duration: EFFECTS_DURATION, easing: SPRING_EFFECTS, delay, fill: "backwards" }
+  );
+  el.animate(
+    [{ filter: "blur(4px)" }, { filter: "blur(0px)" }],
+    { duration: BLUR_DURATION, easing: SPRING_EFFECTS, delay, fill: "backwards" }
+  );
+}
+function animateBlockIn(el, { delay = 0, translate = "0.4em" } = {}) {
+  if (!el || typeof el.animate !== "function" || prefersReducedMotion2()) return;
+  el.animate(
+    [
+      { transform: `translateY(${translate}) scale(0.97)`, opacity: 0, filter: "blur(3px)" },
+      { transform: "translateY(0em) scale(1)", opacity: 1, filter: "blur(0px)" }
+    ],
+    { duration: BLOCK_DURATION, easing: SPRING_BLOCK, delay, fill: "backwards" }
+  );
+  el.animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { duration: EFFECTS_DURATION, easing: SPRING_EFFECTS, delay, fill: "backwards" }
+  );
+  el.animate(
+    [{ filter: "blur(3px)" }, { filter: "blur(0px)" }],
+    { duration: BLUR_DURATION, easing: SPRING_EFFECTS, delay, fill: "backwards" }
+  );
+}
+var streamSequence = 0;
+function nextStagger() {
+  const value = streamSequence;
+  streamSequence = (streamSequence + 1) % 2e3;
+  return value;
+}
+
+// src/thinking.js
+var h3 = import_react2.default.createElement;
 function CharSpan({ ch }) {
   const ref = (0, import_react2.useRef)(null);
   (0, import_react2.useLayoutEffect)(() => {
     const el = ref.current;
-    if (!el || typeof el.animate !== "function" || prefersReducedMotion2()) return;
-    el.animate(
-      [
-        { transform: "translateY(0.45em) scale(0.94)" },
-        { transform: "translateY(0em) scale(1)" }
-      ],
-      { duration: SPRING_FLOAT.duration, easing: SPRING_FLOAT.easing }
-    );
-    el.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
-      { duration: 230, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards" }
-    );
-    el.animate(
-      [{ filter: "blur(5px)" }, { filter: "blur(0px)" }],
-      { duration: 310, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards" }
-    );
+    if (!el) return;
+    animateTextIn(el, { delay: Math.min(nextStagger() * 12, 90) });
   }, []);
   return h3("span", { ref, className: "m3e4dsh-ch" }, ch);
 }
@@ -29977,15 +29265,16 @@ function createReasoningBody({ getSettings, t: t5 }) {
     const active = settings.enabled && settings.thinkAnim;
     const wrapRef = (0, import_react2.useRef)(null);
     const prevRunning = (0, import_react2.useRef)(running);
+    const mounted = (0, import_react2.useRef)(false);
+    (0, import_react2.useLayoutEffect)(() => {
+      if (!mounted.current && active && wrapRef.current) {
+        mounted.current = true;
+        animateBlockIn(wrapRef.current, { translate: "0.3em" });
+      }
+    }, [active]);
     (0, import_react2.useEffect)(() => {
-      if (prevRunning.current && !running && wrapRef.current && active && !prefersReducedMotion2()) {
-        wrapRef.current.animate(
-          [
-            { filter: "blur(2px)", transform: "translateY(-3px)" },
-            { filter: "blur(0px)", transform: "translateY(0)" }
-          ],
-          { duration: SPRING_SOFT.duration, easing: SPRING_SOFT.easing }
-        );
+      if (prevRunning.current && !running && wrapRef.current && active) {
+        animateBlockIn(wrapRef.current, { translate: "-0.2em" });
       }
       prevRunning.current = running;
     }, [running, active]);
@@ -30024,24 +29313,29 @@ function installNativeEnhancer({ getSettings }) {
   const applyInputStyle = (input, rec) => {
     const isSearch = /search/i.test(String(input.className)) || input.getAttribute("type") === "search";
     const focused = focusedInput === input;
-    const radius = isSearch ? "999px" : focused ? "16px" : "14px";
-    const borderColor = focused ? "var(--md-sys-color-primary)" : "var(--md-sys-color-outline-variant)";
+    const radius = isSearch ? "999px" : "var(--md-sys-shape-corner-extra-small)";
+    const borderColor = focused ? "var(--md-sys-color-primary)" : "var(--md-sys-color-outline)";
+    const borderWidth = focused ? "3px" : "1px";
     const values = {
-      "background-color": focused ? "var(--md-sys-color-surface-container)" : "var(--md-sys-color-surface-container-low)",
-      border: focused ? `2px solid ${borderColor}` : `1.5px solid ${borderColor}`,
+      "background-color": "var(--md-sys-color-surface-container-highest)",
+      border: `${borderWidth} solid ${borderColor}`,
       "border-radius": radius,
       "box-shadow": "none",
       outline: "none",
-      "min-height": "40px"
+      "min-height": "42px"
     };
     for (const [k2, v2] of Object.entries(values)) {
       input.style.setProperty(k2, v2, "important");
+      rec.prios.set(k2, "important");
     }
     input.setAttribute("data-m3e4dsh-input", "true");
     if (rec && rec.wrap && rec.wrap.el) {
       rec.wrap.el.style.setProperty("border", "none", "important");
       rec.wrap.el.style.setProperty("box-shadow", "none", "important");
       rec.wrap.el.style.setProperty("background-color", "transparent", "important");
+      rec.wrap.prios.border = "important";
+      rec.wrap.prios["box-shadow"] = "important";
+      rec.wrap.prios["background-color"] = "important";
     }
   };
   const restoreInputStyles = (input, rec) => {
@@ -30049,11 +29343,17 @@ function installNativeEnhancer({ getSettings }) {
       if (v2 === null) input.style.removeProperty(k2);
       else input.style.setProperty(k2, v2, rec.prios.get(k2) || "");
     }
+    for (const k2 of INPUT_PROPS) {
+      if (!rec.orig.has(k2)) input.style.removeProperty(k2);
+    }
     input.removeAttribute("data-m3e4dsh-input");
     if (rec.wrap && rec.wrap.el) {
       for (const [k2, v2] of Object.entries(rec.wrap.orig)) {
         if (v2 === null || v2 === "") rec.wrap.el.style.removeProperty(k2);
         else rec.wrap.el.style.setProperty(k2, v2, rec.wrap.prios[k2] || "");
+      }
+      for (const k2 of ["border", "box-shadow", "background-color"]) {
+        if (!rec.wrap.orig[k2]) rec.wrap.el.style.removeProperty(k2);
       }
     }
   };
@@ -30094,7 +29394,7 @@ function installNativeEnhancer({ getSettings }) {
       if (btn.closest(".m3e4dsh-page") || switches.has(btn) || !btn.isConnected) continue;
       if (btn.closest("[data-composer-card]")) continue;
       const rect = btn.getBoundingClientRect();
-      if (rect.width === 0 && rect.height === 0) {
+      if (rect.width === 0 && rect.height === 0 && btn.offsetParent === null) {
         continue;
       }
       const slot = document.createElement("span");
@@ -30163,7 +29463,9 @@ function installNativeEnhancer({ getSettings }) {
       t5.style.display = "none";
       const slot = document.createElement("span");
       slot.className = "m3e4dsh-busy-slot";
-      slot.setAttribute("aria-hidden", "true");
+      const ariaLabel = t5.getAttribute("aria-label") || t5.getAttribute("title") || "";
+      if (ariaLabel) slot.setAttribute("aria-label", ariaLabel);
+      else slot.setAttribute("aria-hidden", "true");
       slot.style.width = `${size}px`;
       slot.style.height = `${size}px`;
       const ind = document.createElement("m3e-loading-indicator");
@@ -30350,23 +29652,6 @@ function installNativeEnhancer({ getSettings }) {
 }
 
 // src/text-updates.js
-var CACHED_FLOAT_EASE = null;
-function spatialSpringEasing() {
-  if (CACHED_FLOAT_EASE) return CACHED_FLOAT_EASE;
-  try {
-    CACHED_FLOAT_EASE = springEasing(0.58, 760, 480);
-  } catch {
-    CACHED_FLOAT_EASE = "cubic-bezier(0.34, 1.45, 0.64, 1)";
-  }
-  return CACHED_FLOAT_EASE;
-}
-function prefersReducedMotion3() {
-  try {
-    return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
-  } catch {
-    return false;
-  }
-}
 var SKIP_ANCESTOR = 'pre, .md-code-block, .m3e4dsh-page, [contenteditable="true"], code, .m3e4dsh-think';
 function isInViewport(el) {
   try {
@@ -30404,49 +29689,41 @@ function findCarrier(node) {
   }
   return null;
 }
+function isRowAppearance(el) {
+  return Boolean(el?.matches?.('[data-tool], [data-variant="think"] [data-disclosure-row], [data-disclosure-row]'));
+}
 function installTextUpdateAnimations({ getSettings }) {
   const lastText = /* @__PURE__ */ new WeakMap();
   const lastAnimAt = /* @__PURE__ */ new WeakMap();
   const dirty = /* @__PURE__ */ new Map();
+  const animatedRows = /* @__PURE__ */ new WeakSet();
+  const animatedBubbles = /* @__PURE__ */ new WeakSet();
   const lastBatchCountAt = { t: 0, count: 0 };
+  let stagger = 0;
   let scheduled = false;
   let disposed = false;
+  const nextStagger2 = () => {
+    const value = stagger;
+    stagger = (stagger + 1) % 200;
+    return value;
+  };
   const animateEl = (el, kind) => {
-    if (!isInViewport(el) || prefersReducedMotion3()) return;
+    if (!isInViewport(el) || prefersReducedMotion2()) return;
     const now = performance.now();
     const prevAt = lastAnimAt.get(el) || 0;
-    if (now - prevAt < 140) return;
+    if (now - prevAt < 220) return;
     lastAnimAt.set(el, now);
-    const quietGap = now - prevAt > 380;
-    if (typeof el.animate !== "function") return;
-    if (kind === "summary") {
-      el.animate(
-        [
-          { opacity: quietGap ? 0.25 : 0.55, filter: quietGap ? "blur(4px)" : "blur(2px)" },
-          { opacity: 1, filter: "blur(0px)" }
-        ],
-        { duration: quietGap ? 360 : 260, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards" }
-      );
-      return;
-    }
-    const y0 = kind === "tool-summary" ? quietGap ? "0.24em" : "0.14em" : quietGap ? "0.34em" : "0.16em";
-    const blur0 = quietGap ? "blur(5px)" : "blur(2.5px)";
-    const op0 = quietGap ? 0.2 : 0.55;
-    el.animate(
-      [
-        { transform: `translateY(${y0})` },
-        { transform: "translateY(0em)" }
-      ],
-      { duration: quietGap ? 520 : 420, easing: spatialSpringEasing() }
-    );
-    el.animate(
-      [{ opacity: op0 }, { opacity: 1 }],
-      { duration: 210, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards" }
-    );
-    el.animate(
-      [{ filter: blur0 }, { filter: "blur(0px)" }],
-      { duration: 290, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards" }
-    );
+    animateTextIn(el, { delay: Math.min(nextStagger2() * 14, 80) });
+  };
+  const animateRowIn = (el) => {
+    if (!el || animatedRows.has(el) || !isInViewport(el) || prefersReducedMotion2()) return;
+    animatedRows.add(el);
+    animateBlockIn(el, { delay: Math.min(nextStagger2() * 16, 80) });
+  };
+  const animateBubbleIn = (el) => {
+    if (!el || animatedBubbles.has(el) || !isInViewport(el) || prefersReducedMotion2()) return;
+    animatedBubbles.add(el);
+    animateBlockIn(el, { translate: "0.45em" });
   };
   const flush = () => {
     scheduled = false;
@@ -30491,6 +29768,21 @@ function installTextUpdateAnimations({ getSettings }) {
   const obs = new MutationObserver((muts) => {
     for (const m3 of muts) {
       if (m3.target && m3.target.closest && m3.target.closest(".m3e4dsh-page, .m3e4dsh-think")) continue;
+      const s4 = getSettings();
+      const motionOn = s4.enabled && s4.thinkAnim;
+      if (motionOn && m3.type === "childList") {
+        for (const n5 of m3.addedNodes) {
+          if (n5.nodeType !== 1) continue;
+          if (n5.matches?.("[data-message-bubble]")) animateBubbleIn(n5);
+          if (n5.querySelectorAll) {
+            for (const bubble of n5.querySelectorAll("[data-message-bubble]")) animateBubbleIn(bubble);
+          }
+          if (isRowAppearance(n5)) animateRowIn(n5);
+          if (n5.querySelectorAll) {
+            for (const row of n5.querySelectorAll("[data-disclosure-row], [data-tool]")) animateRowIn(row);
+          }
+        }
+      }
       const roots2 = [];
       if (m3.type === "characterData") roots2.push(m3.target);
       else if (m3.addedNodes) for (const n5 of m3.addedNodes) roots2.push(n5);
@@ -30539,6 +29831,15 @@ function installTextUpdateAnimations({ getSettings }) {
 var import_react3 = __toESM(require("react"), 1);
 var h4 = import_react3.default.createElement;
 var THEME_TAG = ["m3e", "theme"].join("-");
+function M3Icon({ name, size = 24, slot, filled, className, style }) {
+  return h4("m3e-icon", {
+    name,
+    ...filled ? { filled: "" } : {},
+    ...slot ? { slot } : {},
+    ...className ? { className } : {},
+    style: { "--m3e-icon-size": `${size}px`, ...style }
+  });
+}
 var MORPH_SETS = [
   ["sunny", "4-sided-cookie", "soft-burst", "flower", "puffy-diamond", "gem", "very-sunny", "burst"],
   ["heart", "bun", "puffy", "4-leaf-clover", "8-leaf-clover", "ghost-ish", "boom", "diamond"],
@@ -30582,7 +29883,7 @@ function SwitchListItem({ title, desc, icon, checked, onChange }) {
     "m3e-list-item",
     { class: "m3e4dsh-switch-li" },
     [
-      h4("span", { slot: "leading", key: "lead", className: "m3e4dsh-lead-icon" }, h4(MSIcon, { name: icon, size: 22 })),
+      h4("span", { slot: "leading", key: "lead", className: "m3e4dsh-lead-icon" }, h4(M3Icon, { name: icon, size: 22 })),
       h4("span", { key: "title", className: "m3e4dsh-li-headline" }, title),
       desc ? h4("span", { slot: "supporting-text", key: "desc", className: "m3e4dsh-li-desc", id: descId }, desc) : null,
       h4(M3eSwitch, { slot: "trailing", key: "sw", checked, onChange, label: title, describedBy: desc ? descId : void 0 })
@@ -30720,7 +30021,7 @@ function SeedCard({ settings, t: t5, onUpdate }) {
   );
   return h4("div", { className: "m3e4dsh-card" }, [
     h4("div", { className: "m3e4dsh-card-head", key: "head" }, [
-      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(MSIcon, { name: "palette", size: 22 })),
+      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(M3Icon, { name: "palette", size: 22 })),
       h4("div", { key: "txt" }, [
         h4("h3", { className: "m3e4dsh-label", key: "l" }, t5("seedLabel")),
         h4("div", { className: "m3e4dsh-desc", key: "d" }, t5("seedDesc"))
@@ -30743,11 +30044,7 @@ function SeedCard({ settings, t: t5, onUpdate }) {
             title: hex,
             onClick: () => onUpdate({ color: hex })
           },
-          active ? h4(
-            "svg",
-            { viewBox: "0 -960 960 960", width: 20, height: 20, fill: contrastInk(hex), "aria-hidden": "true", key: "c" },
-            h4("path", { d: msPath("check"), fill: contrastInk(hex) })
-          ) : null
+          active ? h4(M3Icon, { name: "check", size: 20, filled: true, key: "c", style: { color: contrastInk(hex) } }) : null
         );
       })
     ),
@@ -30785,7 +30082,7 @@ function SeedCard({ settings, t: t5, onUpdate }) {
           }
         },
         [
-          h4(MSIcon, { slot: "icon", name: "casino", size: 20, key: "i" }),
+          h4(M3Icon, { slot: "icon", name: "casino", size: 20, key: "i" }),
           h4("span", { key: "txt" }, t5("randomSeed"))
         ]
       )
@@ -30801,7 +30098,7 @@ function PaletteCard({ settings, isDark, t: t5, onUpdate }) {
   const options = (0, import_react3.useMemo)(() => PALETTE_VARIANTS.map((v2) => ({ value: v2.id, label: v2.label })), []);
   return h4("div", { className: "m3e4dsh-card" }, [
     h4("div", { className: "m3e4dsh-card-head", key: "head" }, [
-      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(MSIcon, { name: "style", size: 22 })),
+      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(M3Icon, { name: "style", size: 22 })),
       h4("div", { key: "txt" }, [
         h4("h3", { className: "m3e4dsh-label", key: "l" }, t5("paletteLabel")),
         h4("div", { className: "m3e4dsh-desc", key: "d" }, t5("paletteDesc"))
@@ -30829,11 +30126,11 @@ function PaletteCard({ settings, isDark, t: t5, onUpdate }) {
     ]),
     // Interactive Material Symbols preview rendered in the palette's tonal roles.
     h4("div", { className: "m3e4dsh-ms-strip", key: "ms-strip", "aria-hidden": "true" }, [
-      h4("span", { className: "m3e4dsh-ms-chip", key: "1", style: { background: cur.c.primary, color: cur.c.onPrimary } }, h4(MSIcon, { name: "auto_awesome", size: 20 })),
-      h4("span", { className: "m3e4dsh-ms-chip", key: "2", style: { background: cur.c.primaryContainer } }, h4(MSIcon, { name: "psychology", size: 20 })),
-      h4("span", { className: "m3e4dsh-ms-chip", key: "3" }, h4(MSIcon, { name: "widgets", size: 20 })),
-      h4("span", { className: "m3e4dsh-ms-chip", key: "4" }, h4(MSIcon, { name: "animation", size: 20 })),
-      h4("span", { className: "m3e4dsh-ms-chip", key: "5", style: { color: cur.c.tertiary } }, h4(MSIcon, { name: "stars", size: 20 }))
+      h4("span", { className: "m3e4dsh-ms-chip", key: "1", style: { background: cur.c.primary, color: cur.c.onPrimary } }, h4(M3Icon, { name: "auto_awesome", size: 20 })),
+      h4("span", { className: "m3e4dsh-ms-chip", key: "2", style: { background: cur.c.primaryContainer } }, h4(M3Icon, { name: "psychology", size: 20 })),
+      h4("span", { className: "m3e4dsh-ms-chip", key: "3" }, h4(M3Icon, { name: "widgets", size: 20 })),
+      h4("span", { className: "m3e4dsh-ms-chip", key: "4" }, h4(M3Icon, { name: "animation", size: 20 })),
+      h4("span", { className: "m3e4dsh-ms-chip", key: "5", style: { color: cur.c.tertiary } }, h4(M3Icon, { name: "stars", size: 20 }))
     ])
   ]);
 }
@@ -30858,7 +30155,7 @@ function PlaygroundCard({ settings, t: t5 }) {
   };
   return h4("div", { className: "m3e4dsh-card" }, [
     h4("div", { className: "m3e4dsh-card-head", key: "head" }, [
-      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(MSIcon, { name: "widgets", size: 22 })),
+      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(M3Icon, { name: "widgets", size: 22 })),
       h4("div", { key: "txt" }, [
         h4("h3", { className: "m3e4dsh-label", key: "l" }, t5("playgroundLabel")),
         h4("div", { className: "m3e4dsh-desc", key: "d" }, t5("playgroundDesc"))
@@ -30895,15 +30192,15 @@ function PlaygroundCard({ settings, t: t5 }) {
       h4("div", { className: "m3e4dsh-shape-caption", key: "caption" }, currentName(shapeIndex)),
       h4("div", { className: "m3e4dsh-actions", key: "actions" }, [
         h4("m3e-button", { key: "filled", variant: "filled", onClick: nextShape }, [
-          h4(MSIcon, { slot: "icon", name: "auto_awesome", size: 18, key: "i" }),
+          h4(M3Icon, { slot: "icon", name: "auto_awesome", size: 18, key: "i" }),
           t5("morphShape")
         ]),
         h4("m3e-button", { key: "tonal", variant: "tonal", onClick: () => setAutoMorph((a3) => !a3) }, [
-          h4(MSIcon, { slot: "icon", name: autoMorph ? "pause" : "play_arrow", size: 18, key: "i" }),
+          h4(M3Icon, { slot: "icon", name: autoMorph ? "pause" : "play_arrow", size: 18, key: "i" }),
           autoMorph ? t5("autoMorphOn") : t5("autoMorphOff")
         ]),
         h4("m3e-button", { key: "elev", variant: "elevated", onClick: nextSet }, [
-          h4(MSIcon, { slot: "icon", name: "category", size: 18, key: "i" }),
+          h4(M3Icon, { slot: "icon", name: "category", size: 18, key: "i" }),
           t5("sampleTonal")
         ]),
         h4(
@@ -30912,7 +30209,7 @@ function PlaygroundCard({ settings, t: t5 }) {
             nextShape();
             setPulse((p4) => p4 + 1);
           } },
-          h4(MSIcon, { name: "refresh", size: 20 })
+          h4(M3Icon, { name: "refresh", size: 20 })
         ),
         h4("span", { key: "cnt", className: "m3e4dsh-pulse-count", "aria-live": "off" }, pulse > 0 ? `${pulse}` : "")
       ])
@@ -30943,7 +30240,7 @@ function ThinkingPreviewCard({ settings, t: t5 }) {
   const isStreaming = running && settings.enabled && settings.thinkAnim;
   return h4("div", { className: "m3e4dsh-card", key: "think-preview" }, [
     h4("div", { className: "m3e4dsh-card-head", key: "head" }, [
-      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(MSIcon, { name: "psychology", size: 22 })),
+      h4("span", { className: "m3e4dsh-card-icon", key: "ico" }, h4(M3Icon, { name: "psychology", size: 22 })),
       h4("div", { key: "txt", style: { flex: 1 } }, [
         h4("h3", { className: "m3e4dsh-label", key: "l" }, t5("streamPreviewLabel")),
         h4("div", { className: "m3e4dsh-desc", key: "d" }, t5("streamPreviewDesc"))
@@ -30962,14 +30259,14 @@ function ThinkingPreviewCard({ settings, t: t5 }) {
     ]),
     h4("div", { className: "m3e4dsh-actions", key: "btn" }, [
       h4("m3e-button", { variant: "tonal", size: "small", onClick: replay, key: "replay" }, [
-        h4(MSIcon, { slot: "icon", name: "play_arrow", size: 18, key: "i" }),
+        h4(M3Icon, { slot: "icon", name: "play_arrow", size: 18, key: "i" }),
         t5("replayStream")
       ])
     ])
   ]);
 }
 function SectionIcon({ size = 18 }) {
-  return h4(MSIcon, { name: "palette", size });
+  return h4(M3Icon, { name: "palette", size });
 }
 function createSettingsPage({ subscribeSettings, getSettings, updateSettings, subscribeScheme, isDarkNow, t: t5 }) {
   return function M3eSettingsPage() {
@@ -31002,7 +30299,7 @@ function createSettingsPage({ subscribeSettings, getSettings, updateSettings, su
         h4("div", { className: "m3e4dsh-hero", key: "hero" }, [
           h4("div", { className: "m3e4dsh-hero-copy", key: "copy" }, [
             h4("div", { className: "m3e4dsh-hero-eyebrow", key: "eyebrow" }, [
-              h4(MSIcon, { name: "auto_awesome", size: 16, key: "i" }),
+              h4(M3Icon, { name: "auto_awesome", size: 16, key: "i" }),
               h4("span", { key: "t" }, "DSH × M3E")
             ]),
             h4("h2", { className: "m3e4dsh-hero-title", key: "title" }, t5("title")),
@@ -31120,7 +30417,7 @@ function createSettingsPage({ subscribeSettings, getSettings, updateSettings, su
             "m3e-button",
             { key: "reset", variant: "outlined", onClick: () => update({ ...DEFAULT_SETTINGS }) },
             [
-              h4(MSIcon, { slot: "icon", name: "refresh", size: 18, key: "i" }),
+              h4(M3Icon, { slot: "icon", name: "refresh", size: 18, key: "i" }),
               t5("resetLabel")
             ]
           )
@@ -31131,11 +30428,34 @@ function createSettingsPage({ subscribeSettings, getSettings, updateSettings, su
   };
 }
 
+// src/icons.js
+var ICONS = {
+  check: "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",
+  refresh: "M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",
+  shuffle: "M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z",
+  palette: "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"
+};
+function registerM3eIcons() {
+  const viewBox = "0 -960 960 960";
+  const entries = [...Object.entries(ICONS), ...Object.entries(MS_PATHS)];
+  for (const [name, path] of entries) {
+    const info = { outlined: { viewBox, path }, filled: { viewBox, path } };
+    registerIcon(name, "outlined", info);
+    registerIcon(name, "rounded", info);
+  }
+}
+var NAV_ICON_PATH = ICONS.palette;
+
 // src/client.js
 var inject = ["theme", "slots", "locale"];
 var SECTION_ID = "m3e4dsh";
 function apply(ctx) {
   ctx.effect(() => ctx.locale.register(NS, DICTS), "m3e4dsh: locale dictionaries");
+  try {
+    registerM3eIcons();
+  } catch (err) {
+    console.warn("[m3e4dsh] icon registration error", err);
+  }
   let current = loadSettings();
   const settingsListeners = /* @__PURE__ */ new Set();
   const schemeListeners = /* @__PURE__ */ new Set();
