@@ -461,6 +461,47 @@ export const COMPONENT_PAGE_CSS = `
   min-width: 14px;
 }
 
+/* Release highlights shown in the playground card */
+.m3e4dsh-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: color-mix(in srgb, var(--md-sys-color-secondary-container) 18%, var(--dsw-alias-bg-base));
+  border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
+}
+.m3e4dsh-highlights-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary));
+}
+.m3e4dsh-highlights-head m3e-icon { color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary)); }
+.m3e4dsh-highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m3e4dsh-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-secondary);
+}
+.m3e4dsh-highlight-icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary));
+}
+
 /* Quick palette menu in composer */
 .m3e4dsh-quick-menu { display: inline-flex; align-items: center; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
 .m3e4dsh-quick-btn { font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }

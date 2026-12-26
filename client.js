@@ -27593,13 +27593,14 @@ ${settings.squircle ? `
   color: var(--md-sys-color-on-secondary-container) !important;
 }
 
-/* ── User message bubble: primary container, expressive asymmetric corners ─ */
+/* ── User message bubble: primary container, expressive asymmetric corners ─
+   Only the bottom-right (tail) corner is sharp; the other three stay rounded. */
 body [data-message-bubble] {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
   border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large)
-    var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
-  border-end-end-radius: var(--md-sys-shape-corner-medium);
+    var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-large);
+  border-end-end-radius: var(--md-sys-shape-corner-extra-small);
   padding: 12px 18px;
   box-shadow: none;
 }
@@ -28400,6 +28401,47 @@ var COMPONENT_PAGE_CSS = `
   min-width: 14px;
 }
 
+/* Release highlights shown in the playground card */
+.m3e4dsh-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: color-mix(in srgb, var(--md-sys-color-secondary-container) 18%, var(--dsw-alias-bg-base));
+  border: 1px solid var(--md-sys-color-outline-variant, var(--dsw-alias-border-l2));
+}
+.m3e4dsh-highlights-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary));
+}
+.m3e4dsh-highlights-head m3e-icon { color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary)); }
+.m3e4dsh-highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m3e4dsh-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: var(--md-sys-typescale-body-small-font-weight, 400)
+    var(--md-sys-typescale-body-small-font-size, 12px)
+    / var(--md-sys-typescale-body-small-line-height, 16px)
+    var(--dsw-font-family);
+  color: var(--dsw-alias-label-secondary);
+}
+.m3e4dsh-highlight-icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--md-sys-color-primary, var(--dsw-alias-brand-primary));
+}
+
 /* Quick palette menu in composer */
 .m3e4dsh-quick-menu { display: inline-flex; align-items: center; font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
 .m3e4dsh-quick-btn { font-family: 'Google Sans Flex', 'Noto Sans SC', sans-serif; }
@@ -28510,6 +28552,13 @@ var en = {
   shapeMorphDesc: "Show Material 3 Expressive shape-morphing loading indicators on busy spinners and thinking headers.",
   playgroundLabel: "Shape & spring playground",
   playgroundDesc: "Tap any shape or press a button to spring-morph between Material shapes. Toggle auto-morph to watch continuously.",
+  highlightsLabel: "This release",
+  highlightsDesc: "Key Material 3 Expressive refinements applied in this version.",
+  hlMotion: "Unified spring physics: spatial springs for movement, effects springs for color, shared across thinking, tool rows and bubbles.",
+  hlShape: "Corner-radius scale aligned to M3 (4 / 8 / 12 / 16 / 28); menu, tooltip and dialog geometry follow the spec.",
+  hlFocus: "Strong focus now drives the real M3E focus ring across every m3e-* component.",
+  hlIcon: "Material Symbols rendered through <m3e-icon> with full FILL / wght / GRAD / opsz axes.",
+  hlBubble: "User bubbles keep a single sharp tail corner; thinking and command rows share one spacing rhythm.",
   morphShape: "Morph shapes",
   sampleFilled: "Auto-morph",
   sampleTonal: "Shape set",
@@ -28559,6 +28608,13 @@ var zh = {
   shapeMorphDesc: "在忙碌旋转图标与思考标题处显示 Material 3 Expressive 形状变换加载器。",
   playgroundLabel: "形状与弹簧游乐场",
   playgroundDesc: "点击任意形状或按钮即可弹性形变；打开「自动形变」可持续欣赏 M3E 形状变换。",
+  highlightsLabel: "本次更新",
+  highlightsDesc: "本版本落实的 Material 3 Expressive 关键改进。",
+  hlMotion: "统一弹簧物理：位移用空间弹簧、颜色用效果弹簧，思考、工具行与气泡共享同一套动效。",
+  hlShape: "圆角阶梯对齐 M3（4 / 8 / 12 / 16 / 28），菜单、工具提示与对话框几何遵循规范。",
+  hlFocus: "「加粗焦点环」现在真正驱动所有 m3e-* 组件的 M3E 焦点环。",
+  hlIcon: "Material Symbols 改用 <m3e-icon> 渲染，完整支持 FILL / wght / GRAD / opsz 轴。",
+  hlBubble: "用户气泡仅保留一个尖锐的尾巴角；思考行与命令行共享统一行距节奏。",
   morphShape: "立即变换",
   sampleFilled: "自动形变",
   sampleTonal: "换一组",
@@ -28943,7 +28999,8 @@ var MS_PATHS = Object.freeze({
   "login": "M520 -120Q503 -120 492 -132Q480 -143 480 -160Q480 -177 492 -189Q503 -200 520 -200L760 -200Q760 -200 760 -200Q760 -200 760 -200L760 -760Q760 -760 760 -760Q760 -760 760 -760L520 -760Q503 -760 492 -772Q480 -783 480 -800Q480 -817 492 -829Q503 -840 520 -840L760 -840Q793 -840 817 -817Q840 -793 840 -760L840 -200Q840 -167 817 -144Q793 -120 760 -120ZM447 -440L160 -440Q143 -440 132 -452Q120 -463 120 -480Q120 -497 132 -509Q143 -520 160 -520L447 -520L372 -595Q361 -606 361 -622Q361 -638 372 -650Q383 -662 400 -663Q417 -663 429 -651L572 -508Q584 -496 584 -480Q584 -464 572 -452L429 -309Q417 -297 401 -298Q384 -298 372 -310Q361 -322 362 -339Q362 -355 373 -366Z",
   "logout": "M200 -120Q167 -120 144 -144Q120 -167 120 -200L120 -760Q120 -793 144 -817Q167 -840 200 -840L440 -840Q457 -840 469 -829Q480 -817 480 -800Q480 -783 469 -772Q457 -760 440 -760L200 -760Q200 -760 200 -760Q200 -760 200 -760L200 -200Q200 -200 200 -200Q200 -200 200 -200L440 -200Q457 -200 469 -189Q480 -177 480 -160Q480 -143 469 -132Q457 -120 440 -120ZM687 -440L400 -440Q383 -440 372 -452Q360 -463 360 -480Q360 -497 372 -509Q383 -520 400 -520L687 -520L612 -595Q601 -606 601 -622Q601 -638 612 -650Q623 -662 640 -663Q657 -663 669 -651L812 -508Q824 -496 824 -480Q824 -464 812 -452L669 -309Q657 -297 641 -298Q624 -298 612 -310Q601 -322 602 -339Q602 -355 613 -366Z",
   "star": "M354 -287L480 -363L606 -286L573 -430L684 -526L538 -539L480 -675L422 -540L276 -527L387 -430ZM480 -269L314 -169Q303 -162 291 -163Q279 -164 270 -171Q261 -178 256 -189Q251 -199 254 -212L298 -401L151 -528Q141 -537 139 -549Q136 -560 140 -571Q144 -582 152 -589Q160 -596 174 -598L368 -615L443 -793Q448 -805 459 -811Q469 -817 480 -817Q491 -817 502 -811Q512 -805 517 -793L592 -615L786 -598Q800 -596 808 -589Q816 -582 820 -571Q824 -560 822 -549Q819 -537 809 -528L662 -401L706 -212Q709 -199 704 -189Q699 -178 690 -171Q681 -164 669 -163Q657 -162 646 -169ZM480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470L480 -470Z",
-  "help": "M478 -240Q478 -240 489 -240Q499 -240 514 -255Q528 -269 528 -290Q528 -311 514 -326Q499 -340 478 -340Q457 -340 443 -326Q428 -311 428 -290Q428 -269 443 -255Q457 -240 478 -240ZM480 -80Q397 -80 324 -112Q251 -143 197 -197Q143 -251 112 -324Q80 -397 80 -480Q80 -563 112 -636Q143 -709 197 -763Q251 -817 324 -849Q397 -880 480 -880Q563 -880 636 -849Q709 -817 763 -763Q817 -709 849 -636Q880 -563 880 -480Q880 -397 849 -324Q817 -251 763 -197Q709 -143 636 -112Q563 -80 480 -80ZM480 -160Q614 -160 707 -253Q800 -346 800 -480Q800 -614 707 -707Q614 -800 480 -800Q346 -800 253 -707Q160 -614 160 -480Q160 -346 253 -253Q346 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480ZM484 -652Q509 -652 528 -636Q546 -620 546 -596Q546 -574 533 -557Q519 -540 502 -525Q479 -505 462 -481Q444 -457 444 -427Q444 -413 455 -404Q465 -394 479 -394Q494 -394 505 -404Q515 -414 518 -429Q522 -450 536 -467Q550 -483 566 -498Q589 -520 606 -546Q622 -572 622 -604Q622 -655 581 -688Q539 -720 484 -720Q446 -720 412 -704Q377 -688 359 -655Q352 -643 355 -630Q357 -616 368 -609Q382 -601 397 -604Q412 -607 422 -621Q433 -636 450 -644Q466 -652 484 -652Z"
+  "help": "M478 -240Q478 -240 489 -240Q499 -240 514 -255Q528 -269 528 -290Q528 -311 514 -326Q499 -340 478 -340Q457 -340 443 -326Q428 -311 428 -290Q428 -269 443 -255Q457 -240 478 -240ZM480 -80Q397 -80 324 -112Q251 -143 197 -197Q143 -251 112 -324Q80 -397 80 -480Q80 -563 112 -636Q143 -709 197 -763Q251 -817 324 -849Q397 -880 480 -880Q563 -880 636 -849Q709 -817 763 -763Q817 -709 849 -636Q880 -563 880 -480Q880 -397 849 -324Q817 -251 763 -197Q709 -143 636 -112Q563 -80 480 -80ZM480 -160Q614 -160 707 -253Q800 -346 800 -480Q800 -614 707 -707Q614 -800 480 -800Q346 -800 253 -707Q160 -614 160 -480Q160 -346 253 -253Q346 -160 480 -160ZM480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480Q480 -480 480 -480ZM484 -652Q509 -652 528 -636Q546 -620 546 -596Q546 -574 533 -557Q519 -540 502 -525Q479 -505 462 -481Q444 -457 444 -427Q444 -413 455 -404Q465 -394 479 -394Q494 -394 505 -404Q515 -414 518 -429Q522 -450 536 -467Q550 -483 566 -498Q589 -520 606 -546Q622 -572 622 -604Q622 -655 581 -688Q539 -720 484 -720Q446 -720 412 -704Q377 -688 359 -655Q352 -643 355 -630Q357 -616 368 -609Q382 -601 397 -604Q412 -607 422 -621Q433 -636 450 -644Q466 -652 484 -652Z",
+  "chat": "M240 -240L148 -148Q129 -129 105 -140Q80 -150 80 -177L80 -800Q80 -833 104 -857Q127 -880 160 -880L800 -880Q833 -880 857 -857Q880 -833 880 -800L880 -320Q880 -287 857 -264Q833 -240 800 -240ZM206 -320L800 -320Q800 -320 800 -320Q800 -320 800 -320L800 -800Q800 -800 800 -800Q800 -800 800 -800L160 -800Q160 -800 160 -800Q160 -800 160 -800L160 -275ZM160 -320L160 -320L160 -800Q160 -800 160 -800Q160 -800 160 -800L160 -800Q160 -800 160 -800Q160 -800 160 -800L160 -320Q160 -320 160 -320Q160 -320 160 -320ZM280 -400L520 -400Q537 -400 549 -412Q560 -423 560 -440Q560 -457 549 -469Q537 -480 520 -480L280 -480Q263 -480 252 -469Q240 -457 240 -440Q240 -423 252 -412Q263 -400 280 -400ZM280 -520L680 -520Q697 -520 709 -532Q720 -543 720 -560Q720 -577 709 -589Q697 -600 680 -600L280 -600Q263 -600 252 -589Q240 -577 240 -560Q240 -543 252 -532Q263 -520 280 -520ZM280 -640L680 -640Q697 -640 709 -652Q720 -663 720 -680Q720 -697 709 -709Q697 -720 680 -720L280 -720Q263 -720 252 -709Q240 -697 240 -680Q240 -663 252 -652Q263 -640 280 -640Z"
 });
 
 // src/material-icons.js
@@ -29845,6 +29902,13 @@ var MORPH_SETS = [
   ["heart", "bun", "puffy", "4-leaf-clover", "8-leaf-clover", "ghost-ish", "boom", "diamond"],
   ["pentagon", "arch", "fan", "slanted", "semicircle", "pixel-circle", "pill", "circle"]
 ];
+var HIGHLIGHTS = [
+  { icon: "auto_awesome", key: "hlMotion" },
+  { icon: "style", key: "hlShape" },
+  { icon: "tune", key: "hlFocus" },
+  { icon: "widgets", key: "hlIcon" },
+  { icon: "chat", key: "hlBubble" }
+];
 function M3eSwitch({ checked, onChange, label, describedBy, slot, className }) {
   const ref = (0, import_react3.useRef)(null);
   const changeRef = (0, import_react3.useRef)(onChange);
@@ -30213,6 +30277,23 @@ function PlaygroundCard({ settings, t: t5 }) {
         ),
         h4("span", { key: "cnt", className: "m3e4dsh-pulse-count", "aria-live": "off" }, pulse > 0 ? `${pulse}` : "")
       ])
+    ]),
+    h4("div", { className: "m3e4dsh-highlights", key: "highlights" }, [
+      h4("div", { className: "m3e4dsh-highlights-head", key: "head" }, [
+        h4(M3Icon, { name: "check_circle", size: 18, key: "i" }),
+        h4("h4", { className: "m3e4dsh-group-label", key: "t" }, t5("highlightsLabel"))
+      ]),
+      h4(
+        "ul",
+        { className: "m3e4dsh-highlights-list", key: "list" },
+        HIGHLIGHTS.map(
+          (item) => h4("li", { key: item.key, className: "m3e4dsh-highlight-item" }, [
+            h4(M3Icon, { name: item.icon, size: 18, key: "i", className: "m3e4dsh-highlight-icon" }),
+            h4("span", { key: "t" }, t5(item.key))
+          ])
+        )
+      ),
+      h4("div", { className: "m3e4dsh-desc", key: "d" }, t5("highlightsDesc"))
     ])
   ]);
 }

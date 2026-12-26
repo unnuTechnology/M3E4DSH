@@ -147,13 +147,14 @@ ${settings.squircle ? `
   color: var(--md-sys-color-on-secondary-container) !important;
 }
 
-/* ── User message bubble: primary container, expressive asymmetric corners ─ */
+/* ── User message bubble: primary container, expressive asymmetric corners ─
+   Only the bottom-right (tail) corner is sharp; the other three stay rounded. */
 body [data-message-bubble] {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
   border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large)
-    var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
-  border-end-end-radius: var(--md-sys-shape-corner-medium);
+    var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-large);
+  border-end-end-radius: var(--md-sys-shape-corner-extra-small);
   padding: 12px 18px;
   box-shadow: none;
 }

@@ -32,6 +32,15 @@ const MORPH_SETS = [
   ['pentagon', 'arch', 'fan', 'slanted', 'semicircle', 'pixel-circle', 'pill', 'circle'],
 ]
 
+/** Key Material 3 Expressive refinements surfaced in the playground card. */
+const HIGHLIGHTS = [
+  { icon: 'auto_awesome', key: 'hlMotion' },
+  { icon: 'style', key: 'hlShape' },
+  { icon: 'tune', key: 'hlFocus' },
+  { icon: 'widgets', key: 'hlIcon' },
+  { icon: 'chat', key: 'hlBubble' },
+]
+
 /** React 18 sets attributes on custom elements, which breaks Lit boolean
  * properties (`checked="false"` is still true). Sync `.checked` as a property. */
 function M3eSwitch({ checked, onChange, label, describedBy, slot, className }) {
@@ -434,9 +443,23 @@ function PlaygroundCard({ settings, t }) {
         h('span', { key: 'cnt', className: 'm3e4dsh-pulse-count', 'aria-live': 'off' }, pulse > 0 ? `${pulse}` : ''),
       ]),
     ]),
+    h('div', { className: 'm3e4dsh-highlights', key: 'highlights' }, [
+      h('div', { className: 'm3e4dsh-highlights-head', key: 'head' }, [
+        h(M3Icon, { name: 'check_circle', size: 18, key: 'i' }),
+        h('h4', { className: 'm3e4dsh-group-label', key: 't' }, t('highlightsLabel')),
+      ]),
+      h('ul', { className: 'm3e4dsh-highlights-list', key: 'list' },
+        HIGHLIGHTS.map((item) =>
+          h('li', { key: item.key, className: 'm3e4dsh-highlight-item' }, [
+            h(M3Icon, { name: item.icon, size: 18, key: 'i', className: 'm3e4dsh-highlight-icon' }),
+            h('span', { key: 't' }, t(item.key)),
+          ]),
+        ),
+      ),
+      h('div', { className: 'm3e4dsh-desc', key: 'd' }, t('highlightsDesc')),
+    ]),
   ])
 }
-
 
 function ThinkingPreviewCard({ settings, t }) {
   const sample = 'Using Material 3 Expressive spring physics, each new character rises gently while its blur dissolves and opacity blooms into focus.'
