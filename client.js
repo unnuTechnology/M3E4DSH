@@ -28293,7 +28293,7 @@ ${settings.squircle ? `
 }
 
 /* ── Menus & popups: opaque tonal containers, M3 item geometry ───────────── */
-[data-menu-material], :has(> [data-menu-material]) {
+[role="menu"] {
   background-color: var(--md-sys-color-surface-container);
   --dsw-menu-surface-fill: var(--md-sys-color-surface-container);
   --dsw-menu-backdrop-filter: none;
@@ -28305,11 +28305,11 @@ ${settings.squircle ? `
   border-color: transparent;
   padding: 4px !important;
 }
-[role="menu"], [role="listbox"] {
+[role="listbox"] {
   background-color: var(--md-sys-color-surface-container);
   border-radius: var(--md-sys-shape-corner-large);
   box-shadow: var(--md-sys-elevation-level3);
-  padding: 4px;
+  padding: 4px !important;
 }
 [role="menu"] [role="menuitem"],
 [role="menu"] [role="menuitemradio"],
@@ -28391,51 +28391,50 @@ body [data-message-bubble] {
 body [data-message-bubble] a { color: var(--md-sys-color-primary); }
 
 /* ── Composer: tonal filled container, floating elevation on focus ───────── */
+/* Composer: keep host native geometry & row alignment; apply M3E color, pill radius and surface elevation only. */
 body [data-composer-card] {
   background-color: var(--md-sys-color-surface-container);
   border-radius: 28px;
   box-shadow: var(--md-sys-elevation-level1);
-  transition: background-color 250ms var(--m3e4dsh-ease-default-effects),
-              box-shadow 300ms var(--m3e4dsh-ease-default-spatial),
-              border-radius 350ms var(--m3e4dsh-ease-default-spatial);
+  transition: background-color 250ms var(--m3e4dsh-ease-default-effects), box-shadow 300ms ease;
 }
 body [data-composer-card]:focus-within {
   background-color: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-level3);
 }
-body [data-composer-card] [class*="_select"] {
-  border-radius: 999px;
-  min-height: 32px;
-  transition: background-color 150ms var(--m3e4dsh-ease-fast-effects);
+body [data-composer-card] button[class*="_trigger"],
+body [data-composer-card] button[class*="_select"] {
+  border-radius: 999px !important;
+  transition: background-color 150ms ease !important;
 }
-body [data-composer-card] [class*="_select"]:hover:not(:disabled) {
+body [data-composer-card] button[class*="_trigger"]:hover:not(:disabled),
+body [data-composer-card] button[class*="_select"]:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 70%, transparent);
+}
+body [data-composer-card] button[class*="_add"] {
+  border-radius: 999px !important;
+  transition: background-color 150ms ease !important;
+}
+body [data-composer-card] button[class*="_add"]:hover:not(:disabled) {
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
-body [data-composer-card] [class*="_add"] {
-  width: 32px;
-  height: 32px;
-  background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
-  transition: transform 350ms var(--m3e4dsh-ease-fast-spatial), background-color 150ms var(--m3e4dsh-ease-fast-effects);
-}
-body [data-composer-card] [class*="_primary"] {
-  transform: translateY(-2px);
-  width: 36px;
-  height: 36px;
+body [data-composer-card] button[class*="_primary"] {
   background-color: var(--md-sys-color-primary) !important;
   color: var(--md-sys-color-on-primary) !important;
-  transition: transform 350ms var(--m3e4dsh-ease-fast-spatial),
-              border-radius 350ms var(--m3e4dsh-ease-default-spatial),
-              background-color 150ms var(--m3e4dsh-ease-fast-effects),
-              opacity 150ms var(--m3e4dsh-ease-fast-effects);
+  border-radius: 999px !important;
+  transform: translateY(-2px) !important;
+  transition: background-color 150ms ease, transform 300ms var(--m3e4dsh-ease-fast-spatial) !important;
 }
-body [data-composer-card] [class*="_primary"]:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--md-sys-color-primary) 90%, var(--md-sys-color-on-primary)) !important;
+body [data-composer-card] button[class*="_primary"]:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary) 8%) !important;
 }
-body [data-composer-card] [class*="_primary"]:active:not(:disabled) {
-  transform: translateY(-2px) scale(0.92);
-  border-radius: 14px;
+body [data-composer-card] button:active:not(:disabled):not([class*="_primary"]) {
+  transform: none !important;
+}
+body [data-composer-card] button[class*="_primary"]:active:not(:disabled) {
+  transform: translateY(-2px) scale(0.94) !important;
+  border-radius: 999px !important;
 }
 
 /* ── Code blocks & cards: M3 surface container + squircle ────────────────── */
@@ -28825,18 +28824,7 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 }
 
 /* ── Menus & dropdowns: m3e-menu surface geometry + spring open ─────────── */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes m3e4dsh-menu-pop {
-    from { opacity: 0; transform: scale(0.9) translateY(-6px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  [data-menu-material], [role="menu"], [data-context-menu] [role="menu"] {
-    transform-origin: top left;
-    animation: m3e4dsh-menu-pop 380ms var(--m3e4dsh-ease-default-spatial) backwards;
-  }
-}
-[data-menu-material],
-[data-menu-material][role="menu"] {
+[role="menu"] {
   padding: 4px !important;
   border-radius: var(--md-sys-shape-corner-large) !important;
   box-shadow: var(--md-sys-elevation-level3) !important;
@@ -29177,9 +29165,16 @@ div[data-m3e4dsh-seg][data-m3e4dsh-seg] [class*="_divider"] { display: none !imp
   border-color: var(--md-sys-color-outline-variant) !important;
   border-radius: 16px !important;
 }
+body [data-composer-card] button [class*="_triggerIcon"],
+body [data-composer-card] button [class*="_chevron"] {
+  min-height: 0 !important;
+}
 @media (max-width: 767px) {
-  [data-composer-card] [class*="_trigger"],
-  [data-composer-card] [class*="_select"] { min-height: 36px !important; }
+  body [data-composer-card] button[class*="_trigger"],
+  body [data-composer-card] button[class*="_select"] {
+    min-height: 32px !important;
+    align-items: center !important;
+  }
 }
 
 `;

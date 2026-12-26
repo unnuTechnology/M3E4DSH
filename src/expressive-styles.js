@@ -131,18 +131,7 @@ svg[data-dsh-icon-sprite] symbol { fill: currentColor; }
 }
 
 /* ── Menus & dropdowns: m3e-menu surface geometry + spring open ─────────── */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes m3e4dsh-menu-pop {
-    from { opacity: 0; transform: scale(0.9) translateY(-6px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  [data-menu-material], [role="menu"], [data-context-menu] [role="menu"] {
-    transform-origin: top left;
-    animation: m3e4dsh-menu-pop 380ms var(--m3e4dsh-ease-default-spatial) backwards;
-  }
-}
-[data-menu-material],
-[data-menu-material][role="menu"] {
+[role="menu"] {
   padding: 4px !important;
   border-radius: var(--md-sys-shape-corner-large) !important;
   box-shadow: var(--md-sys-elevation-level3) !important;
@@ -484,9 +473,16 @@ div[data-m3e4dsh-seg][data-m3e4dsh-seg] [class*="_divider"] { display: none !imp
   border-color: var(--md-sys-color-outline-variant) !important;
   border-radius: 16px !important;
 }
+body [data-composer-card] button [class*="_triggerIcon"],
+body [data-composer-card] button [class*="_chevron"] {
+  min-height: 0 !important;
+}
 @media (max-width: 767px) {
-  [data-composer-card] [class*="_trigger"],
-  [data-composer-card] [class*="_select"] { min-height: 36px !important; }
+  body [data-composer-card] button[class*="_trigger"],
+  body [data-composer-card] button[class*="_select"] {
+    min-height: 32px !important;
+    align-items: center !important;
+  }
 }
 
 `
