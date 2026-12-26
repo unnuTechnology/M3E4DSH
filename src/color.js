@@ -13,15 +13,15 @@ export const THEME_LAYER_SOURCE = 'dsh-m3e4dsh'
 export const STORAGE_KEY = 'dsh-m3e4dsh.settings.v1'
 
 export const PALETTE_VARIANTS = [
-  { id: 'tonal-spot', variant: 2, label: 'Tonal Spot' },
-  { id: 'vibrant', variant: 3, label: 'Vibrant' },
-  { id: 'expressive', variant: 4, label: 'Expressive' },
-  { id: 'fidelity', variant: 5, label: 'Fidelity' },
-  { id: 'content', variant: 6, label: 'Content' },
-  { id: 'rainbow', variant: 7, label: 'Rainbow' },
-  { id: 'fruit-salad', variant: 8, label: 'Fruit Salad' },
-  { id: 'neutral', variant: 1, label: 'Neutral' },
-  { id: 'monochrome', variant: 0, label: 'Monochrome' },
+  { id: 'tonal-spot', variant: 2, label: 'Tonal Spot', spec2025: true },
+  { id: 'vibrant', variant: 3, label: 'Vibrant', spec2025: true },
+  { id: 'expressive', variant: 4, label: 'Expressive', spec2025: true },
+  { id: 'fidelity', variant: 5, label: 'Fidelity', spec2025: false },
+  { id: 'content', variant: 6, label: 'Content', spec2025: false },
+  { id: 'rainbow', variant: 7, label: 'Rainbow', spec2025: false },
+  { id: 'fruit-salad', variant: 8, label: 'Fruit Salad', spec2025: false },
+  { id: 'neutral', variant: 1, label: 'Neutral', spec2025: true },
+  { id: 'monochrome', variant: 0, label: 'Monochrome', spec2025: false },
 ]
 
 export const CONTRAST_LEVELS = [
@@ -176,29 +176,20 @@ function supportsLinearEasing() {
   }
 }
 
+/**
+ * Emit the composite Material 3 Expressive spring tokens
+ * (`--md-sys-motion-spring-<name>: <duration>ms <easing>`). Stylesheets consume
+ * these whole so a spring's easing is never paired with an arbitrary duration.
+ */
 export function buildSpringTokens(motion, linearSupported = supportsLinearEasing()) {
   const params = SPRING_PARAMS[motion] ?? SPRING_PARAMS.expressive
   const fallback = SPRING_CUBIC_FALLBACK[motion] ?? SPRING_CUBIC_FALLBACK.expressive
   const tokens = {}
-  const helpers = {
-    '--m3e4dsh-ease-fast-spatial': 'fast-spatial',
-    '--m3e4dsh-ease-default-spatial': 'default-spatial',
-    '--m3e4dsh-ease-slow-spatial': 'slow-spatial',
-    '--m3e4dsh-ease-fast-effects': 'fast-effects',
-    '--m3e4dsh-ease-default-effects': 'default-effects',
-    '--m3e4dsh-ease-slow-effects': 'slow-effects',
-  }
   for (const [name, { damping, stiffness, duration }] of Object.entries(params)) {
     const ease = linearSupported
       ? springEasing(damping, stiffness, duration)
       : fallback[name]
     tokens[`--md-sys-motion-spring-${name}`] = both(`${duration}ms ${ease}`)
-  }
-  for (const [cssVar, springName] of Object.entries(helpers)) {
-    const { damping, stiffness, duration } = params[springName]
-    const ease = linearSupported ? springEasing(damping, stiffness, duration) : fallback[springName]
-    tokens[cssVar] = both(ease)
-    tokens[`${cssVar.replace('--m3e4dsh-ease-', '--m3e4dsh-dur-')}`] = both(`${duration}ms`)
   }
   return tokens
 }
@@ -281,30 +272,46 @@ function buildRolesPairs(settings) {
   for (const name of Object.keys(light)) {
     out[`--md-sys-color-${name}`] = pair(light[name], dark[name])
   }
-  // Additional M3 state / semantic roles derived from scheme tokens.
-  out['--md-sys-color-state-hover'] = pair(withAlpha(light['on-surface'], 0.08 * 255), withAlpha(dark['on-surface'], 0.08 * 255))
-  out['--md-sys-color-state-active'] = pair(withAlpha(light['on-surface'], 0.10 * 255), withAlpha(dark['on-surface'], 0.10 * 255))
-  out['--md-sys-color-state-hover-accent'] = pair(withAlpha(light.primary, 0.08 * 255), withAlpha(dark.primary, 0.08 * 255))
-  out['--md-sys-color-scrim-soft'] = pair(withAlpha(light.scrim, 0.2 * 255), withAlpha(dark.scrim, 0.3 * 255))
-  out['--md-sys-color-scrim-strong'] = pair(withAlpha(light.scrim, 0.5 * 255), withAlpha(dark.scrim, 0.6 * 255))
-  out['--md-sys-color-scrim-half'] = pair(withAlpha(light.scrim, 0.32 * 255), withAlpha(dark.scrim, 0.5 * 255))
-  out['--md-sys-color-border-faint'] = pair(withAlpha(light['outline-variant'], 0.45 * 255), withAlpha(dark['outline-variant'], 0.4 * 255))
-  out['--md-sys-color-border-soft'] = pair(withAlpha(light.outline, 0.24 * 255), withAlpha(dark.outline, 0.24 * 255))
-  out['--md-sys-color-primary-hover'] = pair(light.primary, dark.primary)
+  // State layers: M3 defines these as opacity applied to a role color, so express
+  // them as color-mix with the standard 8%/10% opacity rather than a flat color.
+  out['--md-sys-color-state-hover'] = pair(
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent)`,
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent)`,
+  )
+  out['--md-sys-color-state-active'] = pair(
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent)`,
+    `color-mix(in srgb, var(--md-sys-color-on-surface) 14%, transparent)`,
+  )
+  out['--md-sys-color-state-hover-accent'] = pair(
+    `color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent)`,
+    `color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent)`,
+  )
+  // Invented scrim/border helpers live in the plugin namespace, not the M3 role set.
+  out['--m3e4dsh-scrim-soft'] = pair(withAlpha(light.scrim, 0.2 * 255), withAlpha(dark.scrim, 0.3 * 255))
+  out['--m3e4dsh-scrim-strong'] = pair(withAlpha(light.scrim, 0.5 * 255), withAlpha(dark.scrim, 0.6 * 255))
+  out['--m3e4dsh-scrim-half'] = pair(withAlpha(light.scrim, 0.32 * 255), withAlpha(dark.scrim, 0.5 * 255))
+  out['--m3e4dsh-border-faint'] = pair(withAlpha(light['outline-variant'], 0.45 * 255), withAlpha(dark['outline-variant'], 0.4 * 255))
+  out['--m3e4dsh-border-soft'] = pair(withAlpha(light.outline, 0.24 * 255), withAlpha(dark.outline, 0.24 * 255))
+  out['--m3e4dsh-primary-hover'] = pair(light.primary, dark.primary)
   return { out, light, dark }
 }
 
 const r = (name) => both(`var(--md-sys-color-${name})`)
+const rm = (name) => both(`var(--m3e4dsh-${name})`)
 
 export function buildOverrideTokens(settings) {
   const { out: tokens, light, dark } = buildRolesPairs(settings)
 
-  // Status and diff semantic aliases map onto tonal families.
+  // Status and diff semantic aliases map onto tonal families. These are
+  // plugin-owned semantics (success/warn are not M3 roles), so they live in the
+  // --m3e4dsh-* namespace rather than the --md-sys-color-* role set.
   const semantic = {
     '--m3e4dsh-success': pair(light.success, dark.success),
     '--m3e4dsh-success-soft': pair(light['success-container'], dark['success-container']),
     '--m3e4dsh-warn': pair(light['warn'], dark['warn']),
     '--m3e4dsh-warn-soft': pair(light['warn-container'], dark['warn-container']),
+    '--m3e4dsh-warn-label': pair(light['warn-label'], dark['warn-label']),
+    '--m3e4dsh-code-string': pair(light['code-string'], dark['code-string']),
   }
   Object.assign(tokens, semantic)
 
@@ -318,11 +325,11 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-bg-module-platform': r('surface-container-low'),
     '--dsw-alias-bg-multi-select': r('surface-container'),
     '--dsw-alias-bg-skeleton': r('surface-container-high'),
-    '--dsw-alias-bg-mask-1': r('scrim-half'),
-    '--dsw-alias-bg-mask-2': r('scrim-soft'),
-    '--dsw-alias-bg-mask-3': r('scrim-strong'),
+    '--dsw-alias-bg-mask-1': rm('scrim-half'),
+    '--dsw-alias-bg-mask-2': rm('scrim-soft'),
+    '--dsw-alias-bg-mask-3': rm('scrim-strong'),
     '--dsw-alias-bg-mask-drop': pair(withAlpha(light.surface, 0.72 * 255), withAlpha(dark.surface, 0.72 * 255)),
-    '--dsw-alias-bg-mask-photo': both('rgba(0, 0, 0, 0.88)'),
+    '--dsw-alias-bg-mask-photo': both('color-mix(in srgb, var(--md-sys-color-scrim) 88%, transparent)'),
     '--dsw-alias-bg-document-preview': r('surface-container-low'),
     '--dsw-alias-bg-document-selection': pair(withAlpha(light.primary, 0.3 * 255), withAlpha(dark.primary, 0.3 * 255)),
 
@@ -330,7 +337,7 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-border-l2': r('outline-variant'),
     '--dsw-alias-border-l3': r('outline-variant'),
     '--dsw-alias-border-l4': r('outline'),
-    '--dsw-alias-border-l2-darkmode-thin': r('border-soft'),
+    '--dsw-alias-border-l2-darkmode-thin': rm('border-soft'),
     '--dsw-alias-border-inverted': pair('transparent', withAlpha(dark['inverse-on-surface'], 0.08 * 255)),
     '--dsw-alias-border-inverted2': pair('transparent', withAlpha(dark['inverse-on-surface'], 0.12 * 255)),
 
@@ -351,9 +358,9 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-button-ghost-active-fill': r('secondary-container'),
     '--dsw-alias-button-ghost-active-hover': r('secondary-container'),
     '--dsw-alias-button-ghost-active-border': r('outline'),
-    '--dsw-alias-button-tool-bar-fill': r('scrim-half'),
-    '--dsw-alias-button-tool-bar-fill-invisible': r('scrim-soft'),
-    '--dsw-alias-button-tool-bar-hover': r('scrim-strong'),
+    '--dsw-alias-button-tool-bar-fill': rm('scrim-half'),
+    '--dsw-alias-button-tool-bar-fill-invisible': rm('scrim-soft'),
+    '--dsw-alias-button-tool-bar-hover': rm('scrim-strong'),
 
     '--dsw-alias-interactive-bg-hover': r('state-hover'),
     '--dsw-alias-interactive-bg-active': r('state-active'),
@@ -417,7 +424,7 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-code-diff-deleted': both('color-mix(in srgb, var(--md-sys-color-error) 10%, transparent)'),
     '--dsw-alias-file-diff-added-bg': both('color-mix(in srgb, var(--md-sys-color-success) 12%, var(--md-sys-color-surface))'),
     '--dsw-alias-file-diff-added-gutter': both('color-mix(in srgb, var(--md-sys-color-success) 6%, var(--md-sys-color-surface))'),
-    '--dsw-alias-file-diff-added-marker': r('success'),
+    '--dsw-alias-file-diff-added-marker': rm('success'),
     '--dsw-alias-file-diff-deleted-bg': both('color-mix(in srgb, var(--md-sys-color-error) 12%, var(--md-sys-color-surface))'),
     '--dsw-alias-file-diff-deleted-gutter': both('color-mix(in srgb, var(--md-sys-color-error) 6%, var(--md-sys-color-surface))'),
     '--dsw-alias-file-diff-deleted-marker': r('error'),
@@ -426,13 +433,13 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-state-business-tertiary': r('primary-container'),
     '--dsw-alias-state-error-primary': r('error'),
     '--dsw-alias-state-error-secondary': r('error-container'),
-    '--dsw-alias-state-success-primary': r('success'),
-    '--dsw-alias-state-success-secondary': r('success-container'),
-    '--dsw-alias-state-success-tertiary': r('success-container'),
-    '--dsw-alias-state-warn-primary': r('warn'),
-    '--dsw-alias-state-warn-secondary': r('warn-container'),
-    '--dsw-alias-state-warn-tertiary': r('warn-container'),
-    '--dsw-alias-state-warn-label': pair(light['warn-label'], dark['warn-label']),
+    '--dsw-alias-state-success-primary': rm('success'),
+    '--dsw-alias-state-success-secondary': rm('success-soft'),
+    '--dsw-alias-state-success-tertiary': rm('success-soft'),
+    '--dsw-alias-state-warn-primary': rm('warn'),
+    '--dsw-alias-state-warn-secondary': rm('warn-soft'),
+    '--dsw-alias-state-warn-tertiary': rm('warn-soft'),
+    '--dsw-alias-state-warn-label': rm('warn-label'),
     '--dsw-alias-state-idle-primary': r('outline-variant'),
     '--dsw-alias-state-done-primary': r('tertiary'),
 
@@ -451,7 +458,7 @@ export function buildOverrideTokens(settings) {
     '--dsw-alias-onboarding-checkbox-border': r('outline'),
     '--dsw-alias-onboarding-secondary-fill': r('surface-container-high'),
     '--dsw-alias-settings-card-fill': r('surface-container-low'),
-    '--dsw-alias-settings-card-stroke': r('border-soft'),
+    '--dsw-alias-settings-card-stroke': rm('border-soft'),
 
     '--dsw-specific-bubble': r('primary-container'),
     '--dsw-specific-bubble-highlight': r('secondary-container'),
@@ -471,22 +478,27 @@ export function buildOverrideTokens(settings) {
 
   for (const [name, value] of Object.entries(ALIASES)) tokens[name] = value
 
-  // `--m3e4dsh-code-string` pair for JSON string syntax color.
-  tokens['--m3e4dsh-code-string'] = pair(light['code-string'], dark['code-string'])
-
-  // Expressive shape scale (md.sys.shape): larger rounded geometry + squircle corners.
+  // Expressive shape scale aligned to the Material 3 corner-radius scale:
+  // extra-small 4, small 8, medium 12, large 16, extra-large 28 (large
+  // increased 20 is left to the host's own semantics). Panels use extra-large.
   Object.assign(tokens, {
-    '--dsw-radius-xs': both('8px'),
-    '--dsw-radius-sm': both('12px'),
-    '--dsw-radius-md': both('16px'),
-    '--dsw-radius-lg': both('20px'),
+    '--dsw-radius-xs': both('4px'),
+    '--dsw-radius-sm': both('8px'),
+    '--dsw-radius-md': both('12px'),
+    '--dsw-radius-lg': both('16px'),
     '--dsw-radius-xl': both('28px'),
     '--dsw-radius-panel': both('28px'),
     '--dsw-focus-ring-color': r('primary'),
     '--dsw-focus-ring-width': both(settings.strongFocus ? '3px' : '2px'),
-    '--dsw-mask-blur': both('none'),
-    '--m3e-shape-family': both(settings.squircle ? 'squircle' : 'round'),
+    // M3E focus ring visibility drives every m3e-* component's focus indicator.
+    '--m3e-focus-ring-visibility': both(settings.strongFocus ? 'visible' : 'hidden'),
+    // Material 3 shape families are rounded or cut; M3E maps them to round/bevel.
+    // The squircle is a plugin-owned superellipse opt-in, not an M3 family. The
+    // host's corner-shape.css reads --dsw-corner-shape; plugin surfaces read
+    // --m3e4dsh-corner-shape so the two stay independent.
+    '--m3e-shape-family': both('round'),
     '--dsw-corner-shape': both(settings.squircle ? 'squircle' : 'round'),
+    '--m3e4dsh-corner-shape': both(settings.squircle ? 'squircle' : 'round'),
     '--md-sys-density-scale': both('0'),
   })
 
