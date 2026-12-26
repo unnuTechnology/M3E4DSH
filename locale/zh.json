@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Material 3 Expressive 主题",
+    "description": "为 DSH 界面提供完整的 Material 3 Expressive 主题，基于 @m3e/web 组件库与 Material Color Utilities（2025 规范）。默认种子色 #6750A4、Tonal Spot 调色板；可在「设置 → M3E 主题」中切换种子色、全部 9 种调色板风格（Tonal Spot、Vibrant、Expressive、Fidelity、Content、Rainbow、Fruit Salad、Neutral、Monochrome）、对比度、弹簧动画与 Squircle 超椭圆圆角，也可通过 window.__M3E4DSH__.setSeedColor('#hex') 与 setPaletteVariant('vibrant') 编程切换。浅色与深色模式自动跟随「设置 → 通用 → 外观」。Google Sans Flex、Noto Sans SC、Google Sans Code 字体已内置并通过本地路由 /m3e4dsh/fonts 同源提供，不请求外部字体服务。关闭主题开关或停用插件即可恢复 DSH 原生外观。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "dsh-m3e4dsh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Material 3 Expressive theme for the DeepSeek Harness Web UI: dynamic Tonal Spot color, expressive shape and spring motion, M3E components, and bundled Google Sans Flex / Google Sans Code / Noto Sans SC fonts.",
+  "license": "MIT",
+  "author": "MacrosMeng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MacroMeng/M3E4DSH.git"
+  },
+  "homepage": "https://github.com/MacroMeng/M3E4DSH#readme",
+  "bugs": {
+    "url": "https://github.com/MacroMeng/M3E4DSH/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "material-design",
+    "material-3-expressive",
+    "m3e",
+    "theme"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "font-manifest.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "assets/fonts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:fonts": "node scripts/build-fonts.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource-variable/google-sans-code": "^6.0.0",
+    "@fontsource-variable/google-sans-flex": "^6.0.0",
+    "@fontsource-variable/noto-sans-sc": "^6.0.0",
+    "@m3e/web": "^2.17.0",
+    "@material/material-color-utilities": "^0.4.0",
+    "esbuild": "^0.28.2",
+    "lit": "3.3.3",
+    "tslib": "2.9.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

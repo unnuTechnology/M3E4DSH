@@ -1,0 +1,5 @@
+# Bundle patch: mount the M3E4DSH plugin row. The row name must match the
+# package name in package.json; removing this bundle restores the stock UI.
+- insert:
+    - id: m3e4dsh
+      name: 'dsh-m3e4dsh'

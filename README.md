@@ -1,213 +1,99 @@
-![Poster](images/Poster.png)
+# M3E4DSH — Material 3 Expressive Theme for DeepSeek Harness
 
-<div align="center">
+[![License](https://img.shields.io/github/license/MacroMeng/M3E4DSH?style=flat-square&label=License)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/MacroMeng/M3E4DSH?style=flat-square&label=Stars)](https://github.com/MacroMeng/M3E4DSH/stargazers)
 
-# TurrisEburnea
+为 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness)（DSH）Web 界面打造的完整 Material 3 Expressive（M3E）主题插件。基于 [@m3e/web](https://matraic.github.io/m3e/) 2.17.0 与 Material Color Utilities（2025 规范），把 DSH 的界面色彩、形状、动效和字体统一到 Material 3 Expressive 设计语言。
 
-> Procede, In terras disruptas, Ad inane infinitum, Donec tempus rumpatur et spatium conquiescat...
-> Ecce responsum ante oculos patet...
->
-> 向前，直入破碎之地，而入无穷虚空，直到时间破碎，空间停滞……答案已然眼前……
->
-> [DEL THIS] 替换为 Slogan。
-
-MacrosMeng 自用仓库模板，包含 README、Issue / PR 模板等内容。前往 [META Readme](meta.README.md) 查看元信息，本 Readme 其余信息均为模板内容。
-
-[DEL THIS] 以一句话描述这个项目。
-
-![GitHub commit activity](https://img.shields.io/github/commit-activity/t/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=%E6%80%BB%20COMMIT) ![GitHub contributors](https://img.shields.io/github/contributors-anon/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=%E8%B4%A1%E7%8C%AE%E8%80%85%E6%95%B0) ![GitHub Release](https://img.shields.io/github/v/release/MacroMeng/TurrisEburneaTemplate?sort=date&display_name=release&style=for-the-badge&label=%E6%9C%80%E6%96%B0%20RELEASE) ![GitHub Release](https://img.shields.io/github/v/release/MacroMeng/TurrisEburneaTemplate?include_prereleases&sort=date&display_name=release&style=for-the-badge&label=%E6%9C%80%E6%96%B0%20PRE-RELEASE) ![GitHub top language](https://img.shields.io/github/languages/top/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=%E6%9C%80%E5%B8%B8%E7%94%A8%E8%AF%AD%E8%A8%80) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/MacroMeng/TurrisEburneaTemplate/total?style=for-the-badge&label=%E6%80%BB%E4%B8%8B%E8%BD%BD%E9%87%8F) ![GitHub Issues](https://img.shields.io/github/issues/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=ISSUES) ![GitHub Pull Requests](https://img.shields.io/github/issues-pr/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=PRs) ![GitHub License](https://img.shields.io/github/license/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=%E8%AE%B8%E5%8F%AF) ![GitHub forks](https://img.shields.io/github/forks/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=FORK%20%E6%95%B0) ![GitHub Repo stars](https://img.shields.io/github/stars/MacroMeng/TurrisEburneaTemplate?style=for-the-badge&label=STAR%20%E6%95%B0)
-
-</div>
-
-## 📚 关于
-
-[DEL THIS] 描述这个项目的用处，包括简短功能介绍、支持平台等信息；试图解决的现实问题或目的；它的目标用户群体与非目标用户群体。
-
-[DEL THIS] 在线尝试若有则放出。
+![M3E4DSH 主界面（浅色）](docs/shots/main-light.png)
 
 ## ✨ 特点
 
-[DEL THIS] 这个项目与其他同类项目的差异之处、或是这条新赛道的意义；把重要、亮眼的功能写在这里。其他功能写在[路线图]。
+- **动态配色 · 默认紫 + Tonal Spot**：种子色 `#6750A4`，`tonal-spot` 调色板；所有 `--md-sys-color-*` 角色由 Material Color Utilities 的 `DynamicScheme`（spec 2025）生成，并映射到 DSH 的 `--dsw-*` Token。
+- **9 种调色板风格**：Tonal Spot、Vibrant、Expressive、Fidelity、Content、Rainbow、Fruit Salad、Neutral、Monochrome；3 档对比度（Standard / Medium / High）。
+- **可切换的种子色**：12 个预设色 + 原生取色器 + 十六进制输入 + 随机种子；也可以随时通过编程接口切换，后续换色无需改代码。
+- **Expressive 形状**：M3 Expressive 形状库（`<m3e-shape>` 的 35 种形状）与可点击的形状形变预览；支持 Squircle 超椭圆圆角（`corner-shape: squircle`）。
+- **弹簧物理动画**：Expressive / Standard 两套 M3 motion spring（`--md-sys-motion-spring-*` + 若干 `--m3e4dsh-ease-*` 辅助 Token）；按压回弹、对话框空间动画、控件状态过渡；尊重 `prefers-reduced-motion`。
+- **M3E 组件**：`<m3e-button>`、`<m3e-switch>`、`<m3e-segmented-button>`、`<m3e-shape>`、`<m3e-icon>`、`<m3e-divider>` 等 @m3e/web 组件用于设置页与预览区。
+- **字体完全内置**：Google Sans Flex（界面）+ Noto Sans SC（中文）+ Google Sans Code（代码），共 125 个 woff2 子集随包分发，由 Host 同源路由 `/m3e4dsh/fonts/` 提供，不请求任何外部字体服务。
+- **完整设置页**：「设置 → M3E 主题」包含开关、种子色、调色板、对比度、动画方案、Squircle、加粗焦点环与形状/弹簧预览；所有设置实时生效并持久化到 `localStorage`。
+- **浅色 / 深色** 自动跟随「设置 → 通用 → 外观」；切换即时重新生成对应 scheme。
+- **可编程 API**：`window.__M3E4DSH__.setSeedColor('#0061A4')`、`setPaletteVariant('vibrant')` 等；可随时恢复默认值。
 
-## 🚀 快速开始
+## 🚀 安装
 
-### 0. 确认条件
+在 DSH Web 的侧边栏 **插件** 页面安装本目录，或使用插件管理器 / CLI：
 
-[Examples: ]
-
-- TurrisEburnea 支持在以下平台上运行：
-  - Windows 10 1803 及以上版本，x64 或 arm64 架构。
-  - macOS Big Sur 及以上版本，仅 Apple Silicon 芯片。
-  - 较为现代的 Linux 发行版；x64 或 arm64 架构，提供 .deb 与 AppImage 构建。
-- 安装、运行 TurrisEburnea 需要稳定的互联网连接。
-- TurrisEburnea 需要预装以下软件：
-  - Python 3.12 及以上版本。
-  - NodeJS 20 及以上版本，使用 pnpm 包管理器。
-
-[DEL THIS] 描述此软件所需系统、架构、依赖软件等信息。
-
-### 1. 下载与安装
-
-[Example 1: ]
-
-- 从 [Releases 页面](https://github.com/MacroMeng/TurrisEburneaTemplate/releases) 下载适用于你的操作系统的安装包 / 压缩包。
-  - 比如，你使用 Windows 11 x64 操作系统，即下载 `turriseburnea-win-x64-v.0.0.0.exe` 文件。
-  > [!WARNING]
-  >
-  > 在运行 / 打开任何从互联网获得的文件前，我们建议你先行核对其校验和是否与下载页提供的数据相符。
-- 解压得到的压缩包。/ 启动得到的 exe 文件，按照提示操作。
-- 打开压缩包中的 `TurrisEburnea.exe` 文件，即可启动此程序。 / 安装完成后，即可从系统中启动。
-- 按照指引，完成 TurrisEburnea 基本配置。
-  
-[Example 2: ]
-
-- 进入你项目的虚拟环境。
-- 使用包管理器添加此包：
-  - 使用 pip：
-
-    ```bash
-    pip install turriseburnea
-    ```
-
-  - 或者，使用 uv：
-
-    ```bash
-    uv add turriseburnea
-    ```
-
-- 你可以使用以下命令检测 TurrisEburnea 是否已经安装完毕：
-  - 使用 pip：
-
-    ```bash
-    $ python -m turriseburnea --version
-    TurrisEburnea (Windows x64 build) version 0.0.0
-    ```
-
-  - 或者，使用 uv：
-
-    ```bash
-    $ uv run turriseburnea --version
-    TurrisEburnea (Windows x64 build) version 0.0.0
-    ```
-
-### 2. 基本使用
-
-[Type 1 / 面向大众: ] [DEL THIS] 介绍软件最常使用的 2-3 个操作的：
-
-- 触发方式。
-- 应进行的操作。
-- 能够得到的结果。
-
-欲查看详细使用教程，请查阅 [使用文档](`[REPLACE THIS]`)。
-
-[Type 2 / 面向开发者: ] [DEL THIS]
-
-- 导入此库：
-
-  ```python
-  import turris_eburnea
-  ```
-[DEL THIS] 介绍基本 API。
-
-## 📋 路线图
-
-### 部分 1 [REPLACE THIS]
-
-- [X] 已完成的功能 1
-- [X] 已完成的功能 2
-  - [X] 已完成的功能 2.1
-  - [ ] 未完成的功能 2.2
-
-### 部分 2 [REPLACE THIS]
-
-- [X] 已完成的功能 3
-- [ ] 未完成的功能 4
-
-## 🗺️ 画廊
-
-看看 TurrisEburnea 实际使用案例。[REPLACE THIS ↓]
-
-| <img src="Img1" alt="Img1" width=500/> | <img src="Img2" alt="Img2" width=500/> | <img src="Img3" alt="Img3" width=500/> | <img src="Img4" alt="Img4" width=500/> |
-| --- | --- | --- | --- |
-| 场景 1 | 场景 2 | 场景 3 | 场景 4 |
-
-## ❓ FAQs
-
-[REPLACE THIS] Q: **Question 1?**
-
-A: Answer 1.
-
-Q: **Question 2?**
-
-A: Answer 2.
-
-## 💻 开发与贡献
-
-本项目使用 [REPLACE THIS] 技术栈。推荐使用 [REPLACE THIS] 开发 TurrisEburnea。
-
-本项目有以下项目架构：
-
-```text
-[REPLACE THIS] # 生成 tree，注释解释
+```bash
+# 在 DSH 的 web 配置（profile）中安装并启用
+dsh plugin --profile web add link:/absolute/path/to/M3E4DSH
+# 然后在 Web 侧边栏的「插件」页启用 dsh-m3e4dsh（如未自动启用）
 ```
 
-如果你想参与贡献此项目：
+在源码目录开发时：
 
-- 安装 [REPLACE THIS] uv 命令行工具。
-- Fork 此项目到你的 GitHub 账户名下。
-- Clone 你的 Fork 到本地。
-- [EXAMPLE] 在项目文件夹中，执行：
-  
-  ```bash
-  uv venv
-  source ./.venv/scripts/activate # 对于 *NIX 系统
-  uv sync --dev
-  ```
+```bash
+pnpm install
+pnpm run build        # 生成 client.js（esbuild，约 1.1 MB）
+pnpm run build:fonts  # 重新生成字体子集与 src/generated/fonts-css.js（需 node_modules 中的 @fontsource 包）
+pnpm run check        # 静态校验 manifest / 文档 / 图标 / 产物
+```
 
-- 做出代码更改后，你可以使用：
-  
-  ```bash
-  uv run main.py
-  ```
-  
-  来运行此项目，测试效果；
+> 安装后若同时启用了其他 M3 主题（如 `dsh-web-m3e`），请停用它以避免 Token 图层互相覆盖。
 
-  ```bash
-  uv run pytest
-  ```
+## ⚙️ 设置
 
-  来进行测试。
-- 完成更改后，向此仓库提交 Pull Request。
-  > [!CAUTION]
-  >
-  > 无意义、低质量、或批量生成的 PR 均可能会被 **不加说明的关闭**，甚至可能导致你的 GitHub 账户被本仓库拉黑。
+打开 **设置 → M3E 主题**：
 
-> [!INFO]
-> 
-> 有关更多参与贡献的文档，参阅 [贡献指南](CONTRIBUTING.md)。
+| 设置 | 说明 |
+| --- | --- |
+| 启用 M3E 主题 | 关闭立即恢复 DSH 原生外观，无需卸载插件 |
+| 种子颜色 | 12 个预设色、取色器、十六进制输入、随机种子 |
+| 调色板风格 | 9 种 Material Color Utilities 调色板风格 |
+| 对比度 | Standard / Medium / High |
+| 动画方案 | Expressive（表现力弹簧） / Standard |
+| Squircle 超椭圆圆角 | 在支持 `corner-shape` 的浏览器启用平滑超椭圆圆角 |
+| 加粗焦点环 | 键盘焦点环加粗至 3px |
 
-## ⚖️ 许可、版权与引用
+### 编程接口
 
-[EXAMPLE]
+```js
+window.__M3E4DSH__.getSettings()              // 读取当前设置
+window.__M3E4DSH__.setSeedColor('#0061A4')     // 换种子色
+window.__M3E4DSH__.setPaletteVariant('vibrant') // 换调色板：tonal-spot | vibrant | expressive | fidelity | content | rainbow | fruit-salad | neutral | monochrome
+window.__M3E4DSH__.setContrast('high')         // standard | medium | high
+window.__M3E4DSH__.setMotion('standard')        // expressive | standard
+window.__M3E4DSH__.setEnabled(true)             // 开 / 关
+window.__M3E4DSH__.reset()                     // 恢复默认（#6750A4 + Tonal Spot）
+window.__M3E4DSH__.subscribe((settings) => {})  // 订阅变化
+```
 
-本项目使用 ... 许可证，这意味着：
+也可通过 `localStorage` 键 `dsh-m3e4dsh.settings.v1` 持久化同一份设置；`window.__M3E4DSH__.presets` 提供 12 个预设种子色。
 
-- 你可以... [REPLACE THIS]
-- 如果... 你需要...
-- 你不能...
-- 除此之外，你...
-- 同时，作者...
+## 🧩 结构
 
-本项目参考、引用、使用了如下项目的代码：
+```
+index.js                  Host 半：同源字体路由（/m3e4dsh/fonts）
+client.js                 构建产物：window.__ModuleLoader__.load 格式的浏览器 bundle
+src/client.js             客户端入口：Theme Token 层 + 全局样式 + 设置分区的注册
+src/color.js              动态取色、token 映射、settings 存储
+src/styles.js             Expressive 全局样式 + 设置页样式
+src/settings-ui.js        设置分区的 React 组件
+src/locales.js            设置页文案（zh / en）
+src/icons.js              M3E 图标注册（m3e4dsh-*）
+scripts/build.mjs         esbuild → client.js 打包
+scripts/build-fonts.mjs   字体子集 → assets/fonts + font-manifest.js
+scripts/check.mjs         静态校验
+docs/DETAIL.md / .zh.md   插件详情页（引用 preview.svg）
+```
 
-- **Proj 1** 引用范围
-  - **源代码：** [Repo](`[REPLACE THIS]`)
-  - **许可协议：** ...
-- **Proj 2** 引用范围
-  - **源代码：** [Repo](`[REPLACE THIS]`)
-  - **许可协议：** ...
-  - 修改后的源代码位于 [Link](`[REPLACE THIS]`)。
+## 🖼️ 截图
 
----
+| 浅色 | 深色 |
+| --- | --- |
+| ![浅色](docs/shots/main-light.png) | ![深色](docs/shots/main-dark.png) |
+| ![设置浅色](docs/shots/settings-light.png) | ![设置深色](docs/shots/settings-dark.png) |
 
-> <div align='center'> © 2026 | Owner </div>
+## 📄 许可
+
+[MIT](LICENSE) © 2026 MacrosMeng
